@@ -32,9 +32,9 @@ const avenir = localFont({
   display: "swap",
 });
 
-const DEFAULT_TITLE = "Matterpixel — Web Development & AI Automation Studio";
+const DEFAULT_TITLE = "Matterpixel — AI Automation, Websites & Apps Studio";
 const DEFAULT_DESCRIPTION =
-  "Founder-led studio building fast websites, web apps and AI automation for growing brands. Fixed quotes, fast delivery, and you own everything we build.";
+  "Founder-led studio building AI automations, websites and apps for service businesses. Fixed prices. You own everything.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

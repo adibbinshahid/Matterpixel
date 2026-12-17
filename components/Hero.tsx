@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
-import { ChevronDown, Gauge, Star, ShieldCheck, Wallet, type LucideIcon } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ChevronDown, Gauge, KeyRound, Star, ShieldCheck, Wallet, type LucideIcon } from "lucide-react";
 import { hero, trust } from "@/content/siteConfig";
 import { CtaLink } from "@/components/CtaLink";
-import { WEB_STACK } from "@/components/TechMarquee";
+import { AI_STACK, WEB_STACK } from "@/components/TechMarquee";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { loadGsap, refreshScrollTrigger } from "@/lib/loadGsap";
 
@@ -23,7 +23,7 @@ import { loadGsap, refreshScrollTrigger } from "@/lib/loadGsap";
  */
 
 const TRUST_BADGE_ICONS: Record<string, LucideIcon> = {
-  "Minimum 90+ PageSpeed Score": Gauge,
+  "You Own Everything": KeyRound,
   "90+ Google PageSpeed Score": Gauge,
   "Fiverr Top Rated Seller": Star,
   "NDA Friendly": ShieldCheck,
@@ -31,7 +31,7 @@ const TRUST_BADGE_ICONS: Record<string, LucideIcon> = {
 };
 /** Phones show only these two badges, on one row, under a short label. */
 const PHONE_BADGES: Record<string, string> = {
-  "Minimum 90+ PageSpeed Score": "90+ PageSpeed",
+  "You Own Everything": "You Own Everything",
   "NDA Friendly": "NDA Friendly",
 };
 
@@ -40,9 +40,9 @@ const PHONE_BADGES: Record<string, string> = {
  * eyebrow pill, three-line headline, subline, actions, stack and trust
  * badges, and the scroll cue at the foot of the first screen.
  *
- * Phones get the minimal cut: headline, subline, both actions and two
- * badges, sized to its content rather than the full screen. The service
- * pill, stack row and scroll cue stay in the markup but are hidden there.
+ * Phones get the minimal cut: pill, headline, subline, both actions and
+ * two badges, sized to its content rather than the full screen. The stack
+ * row and scroll cue stay in the markup but are hidden there.
  */
 export function Hero() {
   const reduced = useReducedMotion();
@@ -146,40 +146,48 @@ export function Hero() {
           of the next section peeks in until the visitor scrolls. Content is
           centred in whatever room the phone has; very short screens (an SE
           with Safari's bars, under 620px tall) set it a step tighter. */}
-      <div className="home-shell flex flex-col items-center justify-center pb-5 pt-[calc(4.75rem+env(safe-area-inset-top))] text-center max-md:min-h-[calc(100svh-var(--phone-stats-h))] md:min-h-[100svh] md:pb-6 md:pt-28 max-md:[@media(max-height:620px)]:pb-3 max-md:[@media(max-height:620px)]:pt-[calc(4.25rem+env(safe-area-inset-top))]">
+      <div className="home-shell flex flex-col items-center justify-center pb-5 pt-[calc(4.25rem+env(safe-area-inset-top))] text-center max-md:min-h-[calc(100svh-var(--phone-stats-h))] md:min-h-[100svh] md:justify-start md:pb-6 md:pt-[10.5rem] md:[@media(max-height:760px)]:pt-[5.5rem] max-md:[@media(max-height:620px)]:pb-3 max-md:[@media(max-height:620px)]:pt-[calc(3.75rem+env(safe-area-inset-top))]">
         <p
-          className="hero-rise inline-flex max-w-full flex-wrap max-md:hidden items-center justify-center gap-x-3 gap-y-1.5 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-white backdrop-blur-xl sm:px-5 sm:py-2.5 sm:text-sm"
+          className="hero-rise inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] max-sm:gap-x-2 max-sm:px-3 max-sm:py-1.5 max-sm:text-[11px] max-sm:tracking-[0.05em] text-[#D1D5DB] backdrop-blur-xl sm:px-5 sm:py-2.5 sm:text-sm"
         >
           {/* A marker leads every item, so a wrapped line never opens on an
-              orphaned separator. */}
+              orphaned separator. Under 400px "Fast Delivery" drops so the
+              pill stays on one line. */}
           {hero.eyebrow.split(" · ").map((phrase) => (
-            <span key={phrase} className="inline-flex items-center gap-1.5">
+            <span
+              key={phrase}
+              className={`inline-flex items-center gap-1.5 ${phrase === "Fast Delivery" ? "max-[399px]:hidden" : ""}`}
+            >
               <span className="h-1.5 w-1.5 rounded-full bg-magenta" aria-hidden="true" />
               {phrase}
             </span>
           ))}
         </p>
 
-        {/* Three lines, the middle one — what we build — set largest.
-            Phones: both sizes come from --hero-mid / --hero-small
-            (globals.css), fitted to the screen's width and height, so the
-            headline is as large as the phone allows. */}
-        <h1 className="text-balance md:mt-6 text-[clamp(1.75rem,0.9rem+2.6vw,3.5rem)] max-md:text-[length:var(--hero-small)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
-          <HeroLine delay="0.1s">
-            We <span className="text-blue">build</span>
-          </HeroLine>
-          <HeroLine delay="0.16s">
-            <span className="block text-[clamp(2.4rem,0.6rem+6.2vw,6.25rem)] leading-[1] max-md:text-[length:var(--hero-mid)]">
-              websites and AI systems
-            </span>
-          </HeroLine>
-          <HeroLine delay="0.22s">
-            that <span className="text-magenta">win</span> customers and <span className="text-magenta">save</span> hours.
-          </HeroLine>
+        {/* Two lines: a smaller lead-in, then the rotating word, set large,
+            title case, bright brand pink (the hero's only pink text), tight
+            leading so the two read as one sentence. Desktop keeps each line
+            whole; phones
+            size the word from --hero-head (globals.css) so "Automations"
+            fills the width, and the lead-in scales with it. */}
+        <h1 className="mt-5 md:mt-6 text-[clamp(2.5rem,1rem+4.2vw,5.5rem)] max-md:text-[length:var(--hero-head)] font-bold leading-[1] tracking-[-0.03em] text-white">
+          {/* Screen readers get the whole sentence once; the rotating
+              word below is visual only. */}
+          <span className="sr-only">{hero.headline}</span>
+          <span aria-hidden="true">
+            <HeroLine delay="0.1s">
+              <span className="block whitespace-nowrap text-[0.55em] leading-[1] tracking-[-0.02em]">We build AI-powered</span>
+            </HeroLine>
+            <HeroLine delay="0.16s">
+              <span className="mt-[0.115em] block text-[1.25em] leading-[0.95] tracking-[-0.03em]">
+                <WordSwap words={HERO_WORDS} />
+              </span>
+            </HeroLine>
+          </span>
         </h1>
 
         <p
-          className="hero-rise mt-5 max-w-[40rem] text-base leading-relaxed text-white/75 max-md:mt-[max(1rem,2.4svh)] sm:mt-6 sm:text-lg max-md:[@media(min-height:780px)]:text-[1.0625rem] max-md:[@media(max-height:620px)]:mt-3 max-md:[@media(max-height:620px)]:text-[0.9375rem]"
+          className="hero-rise mt-[14px] md:mt-[21px] max-w-[40rem] text-balance text-[0.9375rem] font-normal leading-relaxed text-[#9CA3AF] sm:text-[1.0625rem] md:text-xl md:whitespace-nowrap max-md:[@media(max-height:620px)]:text-sm"
           style={{ animationDelay: "0.3s" }}
         >
           {hero.sub}
@@ -196,13 +204,14 @@ export function Hero() {
 
         {/* The stack, monochrome and small, over a hairline. */}
         <div
-          className="hero-rise mt-10 flex w-full max-w-3xl flex-wrap items-center justify-center gap-x-5 gap-y-3 border-t border-white/10 pt-6 max-md:hidden"
+          className="hero-rise mt-10 flex w-full max-w-4xl flex-wrap items-center justify-center gap-x-7 gap-y-4 border-t border-white/10 pt-6 max-md:hidden"
           style={{ animationDelay: "0.5s" }}
           aria-label="Built with"
           role="img"
         >
-          {WEB_STACK.map(({ name, Icon }) => (
-            <Icon key={name} title={name} className="h-5 w-5 shrink-0 text-white/40" />
+          {/* AI automation tools lead, then the web stack. */}
+          {[...AI_STACK, ...WEB_STACK].map(({ name, Icon }) => (
+            <Icon key={name} title={name} className="h-7 w-7 shrink-0 text-white/40" />
           ))}
         </div>
 
@@ -236,9 +245,11 @@ export function Hero() {
           })}
         </ul>
 
-        {/* Scroll cue: a slow breathing chevron, purely a hint. */}
+        {/* Scroll cue: a slow breathing chevron, purely a hint. mt-auto pins
+            it to the foot of the first screen whatever the screen's height;
+            pt-8 keeps a minimum gap on short screens. */}
         <div
-          className="hero-rise mt-8 flex flex-col items-center gap-2 text-white/50 max-md:hidden"
+          className="hero-rise mt-auto flex flex-col items-center gap-2 pt-8 text-[#6B7280] max-md:hidden"
           style={{ animationDelay: "0.7s" }}
           aria-hidden="true"
         >
@@ -250,6 +261,45 @@ export function Hero() {
       </div>
 
     </section>
+  );
+}
+
+const HERO_WORDS = ["Automations", "Websites", "Apps"];
+/** A new word swipes in every this-many ms: ~0.6s swipe, then 1s fully
+ *  visible. */
+const WORD_HOLD = 1600;
+
+/**
+ * Vertical swipe rotator: every word is stacked in one grid cell (so the
+ * cell is as wide as the widest word and nothing around it reflows), the
+ * cell clips, and on each tick the live word exits up while the next rises
+ * from below. Words that are neither live nor leaving snap back under the
+ * clip with no transition, ready for their turn. Reduced motion keeps the
+ * first word still.
+ */
+function WordSwap({ words }: { words: string[] }) {
+  const reduced = useReducedMotion();
+  const [{ index, prev }, setTick] = useState<{ index: number; prev: number | null }>({ index: 0, prev: null });
+
+  useEffect(() => {
+    if (reduced) return;
+    const id = window.setInterval(() => {
+      setTick(({ index: i }) => ({ index: (i + 1) % words.length, prev: i }));
+    }, WORD_HOLD);
+    return () => window.clearInterval(id);
+  }, [reduced, words.length]);
+
+  return (
+    <span className="word-swap-clip text-[#FF3D9A]">
+      {words.map((word, i) => {
+        const state = i === index ? "live" : i === prev ? "out" : "wait";
+        return (
+          <span key={word} className="word-swap" data-state={state}>
+            {word}
+          </span>
+        );
+      })}
+    </span>
   );
 }
 

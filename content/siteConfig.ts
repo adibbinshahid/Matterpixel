@@ -23,7 +23,7 @@ export const brand = {
   email: "hello@matterpixel.com",
   location: "Dhaka — working globally",
   year: 2026,
-  replyPromise: "We reply within 12 hours.",
+  replyPromise: "Instant AI reply · human within 12h",
   founder: "Adib Bin Shahid",
 };
 
@@ -100,9 +100,9 @@ export const nav = {
 };
 
 export const hero = {
-  eyebrow: "Websites & Apps · AI Automation · Business Software · Branding · AI Visuals · SEO",
-  headline: "We Build Websites and AI systems that win customers and save hours.",
-  sub: "Founder-led digital studio. Fixed prices. Fast delivery. You own everything we build.",
+  eyebrow: "Fast Delivery · Founder-Led · Upfront Pricing",
+  headline: "We build AI-powered automations, websites and apps.",
+  sub: "For service businesses that want more clients and less busywork.",
 };
 
 /**
@@ -115,7 +115,7 @@ export const hero = {
 export const trust = {
   eyebrow: "Built to a standard, not just a deadline",
   badges: [
-    "Minimum 90+ PageSpeed Score",
+    "You Own Everything",
     "Fiverr Top Rated Seller",
     "NDA Friendly",
     "No Surprise Budget Increase",
@@ -128,7 +128,6 @@ export const trust = {
  * invented, same standard as every other credibility claim on this site.
  */
 export const stats = [
-  { value: "90+", label: "PageSpeed Minimum", desc: "No build ships under a 90+ Google PageSpeed score." },
   { value: "NDA", label: "Friendly", desc: "Comfortable working under NDA from day one." },
   { value: "100%", label: "Founder-Led", desc: "No bench, no juniors learning on your dime." },
   { value: "4.9", label: "Adib’s Rating", desc: "Verified Fiverr reviews from Adib’s client work." },
@@ -138,8 +137,8 @@ export const stats = [
     label: "Quote Upfront",
     desc: "Fixed pricing with no unexpected price increases after the project begins.",
   },
-  { value: "12h", label: "Reply Time", desc: "Every inquiry gets a reply within 12 hours, 7 days a week." },
-  { value: "7–14 Days", label: "Website Launch", desc: "A focused website, from kickoff to live." },
+  { value: "Instant", label: "AI reply · human within 12h", desc: "An instant AI reply, then a human within 12 hours, 7 days a week." },
+  { value: "Built", label: "In your accounts", desc: "Sites, workflows and data live in accounts you control." },
   { value: "7+", label: "Years Experience", desc: "Senior craft, not junior guesswork." },
 ];
 
@@ -191,9 +190,9 @@ export const founder = {
    * the lucide map in FounderFeature so each card reads as its own
    * discipline rather than four identical ticks. */
   credentials: [
-    { label: "Brand & marketing leadership", icon: "brand" },
-    { label: "Full-stack web development", icon: "code" },
     { label: "AI & workflow automation", icon: "ai" },
+    { label: "Full-stack web development", icon: "code" },
+    { label: "Brand & marketing leadership", icon: "brand" },
     { label: "Creative direction & visual design", icon: "design" },
   ] as const,
   /** Proof row beside the portrait. Every figure is an existing site claim
@@ -232,12 +231,19 @@ export const team = {
     duties: ["Brief", "Direction", "Review", "Accountability"],
   },
   /** The four specialist nodes. `verb` is the node's headline — one word
-   * per discipline, so the row reads BUILD · GROW · CREATE · AUTOMATE at a
+   * per discipline, so the row reads AUTOMATE · BUILD · GROW · CREATE at a
    * glance and the technical detail stays subordinate. `status` is the
    * present-participle state that makes each node read as running, not
    * listed. AI Automation is its own discipline and never folds into
    * AI Content. */
   roles: [
+    {
+      verb: "Automate",
+      title: "AI automation",
+      desc: "AI workflows · Automation",
+      detail: "Integrations · Process systems",
+      status: "Streamlining",
+    },
     {
       verb: "Build",
       title: "Engineering",
@@ -259,13 +265,6 @@ export const team = {
       detail: "AI production · Content systems",
       status: "Producing",
     },
-    {
-      verb: "Automate",
-      title: "AI automation",
-      desc: "AI workflows · Automation",
-      detail: "Integrations · Process systems",
-      status: "Streamlining",
-    },
   ],
   /** Exit node — the single thing the four lanes converge into. The three
    * `marks` are the payoff, set as their own row inside the node. */
@@ -286,10 +285,10 @@ export const team = {
  * senior access, never inexperience or discounting. */
 export const foundingOffer = {
   eyebrow: "now open",
-  body: "Matterpixel is opening its first studio roster with a limited number of clients. Every project gets Adib directly, from strategy through delivery, built with vetted specialists where deeper expertise is needed.",
+  body: "We take a small number of new projects each month so every client gets Adib directly.",
   /** The founding-client offer, phrased as terms rather than a discount. */
-  terms: "Founding clients also get preferred terms while the initial roster is being built.",
-  micro: "Limited availability for the initial Matterpixel roster.",
+  terms: "Founding clients get preferred terms.",
+  micro: "",
 };
 
 /** Agency / white-label strip above the homepage's closing CTA. */
@@ -316,15 +315,24 @@ export const faq = [
   },
   {
     q: "Who owns what you build?",
-    a: "You do. Code, design files and content are handed over to you. No lock-in, and no ongoing fees to us unless you choose the Support and Growth plan.",
+    a: "You do. Everything is built in your own accounts — code, workflows, logins and docs are handed over. No lock-in, no required monthly fee.",
   },
   {
     q: "How fast do you reply?",
-    a: "Within 12 hours, 7 days a week. You talk to Adib directly, never an account manager.",
+    a: "Instant AI reply · human within 12h, 7 days a week. The human is Adib directly, never an account manager.",
   },
   {
     q: "What happens when I need changes after launch?",
-    a: "Every build includes the Support and Growth plan free for the first 6 months: updates, monitoring and fixes. After that it is $149/month, and bigger new features get their own fixed quote.",
+    // [EDIT] Hourly rate still to be confirmed.
+    a: "Every build includes the Optional Care Plan free for 6 months. After that you can keep it at $149/mo, or pay per fix at $40/hr. Bigger features get their own fixed quote.",
+  },
+  {
+    q: "Do I have to pay monthly?",
+    a: "No. You pay once for the build. Tools like n8n or OpenAI bill you directly, usually a small monthly amount. The Care Plan is optional.",
+  },
+  {
+    q: "What if I want to leave?",
+    a: "You can, anytime. You have every login and the documentation, so anyone can take over.",
   },
   {
     q: "Do you work with agencies?",
@@ -332,10 +340,25 @@ export const faq = [
   },
 ];
 
+/** Ownership block under the homepage packages (and on
+ * /services/ai-automation). Restates the ownership terms in `faq`. */
+export const ownership = {
+  eyebrow: "Ownership",
+  heading: "Yours from day one.",
+  /** The phrase in `heading` set in the magenta highlight. */
+  highlight: "day one",
+  points: [
+    "Built in your accounts",
+    "Full logins + docs",
+    "No lock-in, leave anytime",
+    "Tool costs paid directly to providers, not us",
+  ],
+};
+
 export const footer = {
   links: nav.links,
   description:
-    "Matterpixel is a founder-led digital studio building high-performance websites, apps, and AI systems for brands that want to stand out.",
+    "Matterpixel is a founder-led studio building AI automations, websites and apps for service businesses.",
   foundingLine: "Let’s build your next win together.",
   copyright: `© ${brand.year} Matterpixel. All rights reserved.`,
   contact: {

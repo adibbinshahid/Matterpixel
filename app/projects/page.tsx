@@ -4,7 +4,15 @@ import { DarkPage } from "@/components/DarkPage";
 import { PageHero } from "@/components/PageHero";
 import { ClosingCta } from "@/components/home/ClosingCta";
 import { Hl } from "@/components/home/Hl";
-import { projects, mediums, websiteProjects, mediaProjects, toWorkCards } from "@/content/projects";
+import {
+  projects,
+  workLanes,
+  websiteProjects,
+  mediaProjects,
+  toWorkCards,
+  automationCards,
+  orderWorkCards,
+} from "@/content/projects";
 import { workIntro, siteUrl } from "@/content/siteConfig";
 import { pageMetadata } from "@/lib/seo";
 
@@ -78,18 +86,13 @@ export default function WorkPage() {
         eyebrow={workIntro.eyebrow}
         lines={[
           <>
-            Real custom <Hl tone="blue">code</Hl>.
+            Real <Hl tone="blue">builds</Hl>.
           </>,
           <>
             Production <Hl tone="magenta">quality</Hl>.
           </>,
         ]}
-        lede={
-          <>
-            <p className="font-semibold text-white">{workIntro.conceptLine}</p>
-            <p className="mt-3">{workIntro.honestLine}</p>
-          </>
-        }
+        lede="Concept builds and automation samples made to show our standard. Open them, try them, run Lighthouse yourself."
       >
         {/* The proof strip: one line of type rather than a stat block, so
             the grid below still lands in the first viewport. */}
@@ -107,7 +110,7 @@ export default function WorkPage() {
         <div className="home-shell">
           {/* Projected on the server — see toWorkCards for why the grid
               never imports the project content itself. */}
-          <WorkGrid cards={toWorkCards(projects)} lanes={mediums} />
+          <WorkGrid cards={orderWorkCards([...toWorkCards(projects), ...automationCards])} lanes={workLanes} />
         </div>
       </section>
 

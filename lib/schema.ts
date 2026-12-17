@@ -13,9 +13,9 @@ export const TIMELINE_OPTIONS = ["ASAP", "2–4 weeks", "1–3 months", "Flexibl
  * (`/contact?service=ai-automation`), the database and the n8n payload;
  * `label` is what the visitor reads. */
 export const SERVICE_OPTIONS = [
+  { slug: "ai-automation", label: "AI automation" },
   { slug: "website", label: "Website" },
   { slug: "web-app", label: "Web app" },
-  { slug: "ai-automation", label: "AI automation" },
   { slug: "booking-system", label: "Booking system" },
   { slug: "brand-visuals", label: "Brand & visuals" },
   { slug: "white-label", label: "White-label" },

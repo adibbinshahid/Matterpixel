@@ -36,8 +36,8 @@ export const standard = {
   entries: [
     {
       id: "01",
-      value: "90+ PageSpeed",
-      terms: "Minimum 90+ Google PageSpeed score on every build, or it isn't finished.",
+      value: "Built in your accounts",
+      terms: "Sites, workflows and data live in accounts you control. You own everything we build.",
     },
     {
       id: "02",
@@ -56,8 +56,8 @@ export const standard = {
     },
     {
       id: "05",
-      value: "12h reply",
-      terms: "We reply within 12 hours, 7 days a week. No exceptions, no queue.",
+      value: "Instant AI reply",
+      terms: "Instant AI reply · human within 12h, 7 days a week. No exceptions, no queue.",
     },
   ],
 };
@@ -105,18 +105,18 @@ export const proofBoard = {
       bleed: false,
     },
     {
-      value: "90+",
-      unit: "pagespeed",
-      label: "Minimum",
-      note: "The performance floor every build has to clear.",
+      value: "Built",
+      unit: "in your accounts",
+      label: "You own it",
+      note: "Sites, workflows and data live in accounts you control.",
       scale: 3,
       bleed: false,
     },
     {
       value: "12h",
-      unit: "reply",
+      unit: "human reply",
       label: "Reply time",
-      note: "Within 12 hours, 7 days a week.",
+      note: "Instant AI reply · human within 12h.",
       scale: 3,
       bleed: false,
     },

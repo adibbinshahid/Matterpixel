@@ -111,12 +111,17 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.matterpixel.com/services/ai-automation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.matterpixel.com/services/web-app-development</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.matterpixel.com/services/ai-automation</loc>
+    <loc>https://www.matterpixel.com/services/business-software</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

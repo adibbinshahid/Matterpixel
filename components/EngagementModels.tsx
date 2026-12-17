@@ -250,6 +250,11 @@ export function EngagementModels({ firstSection = false }: { firstSection?: bool
                         {m.tag}
                       </span>
                     )}
+                    {"showTag" in m && m.showTag && (
+                      <span className="whitespace-nowrap rounded-full border border-line px-2.5 py-1 text-xs font-extrabold uppercase leading-none tracking-[0.12em] text-ink-soft max-lg:hidden">
+                        {m.tag}
+                      </span>
+                    )}
                     </span>
                   </div>
 
@@ -269,6 +274,11 @@ export function EngagementModels({ firstSection = false }: { firstSection?: bool
                           {m.tag}
                         </span>
                       )}
+                      {"showTag" in m && m.showTag && (
+                        <span className="whitespace-nowrap rounded-full border border-line px-2.5 py-1 text-xs font-extrabold uppercase leading-none tracking-[0.12em] text-ink-soft lg:hidden">
+                          {m.tag}
+                        </span>
+                      )}
                     </h3>
                     <p
                       className={`mt-2 font-avenir text-[1.75rem] font-extrabold leading-none tracking-tight lg:mt-3 lg:text-[2rem] transition-colors duration-200 ${
@@ -277,7 +287,11 @@ export function EngagementModels({ firstSection = false }: { firstSection?: bool
                     >
                       {m.anchor}
                     </p>
-                    <p className="mt-1.5 text-sm font-medium text-ink-soft lg:mt-2">{m.anchorNote}</p>
+                    <p className="mt-1.5 text-sm font-medium text-ink-soft lg:mt-2">
+                      {m.anchorNote}
+                      {"altPrice" in m && <span className="mt-0.5 block font-semibold text-ink">{m.altPrice}</span>}
+                      {"assurance" in m && <span className="mt-0.5 block">{m.assurance}</span>}
+                    </p>
                     <p className="mt-3 text-sm leading-relaxed text-ink-soft max-md:line-clamp-3 lg:mt-4 lg:text-base short:lg:mt-3 short:lg:line-clamp-2 short:lg:text-sm">{m.desc}</p>
                     <ul className="mt-3 flex flex-col gap-1.5 self-start border-t border-line pt-3 lg:mt-4 lg:gap-2 lg:pt-4 short:lg:mt-3 short:lg:gap-1.5 short:lg:pt-3">
                       {m.features.map((f, k) => (

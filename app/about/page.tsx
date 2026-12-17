@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
-    "Founder-led by Adib Bin Shahid, built with vetted specialists in engineering, growth, AI automation and content. One person accountable from call to launch.",
+    "Founder-led by Adib Bin Shahid, built with vetted specialists in AI automation, engineering, growth and content. One person accountable from call to launch.",
   path: "/about",
   eyebrow: "About the studio",
 });
@@ -29,7 +29,7 @@ export default function AboutPage() {
             One person <Hl tone="magenta">accountable</Hl>.
           </>,
         ]}
-        lede="Founder-led, built with vetted specialists in engineering, digital marketing, AI automation and AI content. Adib directs the work and stays your single point of contact throughout."
+        lede="Founder-led, built with vetted specialists in AI automation, engineering, digital growth and AI content. Adib directs the work and stays your single point of contact."
         tone="light"
       />
       <div className="home-blue relative">
@@ -44,7 +44,7 @@ export default function AboutPage() {
           </>
         }
         lede={foundingOffer.body}
-        note={`${foundingOffer.terms} ${foundingOffer.micro}`}
+        note={[foundingOffer.terms, foundingOffer.micro].filter(Boolean).join(" ")}
       />
     </DarkPage>
   );

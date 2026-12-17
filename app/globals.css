@@ -280,6 +280,40 @@
    over slow 4G that was ~2.4s of "element render delay" — the hero
    subheadline was the LCP element, and it was invisible for that whole
    window while the markup sat there fully parsed and ready to paint. */
+/* Hero rotating word: vertical swipe. All words share one grid cell; the
+   cell clips (with room for descenders), the live word sits at rest, the
+   leaving word exits upward, and waiting words park below with no
+   transition so they never visibly travel back. */
+.word-swap-clip {
+  display: inline-grid;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  vertical-align: bottom;
+}
+.word-swap {
+  grid-area: 1 / 1;
+  justify-self: center;
+  white-space: nowrap;
+  transform: translateY(110%);
+  opacity: 0;
+  transition: none;
+}
+.word-swap[data-state="live"] {
+  transform: translateY(0);
+  opacity: 1;
+  transition:
+    transform 0.6s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.45s ease-out 0.1s;
+}
+.word-swap[data-state="out"] {
+  transform: translateY(-110%);
+  opacity: 0;
+  transition:
+    transform 0.6s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.35s ease-in;
+}
+
 .hero-rise {
   animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -1447,19 +1481,13 @@ html.cal-modal-open body {
   opacity: 0;
 }
 
-/* Phone hero headline: as large as the phone allows. --hero-mid (the
-   "websites and / AI systems" lines) is the smaller of
-     · width fit: "websites and" is 5.76em wide, so (100vw − 2×24px gutter)
-       ÷ 5.95 fills the line with a hair to spare, and
-     · height fit: everything else in the first screen (nav, subline, the
-       two CTA lines, pills, stats band) needs ~30rem; the headline is
-       4.24 × --hero-mid tall (2 lines at 1.0 + 3 at 0.69 × 1.08).
-   --hero-small is scaled so "that win customers" (8.33em) fills the same
-   width as "websites and". */
+/* Phone hero headline: the rotating word as large as the phone allows —
+   the smaller of a width fit ("AUTOMATIONS" in caps is ~7.2em wide, so
+   (100vw − 2×24px gutter) ÷ 7.6 fills it with a hair to spare) and a
+   height fit for very short screens. The lead-in line is 0.55× this. */
 @media (max-width: 767px) {
   :root {
-    --hero-mid: clamp(2rem, min(calc((100vw - 3rem) / 5.95), calc((100svh - 30rem) / 4.24)), 4.75rem);
-    --hero-small: calc(var(--hero-mid) * 0.69);
+    --hero-head: clamp(2rem, min(calc((100vw - 3rem) / 7.6), calc((100svh - 28rem) / 2.2)), 4rem);
   }
 }
 
@@ -2477,6 +2505,14 @@ canvas[hidden] {
   background-color: var(--grid-box-fill);
   border: 1px solid var(--grid-box-stroke);
   box-shadow: var(--grid-box-glow);
+}
+/* On a light ground there is no grid to knock back: a grid box becomes a
+   white card on the light hairline (the Ownership block on the light
+   service-detail pages). */
+.home-light {
+  --grid-box-fill: var(--paper-2);
+  --grid-box-stroke: var(--line);
+  --grid-box-glow: 0 1px 2px rgba(11, 12, 14, 0.04);
 }
 .grid-stroke {
   border: 1px solid var(--grid-box-stroke);

@@ -4,18 +4,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence, type Variants } from "motion/react";
-import { ArrowRight, ArrowUpRight, FileText, Images, Play, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bot, FileText, Images, MousePointerClick, Play, Sparkles, Workflow, Zap } from "lucide-react";
 import { LighthouseScores } from "@/components/LighthouseScores";
 import { SpecStrip } from "@/components/ProjectMedia";
 /* Type-only, so none of the project content follows this import into the
    client bundle — the cards and the lane labels both arrive as props. */
-import type { Medium, WorkCard } from "@/content/projects";
+import type { WorkCard, WorkLane } from "@/content/projects";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { EASE, cn } from "@/lib/utils";
 
-type Filter = Medium | "all";
+type Filter = WorkLane | "all";
 
-type Lane = { id: Medium; label: string; empty: string };
+type Lane = { id: WorkLane; label: string; empty: string };
 
 /**
  * The whole result set animates as one keyed lane, driven from the parent
@@ -96,6 +96,8 @@ function CardWell({ project, index }: { project: WorkCard; index: number }) {
     v.currentTime = 0;
   }, []);
 
+  if (project.medium === "automation") return <AutomationWell />;
+
   if (!lead) {
     return (
       <Image
@@ -131,6 +133,35 @@ function CardWell({ project, index }: { project: WorkCard; index: number }) {
         {lead.duration ?? "film"}
       </span>
     </>
+  );
+}
+
+/** The automation card has no screenshot to show, so its well draws the
+ * thing itself: three steps of a workflow on the same paper ground the
+ * captures sit on, joined by one rule. Static at rest; it takes the card's
+ * shared push-in on hover like every other well. */
+const AUTOMATION_STEPS = [
+  { icon: Zap, label: "Trigger" },
+  { icon: Bot, label: "AI step" },
+  { icon: Workflow, label: "Action" },
+] as const;
+
+function AutomationWell() {
+  return (
+    <div className="project-card-shot absolute inset-0 flex origin-top items-center justify-center bg-[radial-gradient(circle_at_1px_1px,rgba(22,22,28,0.09)_1px,transparent_0)] [background-size:18px_18px] will-change-[scale]">
+      <ol className="relative flex items-center gap-3 sm:gap-4" aria-label="Trigger, AI step, action">
+        <span aria-hidden="true" className="absolute inset-x-6 top-1/2 h-px -translate-y-1/2 bg-[var(--accent)] opacity-40" />
+        {AUTOMATION_STEPS.map(({ icon: Icon, label }) => (
+          <li
+            key={label}
+            className="relative flex flex-col items-center gap-2 rounded-[0.875rem] border border-line bg-paper px-3.5 py-3 shadow-[0_6px_18px_-10px_rgba(22,22,28,0.35)]"
+          >
+            <Icon className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
+            <span className="font-mono text-[11px] tracking-tight text-ink-soft">{label}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
@@ -249,6 +280,18 @@ function ProjectCard({ project, index, reduced }: { project: WorkCard; index: nu
               {project.name}
             </h3>
             <p className="mt-2 text-[13px] leading-relaxed text-ink-soft">{project.oneLiner}</p>
+            {project.tags && project.tags.length > 0 && (
+              <ul className="mt-3 flex flex-wrap gap-1.5">
+                {project.tags.map((t) => (
+                  <li
+                    key={t}
+                    className="rounded-full border border-[color-mix(in_srgb,var(--accent)_35%,transparent)] px-2.5 py-1 text-xs font-semibold leading-none text-[var(--accent)]"
+                  >
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           {/* The card's real argument, and the reason all four categories
@@ -257,7 +300,7 @@ function ProjectCard({ project, index, reduced }: { project: WorkCard; index: nu
               full is what makes them checkable. Fixed width at lg so the
               four boxes stay square-ish and every card's block lines up
               across the row regardless of how long its summary runs. */}
-          {project.lighthouse ? (
+          {project.medium === "automation" ? null : project.lighthouse ? (
             <LighthouseScores
               scores={project.lighthouse}
               size="sm"
@@ -278,11 +321,15 @@ function ProjectCard({ project, index, reduced }: { project: WorkCard; index: nu
               leaves the live-site pill as the only other hit area — hence
               the z-10, which lifts it back above that ::after overlay. */}
           <Link
-            href={`/projects/${project.slug}`}
+            href={project.href ?? `/projects/${project.slug}`}
             className="inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-ink transition-colors duration-300 after:absolute after:inset-0 after:content-[''] group-hover:text-blue"
           >
-            <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
-            Case study
+            {project.href ? (
+              <MousePointerClick className="h-4 w-4 shrink-0" aria-hidden="true" />
+            ) : (
+              <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
+            )}
+            {project.hrefLabel ?? "Case study"}
             <ArrowRight className="project-card-arrow h-4 w-4" />
           </Link>
           {project.liveDemoUrl ? (
@@ -295,7 +342,7 @@ function ProjectCard({ project, index, reduced }: { project: WorkCard; index: nu
               Live site
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-[var(--ease-site)] group-hover/live:translate-x-0.5 group-hover/live:-translate-y-0.5" />
             </a>
-          ) : (
+          ) : project.medium === "automation" ? null : (
             /* Deliberately not a link. A media project's only destination is
                the case study the whole card already points at, and a second
                button going to the same place is a decision the visitor has

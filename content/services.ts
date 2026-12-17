@@ -8,7 +8,9 @@ export type Service = {
   id: string;
   title: string;
   shortDesc: string;
-  startingPrice: number;
+  /** null = custom-quoted; `customPrice` then says how it is priced. */
+  startingPrice: number | null;
+  customPrice?: string;
   heroClaim: string;
   intro: string;
   deliverables: string[];
@@ -25,12 +27,25 @@ export type Service = {
   frequentlyRequested?: string[];
   whyChooseUs?: string[];
   /** Business-software scope, rendered as its own anchored group
-   * (`#software`) on the web-app detail page until it gets a page of its own. */
+   * (`#software`) on the web-app detail page. The full offer has its own
+   * page (`business-software`). */
   businessSoftware?: string[];
   proofNote?: string;
   /** Replaces the "see the work" line above the projects link when no
    * published project shows this service — said plainly, never implied. */
   projectsNote?: string;
+  /** Replaces the projects band (line + link) entirely, e.g. to point at
+   * live samples instead of the project list. */
+  projectsLink?: { text: string; href: string; label: string };
+  /** "Starting prices" block: problem packages (content/packages.ts) by
+   * slug, so name and price come from the one source the picker uses. */
+  startingPackages?: string[];
+  /** "Examples" block: short cards of typical builds. */
+  examples?: { title: string; desc: string }[];
+  /** Published case studies that show this service, with what to look at. */
+  proof?: { projectSlug: string; label: string }[];
+  /** Renders the shared Ownership block (components/home/Ownership). */
+  showOwnership?: boolean;
   processNote: string;
   faq: { q: string; a: string }[];
   metaKeyword: string;
@@ -38,8 +53,67 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: "web-app-development",
+    slug: "ai-automation",
     id: "01",
+    title: "AI Automation",
+    shortDesc:
+      "Custom AI agents and workflow automation that cut manual work and connect your tools together.",
+    startingPrice: 300,
+    heroClaim: "AI automation that removes the busywork, not the judgment.",
+    intro:
+      "We build AI agents and automated workflows that take repetitive, manual work off your team's plate. From lead handling to internal ops, every automation is scoped around a real bottleneck and wired into the tools you already use, not a generic bot bolted on top.",
+    deliverables: [
+      "Workflow automation across your existing tools (CRM, email, sheets, forms)",
+      "Custom AI agents for support, sales, and internal ops",
+      "AI chatbots trained on your business data",
+      "Zapier / n8n / Make automation pipelines",
+      "API integrations between disconnected systems",
+      "Document and data processing automation",
+      "Internal AI tools and dashboards",
+      "Testing, monitoring, and handoff documentation",
+    ],
+    capabilities: [
+      "Lead qualification & follow-up automation",
+      "AI customer support agents",
+      "Internal ops & reporting automation",
+      "CRM and email workflow automation",
+      "Document/data extraction pipelines",
+      "AI-powered internal tools",
+      "Third-party API integrations",
+      "Automation audits for existing stacks",
+    ],
+    startingPackages: ["starter-workflow", "lead-engine", "ops-automation"],
+    examples: [
+      { title: "Instant lead reply", desc: "Every new inquiry gets a helpful answer in seconds, day or night." },
+      { title: "Missed-call text-back", desc: "A missed call triggers a text, so the lead doesn't call the next business." },
+      { title: "Booking + reminders", desc: "Customers book themselves in; reminders cut the no-shows." },
+      { title: "Invoice/document → spreadsheet", desc: "Invoices and forms read and typed into your sheet automatically." },
+      { title: "Inbox triage + draft replies", desc: "Mail sorted by what it needs, with a reply drafted for you to send." },
+      { title: "Weekly report written by AI", desc: "Your numbers pulled together and summarised in plain English." },
+    ],
+    showOwnership: true,
+    projectsLink: { text: "Try live automation samples.", href: "/automation-samples", label: "Try the samples" },
+    processNote:
+      "We start by mapping where your team's time actually goes, then automate the parts that don't need a human judgment call.",
+    faq: [
+      {
+        q: "What kind of tasks are worth automating?",
+        a: "Anything repetitive, rules-based, or high-volume — lead follow-up, data entry, report generation, support triage. We'll tell you honestly if a task isn't a good automation fit.",
+      },
+      {
+        q: "Do you build on top of tools we already use?",
+        a: "Yes — we connect into your existing CRM, inbox, and spreadsheets rather than asking you to migrate to a new platform.",
+      },
+      {
+        q: "Who maintains the automation after launch?",
+        a: "We hand off full documentation, and offer ongoing monitoring and iteration if you'd rather we keep owning it.",
+      },
+    ],
+    metaKeyword: "AI automation agency",
+  },
+  {
+    slug: "web-app-development",
+    id: "02",
     title: "Web & App Development",
     shortDesc:
       "Modern websites and web applications engineered for speed, scalability, and long-term maintainability.",
@@ -113,52 +187,53 @@ export const services: Service[] = [
     metaKeyword: "web development agency",
   },
   {
-    slug: "ai-automation",
-    id: "02",
-    title: "AI Automation",
+    slug: "business-software",
+    id: "03",
+    title: "Business Software",
     shortDesc:
-      "Custom AI agents and workflow automation that cut manual work and connect your tools together.",
-    startingPrice: 300,
-    heroClaim: "AI automation that removes the busywork, not the judgment.",
+      "Dashboards, internal tools, portals and lightweight CRMs built around how your business actually runs.",
+    startingPrice: null,
+    customPrice: "Custom quote after scope call",
+    heroClaim: "Software shaped to how your business actually runs.",
     intro:
-      "We build AI agents and automated workflows that take repetitive, manual work off your team's plate. From lead handling to internal ops, every automation is scoped around a real bottleneck and wired into the tools you already use, not a generic bot bolted on top.",
+      "Off-the-shelf tools make your team work their way. We build the portal, dashboard or admin your business needs around the way you already work, with the right people seeing the right things and nothing you will never use.",
     deliverables: [
-      "Workflow automation across your existing tools (CRM, email, sheets, forms)",
-      "Custom AI agents for support, sales, and internal ops",
-      "AI chatbots trained on your business data",
-      "Zapier / n8n / Make automation pipelines",
-      "API integrations between disconnected systems",
-      "Document and data processing automation",
-      "Internal AI tools and dashboards",
-      "Testing, monitoring, and handoff documentation",
+      "Client portals",
+      "Internal dashboards",
+      "Lightweight CRMs",
+      "Admin panels",
+      "Booking & intake systems",
+      "Role-based access",
     ],
-    capabilities: [
-      "Lead qualification & follow-up automation",
-      "AI customer support agents",
-      "Internal ops & reporting automation",
-      "CRM and email workflow automation",
-      "Document/data extraction pipelines",
-      "AI-powered internal tools",
-      "Third-party API integrations",
-      "Automation audits for existing stacks",
+    integrations: [
+      "Your existing CRM, inbox and spreadsheets",
+      "Payments and invoicing",
+      "Calendars and booking tools",
+      "Authentication and single sign-on",
     ],
+    ongoingSupport: ["Maintenance", "Feature development", "Monitoring", "Bug fixes"],
+    proof: [
+      { projectSlug: "mindwell", label: "Staff portal and patient intake" },
+      { projectSlug: "shopsphere", label: "Admin panel" },
+    ],
+    showOwnership: true,
     processNote:
-      "We start by mapping where your team's time actually goes, then automate the parts that don't need a human judgment call.",
+      "We start with a scope call to map who uses it and what they need to do, then send a fixed quote before any code is written.",
     faq: [
       {
-        q: "What kind of tasks are worth automating?",
-        a: "Anything repetitive, rules-based, or high-volume — lead follow-up, data entry, report generation, support triage. We'll tell you honestly if a task isn't a good automation fit.",
+        q: "How is it priced?",
+        a: "Custom quote after a scope call. Once the scope is agreed the price is fixed, so it does not grow mid-build.",
       },
       {
-        q: "Do you build on top of tools we already use?",
-        a: "Yes — we connect into your existing CRM, inbox, and spreadsheets rather than asking you to migrate to a new platform.",
+        q: "Can it work with the tools we already use?",
+        a: "Yes. We connect it to your existing CRM, inbox, spreadsheets and payment tools rather than asking you to replace them.",
       },
       {
-        q: "Who maintains the automation after launch?",
-        a: "We hand off full documentation, and offer ongoing monitoring and iteration if you'd rather we keep owning it.",
+        q: "Who owns the software?",
+        a: "You do. It is built in your accounts, and you get the code, full logins and documentation.",
       },
     ],
-    metaKeyword: "AI automation agency",
+    metaKeyword: "custom business software development",
   },
   {
     slug: "branding-identity",
@@ -415,11 +490,11 @@ export const services: Service[] = [
 
 /**
  * The service catalogue as it's presented in listings (home carousel,
- * /services grid, contact form) — six offerings in this order. Mostly 1:1
- * with a detail page in `services`, with two exceptions: Business Software
- * has no page yet and points at its section on the web-app page, and AI
- * product visuals + video are sold as one line and land on the photography
- * page (the video page is still reachable from there and the sitemap).
+ * /services grid, contact form) — six offerings in this order; the three
+ * marked `extra` are secondary and listed compactly. 1:1 with a detail
+ * page in `services`, except that AI product visuals + video are sold as
+ * one line and land on the photography page (the video page is still
+ * reachable from there and the sitemap).
  */
 export type ServiceListing = {
   /** Stable key for icons/imagery — the detail-page slug where one exists. */
@@ -430,6 +505,9 @@ export type ServiceListing = {
   /** null = custom-quoted, matching the stack builder's "Custom quote". */
   startingPrice: number | null;
   href: string;
+  /** Secondary offer: shown in the compact "Also available" row, not as a
+   * main card. */
+  extra?: boolean;
 };
 
 function detail(slug: string): Service {
@@ -440,20 +518,20 @@ function detail(slug: string): Service {
 
 export const serviceLineup: ServiceListing[] = [
   {
-    key: "web-app-development",
-    id: "01",
-    title: "Web & App Development",
-    shortDesc: detail("web-app-development").shortDesc,
-    startingPrice: detail("web-app-development").startingPrice,
-    href: "/services/web-app-development",
-  },
-  {
     key: "ai-automation",
-    id: "02",
+    id: "01",
     title: "AI Automation",
     shortDesc: detail("ai-automation").shortDesc,
     startingPrice: detail("ai-automation").startingPrice,
     href: "/services/ai-automation",
+  },
+  {
+    key: "web-app-development",
+    id: "02",
+    title: "Web & App Development",
+    shortDesc: detail("web-app-development").shortDesc,
+    startingPrice: detail("web-app-development").startingPrice,
+    href: "/services/web-app-development",
   },
   {
     key: "business-software",
@@ -462,10 +540,11 @@ export const serviceLineup: ServiceListing[] = [
     shortDesc:
       "Dashboards, internal tools, portals and lightweight CRMs built around how your business actually runs.",
     startingPrice: null,
-    href: "/services/web-app-development#software",
+    href: "/services/business-software",
   },
   {
     key: "branding-identity",
+    extra: true,
     id: "04",
     title: "Branding & Identity",
     shortDesc: detail("branding-identity").shortDesc,
@@ -474,6 +553,7 @@ export const serviceLineup: ServiceListing[] = [
   },
   {
     key: "ai-product-photography",
+    extra: true,
     id: "05",
     title: "AI Product Visuals & Video",
     shortDesc: "Studio-quality product imagery and cinematic short-form video, AI-assisted and hand-refined.",
@@ -482,6 +562,7 @@ export const serviceLineup: ServiceListing[] = [
   },
   {
     key: "seo-growth",
+    extra: true,
     id: "06",
     title: "SEO & Digital Marketing",
     shortDesc: detail("seo-growth").shortDesc,

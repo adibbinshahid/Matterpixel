@@ -10,7 +10,7 @@ export const engagementModelsIntro = {
  * homepage draws them in (one project → ongoing → embedded). `anchor` is
  * the price set large on the spectrum and `anchorNote` the line under it;
  * both restate the pricing facts already agreed for each model, nothing
- * new. Growth Partner has no published price, so it anchors on its terms.
+ * new. Agency Partner has no published price, so it anchors on its terms.
  */
 export const engagementModels = [
   {
@@ -25,19 +25,25 @@ export const engagementModels = [
   },
   {
     stage: "Ongoing",
-    tag: "Best for ongoing needs",
-    title: "Support and Growth",
+    tag: "Not required",
+    /** Shown as a quiet pill: the care plan is opt-in, never a condition. */
+    showTag: true,
+    title: "Optional Care Plan",
     desc: "Keep what we've built fast, secure, and improving with an ongoing retainer covering maintenance, content, or growth.",
     features: ["Updates and monitoring on a set cadence", "Priority turnaround on requests", "Flexible scope across services, not locked to one"],
     anchor: "$149/mo",
     anchorNote: "First 6 months free with any build.",
+    /** A second line under the note. [EDIT] Hourly rate still to be confirmed. */
+    altPrice: "Or pay per fix: $40/hr",
+    /** Closing line: the build never depends on this plan. */
+    assurance: "Your system runs without us.",
     featured: false,
   },
   {
     stage: "Embedded",
     tag: "Best for long-term work",
-    title: "Growth Partner",
-    desc: "Ongoing builds across web, apps, software and AI, with capacity reserved for you every month.",
+    title: "Agency Partner",
+    desc: "Reserved monthly capacity for agencies: web, apps and automations under your brand.",
     features: ["Monthly engagement, scales up or down", "Priority turnaround", "Dedicated monthly capacity"],
     anchor: "Monthly",
     anchorNote: "Scoped to your roadmap, scales up or down.",

@@ -6,7 +6,7 @@
  * `?stack=` — one source, so the quote a visitor saw is the quote we get.
  *
  * Prices must match the pitch deck and content/services.ts. Before/after
- * stats are typical outcomes for the package, shown under a "Typical"
+ * stats are the outcome each package aims for, shown under a "Target"
  * label — they are not results from a named client.
  */
 
@@ -31,6 +31,8 @@ export type ProblemPackage = {
   items: string[];
   timeline: string;
   priceFrom: number;
+  /** Optional small line under the price, e.g. an add-on. */
+  addOn?: string;
   /** Answers the inquiry's "what do you need" question for a visitor who
    * arrives from this package, so that step is skipped. */
   projectTypes: ProjectType[];
@@ -40,9 +42,79 @@ export type ProblemPackage = {
    * `noProofNote` then says so plainly instead of borrowing a build. */
   proof?: { projectSlug: string; label?: string };
   noProofNote?: string;
+  /** A one-line text link to a build that shows part of the package (used
+   * in place of the proof card when the build isn't the whole package). */
+  proofLink?: { text: string; href: string };
 };
 
 export const problemPackages: ProblemPackage[] = [
+  {
+    slug: "lead-engine",
+    problem: "Leads wait hours for a reply",
+    name: "Lead Engine",
+    headline: "Every lead answered in seconds, booked automatically.",
+    beforeAfter: {
+      kind: "stats",
+      before: { value: 4, unit: "h", label: "to reply" },
+      after: { value: 30, unit: "s", label: "to reply" },
+    },
+    items: [
+      "Works with your existing site",
+      "AI chat + WhatsApp replies",
+      "Booking + reminders",
+      "CRM pipeline",
+      "Automatic follow-ups",
+    ],
+    timeline: "14–21 days",
+    // [EDIT] Starting price still to be confirmed.
+    priceFrom: 800,
+    addOn: "Need a new site? Add Fast Site.",
+    projectTypes: ["AI automation"],
+    proofLink: { text: "Booking & intake flow — see it in MindWell", href: "/projects/mindwell" },
+  },
+  {
+    slug: "ops-automation",
+    problem: "My team drowns in manual work",
+    name: "Ops Automation",
+    headline: "Stop copy-paste. Let workflows run the busywork.",
+    beforeAfter: {
+      kind: "stats",
+      before: { value: 10, unit: "h/week", label: "manual work" },
+      after: { value: 1, unit: "h/week", label: "manual work" },
+    },
+    items: [
+      "Process mapping",
+      "n8n + AI workflows",
+      "Connects Sheets, CRM and store",
+      "Invoices and reports on autopilot",
+      "You own every workflow",
+    ],
+    timeline: "7–14 days",
+    priceFrom: 500,
+    projectTypes: ["AI automation"],
+  },
+  {
+    slug: "starter-workflow",
+    problem: "After-hours inquiries and missed calls go unanswered",
+    name: "Starter Workflow",
+    headline: "Automate one task this week.",
+    beforeAfter: {
+      kind: "stats",
+      before: { value: 12, unit: "h", label: "after-hours wait" },
+      after: { value: 1, unit: "min", label: "to reply" },
+    },
+    items: [
+      "One automation, end to end",
+      "Missed-call text-back, form auto-reply or similar",
+      "Set up in your own accounts",
+      "Handover doc + walkthrough",
+      "You own the workflow",
+    ],
+    timeline: "5–7 days",
+    // [EDIT] Starting price still to be confirmed.
+    priceFrom: 300,
+    projectTypes: ["AI automation"],
+  },
   {
     slug: "fast-site",
     problem: "My site is slow or looks dated",
@@ -65,75 +137,6 @@ export const problemPackages: ProblemPackage[] = [
     projectTypes: ["New website"],
     proof: { projectSlug: "shopsphere" },
   },
-  {
-    slug: "lead-engine",
-    problem: "Leads wait hours for a reply",
-    name: "Lead Engine",
-    headline: "Every lead answered in seconds, booked automatically.",
-    beforeAfter: {
-      kind: "stats",
-      before: { value: 4, unit: "h", label: "to reply" },
-      after: { value: 30, unit: "s", label: "to reply" },
-    },
-    items: [
-      "Fast Site included",
-      "AI chat + WhatsApp replies",
-      "Booking + reminders",
-      "CRM pipeline",
-      "Automatic follow-ups",
-    ],
-    timeline: "14–21 days",
-    priceFrom: 1200,
-    projectTypes: ["New website", "AI automation"],
-    proof: { projectSlug: "mindwell" },
-  },
-  {
-    slug: "ops-automation",
-    problem: "My team drowns in manual work",
-    name: "Ops Automation",
-    headline: "Stop copy-paste. Let workflows run the busywork.",
-    beforeAfter: {
-      kind: "stats",
-      before: { value: 10, unit: "h/week", label: "manual work" },
-      after: { value: 1, unit: "h/week", label: "manual work" },
-    },
-    items: [
-      "Process mapping",
-      "n8n + AI workflows",
-      "Connects Sheets, CRM and store",
-      "Invoices and reports on autopilot",
-      "You own every workflow",
-    ],
-    timeline: "7–14 days",
-    priceFrom: 500,
-    projectTypes: ["AI automation"],
-    noProofNote:
-      "No public automation build yet: workflows run inside a business's own tools. On the free audit call we map yours and show where the hours go.",
-  },
-  {
-    slug: "brand-visuals",
-    problem: "My brand looks like everyone else",
-    name: "AI Product Visuals",
-    headline: "Look premium without a photoshoot.",
-    beforeAfter: {
-      kind: "image",
-      src: "/projects/ai-product-photography/03.webp",
-      alt: "A face-cream jar photographed on a table, beside the campaign visual made from it.",
-      before: "Phone photo",
-      after: "Campaign visual",
-    },
-    items: [
-      "AI product visuals",
-      "Video ads",
-      "Social kit",
-      "Usage rights included",
-      "Full brand identity as an add-on",
-    ],
-    timeline: "5–10 days",
-    priceFrom: 300,
-    projectTypes: ["AI visuals & video"],
-    proof: { projectSlug: "ai-product-photography", label: "AI visuals gallery" },
-  },
 ];
 
 export function getProblemPackage(slug: string | undefined) {
@@ -143,23 +146,36 @@ export function getProblemPackage(slug: string | undefined) {
 /* ── Build your own stack ────────────────────────────────────────────── */
 
 export type StackIcon =
-  | "website"
-  | "webapp"
+  | "workflow"
   | "chatbot"
   | "whatsapp"
-  | "crm"
   | "booking"
+  | "crm"
+  | "extraction"
+  | "inbox"
+  | "reports"
+  | "website"
+  | "webapp"
   | "software"
   | "branding"
   | "visuals"
   | "seo"
   | "care";
 
+/**
+ * Where a card sits in the builder: the automation pieces lead, the build
+ * work follows, and the secondary offers sit in a smaller "Also available"
+ * row underneath. The care plan has no group: it is an optional add-on,
+ * shown on its own after the build group.
+ */
+export type StackGroup = "automation" | "build" | "extra";
+
 export type StackItem = {
   id: string;
   icon: StackIcon;
   name: string;
   benefit: string;
+  group?: StackGroup;
   /** One-off price range in USD. Omitted for custom-quoted items. */
   price?: { min: number; max: number };
   /** Custom-quoted: adds "+ custom quote" to the total instead of a range. */
@@ -174,27 +190,22 @@ export type StackItem = {
   projectType?: ProjectType;
 };
 
+/** Catalogue order is display order, and the order a shared `?stack=`
+ * reads back in. */
 export const stackItems: StackItem[] = [
   {
-    id: "website",
-    projectType: "New website",
-    icon: "website",
-    name: "Website",
-    benefit: "Fast, mobile-first site built to convert.",
-    price: { min: 700, max: 1500 },
-    days: { min: 7, max: 14 },
-  },
-  {
-    id: "web-app",
-    projectType: "Web app",
-    icon: "webapp",
-    name: "Web app",
-    benefit: "Logins, dashboards and workflows, built custom.",
-    price: { min: 700, max: 3000 },
-    days: { min: 21, max: 42 },
+    id: "workflow",
+    group: "automation",
+    projectType: "AI automation",
+    icon: "workflow",
+    name: "Custom workflow (n8n/Make)",
+    benefit: "Connects your tools so the busywork runs itself.",
+    price: { min: 300, max: 800 },
+    days: { min: 5, max: 10 },
   },
   {
     id: "ai-chatbot",
+    group: "automation",
     projectType: "AI automation",
     icon: "chatbot",
     name: "AI chatbot",
@@ -204,6 +215,7 @@ export const stackItems: StackItem[] = [
   },
   {
     id: "whatsapp",
+    group: "automation",
     projectType: "AI automation",
     icon: "whatsapp",
     name: "WhatsApp automation",
@@ -212,16 +224,8 @@ export const stackItems: StackItem[] = [
     days: { min: 5, max: 10 },
   },
   {
-    id: "crm",
-    projectType: "AI automation",
-    icon: "crm",
-    name: "CRM & pipeline",
-    benefit: "Every lead tracked from first message to sale.",
-    price: { min: 400, max: 900 },
-    days: { min: 7, max: 14 },
-  },
-  {
     id: "booking",
+    group: "automation",
     projectType: "AI automation",
     icon: "booking",
     name: "Booking system",
@@ -230,7 +234,68 @@ export const stackItems: StackItem[] = [
     days: { min: 5, max: 10 },
   },
   {
+    id: "crm",
+    group: "automation",
+    projectType: "AI automation",
+    icon: "crm",
+    name: "CRM & pipeline",
+    benefit: "Every lead tracked from first message to sale.",
+    price: { min: 400, max: 900 },
+    days: { min: 7, max: 14 },
+  },
+  {
+    id: "doc-extraction",
+    group: "automation",
+    projectType: "AI automation",
+    icon: "extraction",
+    name: "Document → data extraction",
+    benefit: "Invoices and forms read into your spreadsheet.",
+    price: { min: 300, max: 700 },
+    days: { min: 5, max: 10 },
+  },
+  {
+    id: "ai-inbox",
+    group: "automation",
+    projectType: "AI automation",
+    icon: "inbox",
+    name: "AI inbox / email triage",
+    benefit: "Sorts incoming mail and drafts the replies.",
+    price: { min: 300, max: 600 },
+    days: { min: 5, max: 10 },
+  },
+  {
+    id: "auto-reports",
+    group: "automation",
+    projectType: "AI automation",
+    icon: "reports",
+    name: "Automated reports",
+    benefit: "Your numbers, summarised and sent on schedule.",
+    price: { min: 300, max: 600 },
+    days: { min: 5, max: 10 },
+  },
+  {
+    id: "website",
+    group: "build",
+    projectType: "New website",
+    icon: "website",
+    name: "Website",
+    benefit: "Fast, mobile-first site built to convert.",
+    price: { min: 700, max: 1500 },
+    days: { min: 7, max: 14 },
+  },
+  {
+    id: "web-app",
+    group: "build",
+    projectType: "Web app",
+    icon: "webapp",
+    name: "Web app",
+    benefit: "Logins, dashboards and workflows, built custom.",
+    price: { min: 700, max: 3000 },
+    days: { min: 21, max: 42 },
+  },
+  {
     id: "business-software",
+    group: "build",
     projectType: "Business software",
     icon: "software",
     name: "Business software",
@@ -239,7 +304,15 @@ export const stackItems: StackItem[] = [
     days: { min: 21, max: 45 },
   },
   {
+    id: "care-plan",
+    icon: "care",
+    name: "Optional Care Plan",
+    benefit: "Updates, monitoring and fixes every month.",
+    monthly: { price: 149, note: "first 6 months free · not required" },
+  },
+  {
     id: "branding",
+    group: "extra",
     projectType: "Branding & identity",
     icon: "branding",
     name: "Branding",
@@ -249,6 +322,7 @@ export const stackItems: StackItem[] = [
   },
   {
     id: "ai-visuals",
+    group: "extra",
     projectType: "AI visuals & video",
     icon: "visuals",
     name: "AI visuals & video",
@@ -258,19 +332,13 @@ export const stackItems: StackItem[] = [
   },
   {
     id: "seo",
+    group: "extra",
     projectType: "SEO & marketing",
     icon: "seo",
     name: "SEO setup",
     benefit: "Technical SEO so customers can find you.",
     price: { min: 600, max: 1200 },
     days: { min: 7, max: 14 },
-  },
-  {
-    id: "care-plan",
-    icon: "care",
-    name: "Support and Growth",
-    benefit: "Updates, monitoring and fixes every month.",
-    monthly: { price: 149, note: "first 6 months free" },
   },
 ];
 

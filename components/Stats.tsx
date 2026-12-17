@@ -3,10 +3,10 @@
 import { stats } from "@/content/siteConfig";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
-/** Facts the phone hero already shows as pills (90+ PageSpeed, NDA):
- * phones skip them here, so the band adds new proof instead of repeating
- * what sits just above it. */
-const IN_PHONE_HERO = new Set(["90+", "NDA"]);
+/** Facts the phone hero already shows as pills (NDA): phones skip them
+ * here, so the band adds new proof instead of repeating what sits just
+ * above it. */
+const IN_PHONE_HERO = new Set(["NDA"]);
 
 /** Compact chip — number + label side by side, no desc paragraph: a
  * marquee's items are read at a glance while passing by. Sized so labels

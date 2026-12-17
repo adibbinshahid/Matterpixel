@@ -13,6 +13,9 @@ export type PostMeta = {
   updated?: string;
   tag: string;
   readingTime: string;
+  /** Frontmatter `pinned: n` lifts a post to the top of /insights, lowest n
+   * first. Unpinned posts follow, newest first. */
+  pinned?: number;
 };
 
 function estimateReadingTime(content: string): string {
@@ -50,9 +53,19 @@ export function getAllPosts(): PostMeta[] {
       updated: (data.updated as string | undefined) ?? undefined,
       tag: data.tag as string,
       readingTime: estimateReadingTime(content),
+      pinned: typeof data.pinned === "number" ? data.pinned : undefined,
     };
   });
   return posts.sort((a, b) => (a.date < b.date ? 1 : -1));
+}
+
+/** /insights listing order: pinned posts first (by pin number), then the
+ * rest newest first. Only the index uses this; related posts and the
+ * sitemap keep plain date order. */
+export function getListedPosts(): PostMeta[] {
+  const all = getAllPosts();
+  const pinned = all.filter((p) => p.pinned !== undefined).sort((a, b) => a.pinned! - b.pinned!);
+  return [...pinned, ...all.filter((p) => p.pinned === undefined)];
 }
 
 export function getPostBySlug(slug: string) {

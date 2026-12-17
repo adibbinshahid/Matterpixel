@@ -23,6 +23,7 @@ import {
   RotateCcw,
   Send,
   ShieldCheck,
+  Zap,
 } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
 import {
@@ -37,7 +38,7 @@ import {
   type QuoteValues,
 } from "@/lib/schema";
 import type { InquiryPrefill } from "@/content/packages";
-import { CONTACT_EMAIL, WHATSAPP_NUMBER, ctas } from "@/content/siteConfig";
+import { CONTACT_EMAIL, WHATSAPP_NUMBER, brand, ctas } from "@/content/siteConfig";
 import { CalLink } from "@/components/CalLink";
 import { readUtm } from "@/lib/utm";
 import { cn, EASE, DURATIONS } from "@/lib/utils";
@@ -75,18 +76,22 @@ const TABS = [
   {
     id: "chat",
     label: "Quick Question",
-    blurb: "WhatsApp or email · 12h reply",
+    blurb: "WhatsApp or email · instant AI reply",
     icon: MessageCircle,
   },
 ] as const;
 
 const TRUST_POINTS = [
-  { label: "We reply within 12 hours", icon: Clock },
+  { label: brand.replyPromise, icon: Clock },
   { label: "NDA-friendly", icon: FileCheck },
   { label: "Your details stay private", icon: ShieldCheck, href: "/privacy" },
 ] as const satisfies readonly { label: string; icon: unknown; href?: string }[];
 
 type TabId = (typeof TABS)[number]["id"];
+
+/** The rail's fourth card. Not a tab: it opens the quote tab with AI
+ * automation preselected. Built on the server (app/contact/page.tsx). */
+export type AutomateShortcut = { blurb: string; href: string; prefill?: InquiryPrefill };
 
 const TAB_IDS = TABS.map((t) => t.id);
 const DEFAULT_TAB: TabId = "inquiry";
@@ -163,17 +168,22 @@ export function ContactSplit({
   initialTab,
   prefill,
   src,
+  automate,
 }: {
   initialTab?: string;
   prefill?: InquiryPrefill;
   /** `?src=` from the CTA that linked here, already cleaned. */
   src?: string;
+  automate?: AutomateShortcut;
 }) {
   const [active, setActive] = useState<TabId>(isTabId(initialTab) ? initialTab : DEFAULT_TAB);
   // Held from the first render: switching tabs rewrites the URL to a bare
   // `?tab=`, and the page's fresh props would otherwise drop what the
-  // original link carried.
-  const [linkPrefill] = useState(prefill);
+  // original link carried. Replaced only by the automate card.
+  const [linkPrefill, setLinkPrefill] = useState(prefill);
+  /** Bumped by the automate card so the quote form remounts on the new
+   * prefill (its answers and skipped steps are read once, on mount). */
+  const [prefillVersion, setPrefillVersion] = useState(0);
   const [linkSrc] = useState(src);
   const router = useRouter();
   const reduced = useReducedMotion();
@@ -189,6 +199,14 @@ export function ContactSplit({
   const selectTab = (id: TabId) => {
     setActive(id);
     router.replace(`/contact?tab=${id}`, { scroll: false });
+  };
+
+  const selectAutomate = () => {
+    if (!automate) return;
+    setLinkPrefill(automate.prefill);
+    setPrefillVersion((v) => v + 1);
+    setActive("inquiry");
+    router.replace(automate.href, { scroll: false });
   };
 
   return (
@@ -242,7 +260,7 @@ export function ContactSplit({
               className="mt-4 max-w-sm text-[0.95rem] leading-relaxed text-paper/80"
               style={{ textShadow: "0 2px 12px rgba(0,0,0,0.5)" }}
             >
-              Share your ideas. We&rsquo;ll turn them into high-performing digital experiences.
+              Tell us what&rsquo;s slowing you down. We&rsquo;ll show you what to automate or build first.
             </p>
           </motion.div>
 
@@ -251,7 +269,7 @@ export function ContactSplit({
              wrapper only holds the rail's place in the container's
              stagger so the trust row and form card keep their timing. */}
           <motion.div variants={slot}>
-            <TabNav active={active} onSelect={selectTab} />
+            <TabNav active={active} onSelect={selectTab} automate={automate} onAutomate={selectAutomate} />
           </motion.div>
 
           <motion.ul variants={item} className="flex flex-row flex-wrap items-center gap-x-5 gap-y-2">
@@ -314,7 +332,7 @@ export function ContactSplit({
                     exit="exit"
                     className="h-full"
                   >
-                    <InquiryPanel prefill={linkPrefill} src={linkSrc} />
+                    <InquiryPanel key={prefillVersion} prefill={linkPrefill} src={linkSrc} />
                   </motion.div>
                 )}
                 {active === "booking" && (
@@ -353,7 +371,44 @@ const MotionLink = motion.create(Link);
 
 const cardSpring = { type: "spring", stiffness: 320, damping: 32, mass: 0.9 } as const;
 
-function TabNav({ active, onSelect }: { active: TabId; onSelect: (id: TabId) => void }) {
+function TabNav({
+  active,
+  onSelect,
+  automate,
+  onAutomate,
+}: {
+  active: TabId;
+  onSelect: (id: TabId) => void;
+  automate?: AutomateShortcut;
+  onAutomate: () => void;
+}) {
+  /** The three tabs, then the automate card — same card, same entrance,
+   * but it never shows as active: it is a shortcut into the quote tab. */
+  const cards = [
+    ...TABS.map((tab) => ({
+      key: tab.id as string,
+      href: `/contact?tab=${tab.id}`,
+      label: tab.label as string,
+      blurb: tab.blurb as string,
+      icon: tab.icon,
+      isActive: tab.id === active,
+      select: () => onSelect(tab.id),
+    })),
+    ...(automate
+      ? [
+          {
+            key: "automate",
+            href: automate.href,
+            label: "Automate a task",
+            blurb: automate.blurb,
+            icon: Zap,
+            isActive: false,
+            select: onAutomate,
+          },
+        ]
+      : []),
+  ];
+
   /** The entrance delays live in the same `transition` that later drives
    * the active-card padding/hover springs, so they're dropped once the
    * rail has mounted — otherwise every tab switch would sit idle for up
@@ -362,14 +417,14 @@ function TabNav({ active, onSelect }: { active: TabId; onSelect: (id: TabId) => 
 
   return (
     <nav className="flex flex-col gap-3">
-      {TABS.map((tab, i) => {
+      {cards.map((tab, i) => {
         const Icon = tab.icon;
-        const isActive = tab.id === active;
+        const isActive = tab.isActive;
         const entranceDelay = TAB_STAGGER_BASE + i * TAB_STAGGER_STEP;
         return (
           <MotionLink
-            key={tab.id}
-            href={`/contact?tab=${tab.id}`}
+            key={tab.key}
+            href={tab.href}
             scroll={false}
             onClick={(e) => {
               // Same route, search-param-only change — handle it
@@ -378,7 +433,7 @@ function TabNav({ active, onSelect }: { active: TabId; onSelect: (id: TabId) => 
               // right-click-copyable/open-in-new-tab-able and works with
               // JS disabled.
               e.preventDefault();
-              onSelect(tab.id);
+              tab.select();
             }}
             aria-current={isActive}
             initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
@@ -391,7 +446,7 @@ function TabNav({ active, onSelect }: { active: TabId; onSelect: (id: TabId) => 
             }}
             // Last card only — it settles last, so nothing is still
             // mid-entrance when the delays are dropped.
-            onAnimationComplete={i === TABS.length - 1 ? () => setEntered(true) : undefined}
+            onAnimationComplete={i === cards.length - 1 ? () => setEntered(true) : undefined}
             whileHover={{ y: -4, scale: 1.02, transition: cardSpring }}
             whileTap={{ y: -1, scale: 0.99, transition: cardSpring }}
             transition={

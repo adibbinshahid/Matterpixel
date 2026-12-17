@@ -8,13 +8,17 @@ import {
   Check,
   ChevronUp,
   Clapperboard,
+  FileChartColumn,
   Globe,
+  Inbox,
   LayoutDashboard,
   LifeBuoy,
   MessageCircle,
   Palette,
+  ScanText,
   SquareKanban,
   TrendingUp,
+  Workflow,
   type LucideIcon,
 } from "lucide-react";
 import { SectionHeading } from "@/components/home/SectionHeading";
@@ -28,10 +32,15 @@ import {
   parseStack,
   stackItems,
   usd,
+  type StackGroup,
   type StackIcon,
 } from "@/content/packages";
 
 const ICONS: Record<StackIcon, LucideIcon> = {
+  workflow: Workflow,
+  extraction: ScanText,
+  inbox: Inbox,
+  reports: FileChartColumn,
   website: Globe,
   webapp: AppWindow,
   chatbot: Bot,
@@ -46,6 +55,13 @@ const ICONS: Record<StackIcon, LucideIcon> = {
 };
 
 const PARAM = "stack";
+
+/** The care plan is listed with the build group: it only exists alongside
+ * a build, and is never a condition of one. */
+const inGroup = (group: StackGroup) =>
+  stackItems.filter((item) => item.group === group || (group === "build" && !item.group));
+
+const GROUP_LABEL = "text-xs font-bold uppercase tracking-[0.14em] text-ink-soft";
 
 /**
  * Selection lives in the URL (`?stack=website,crm`) so a stack can be
@@ -80,6 +96,46 @@ function useStackParam() {
   };
 
   return [ids, update] as const;
+}
+
+/** The smaller "Also available" card: icon, name and price on one row. */
+function CompactStackCard({
+  id,
+  selected,
+  onToggle,
+}: {
+  id: string;
+  selected: boolean;
+  onToggle: (from: HTMLElement) => void;
+}) {
+  const item = stackItems.find((i) => i.id === id)!;
+  const Icon = ICONS[item.icon];
+  return (
+    <button
+      type="button"
+      aria-pressed={selected}
+      onClick={(e) => onToggle(e.currentTarget)}
+      className={`flex h-full w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-[border-color,background-color,scale] duration-300 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue ${
+        selected ? "border-blue bg-blue/[0.06] shadow-[0_0_0_1px_var(--blue)]" : "border-line bg-white hover:border-blue/50"
+      }`}
+    >
+      <span
+        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-300 ${
+          selected ? "bg-blue text-white" : "bg-blue/10 text-blue"
+        }`}
+      >
+        {selected ? (
+          <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
+        ) : (
+          <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+        )}
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="text-sm font-bold leading-tight text-ink">{item.name}</span>
+        <span className="font-avenir text-xs font-extrabold text-blue">{formatItemPrice(item)}</span>
+      </span>
+    </button>
+  );
 }
 
 function StackCard({
@@ -270,15 +326,41 @@ export function StackBuilder() {
       <SectionHeading eyebrow="Need more than one?" title="Build your own stack." />
 
       <div className="mt-6 grid gap-6 sm:mt-10 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
-        {/* Two-up from the smallest phone: eleven full-width cards ran four
-            screens long. */}
-        <ul className="grid grid-cols-2 gap-2.5 sm:gap-3 xl:grid-cols-3" aria-label="Services to add to your stack">
-          {stackItems.map((item) => (
-            <li key={item.id} data-reveal="block">
-              <StackCard id={item.id} selected={ids.includes(item.id)} onToggle={(from) => toggle(item.id, from)} />
-            </li>
-          ))}
-        </ul>
+        {/* Two-up from the smallest phone: full-width cards ran screens
+            long. Automation leads, build work follows, and the secondary
+            offers sit in a smaller row underneath. */}
+        <div>
+          <p id="stack-automation" data-reveal="block" className={GROUP_LABEL}>
+            Automation
+          </p>
+          <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-3 xl:grid-cols-4" aria-labelledby="stack-automation">
+            {inGroup("automation").map((item) => (
+              <li key={item.id} data-reveal="block">
+                <StackCard id={item.id} selected={ids.includes(item.id)} onToggle={(from) => toggle(item.id, from)} />
+              </li>
+            ))}
+          </ul>
+          <p id="stack-build" data-reveal="block" className={`mt-6 sm:mt-8 ${GROUP_LABEL}`}>
+            Websites, apps &amp; software
+          </p>
+          <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-3 xl:grid-cols-4" aria-labelledby="stack-build">
+            {inGroup("build").map((item) => (
+              <li key={item.id} data-reveal="block">
+                <StackCard id={item.id} selected={ids.includes(item.id)} onToggle={(from) => toggle(item.id, from)} />
+              </li>
+            ))}
+          </ul>
+          <p id="stack-extras" data-reveal="block" className={`mt-6 sm:mt-8 ${GROUP_LABEL}`}>
+            Also available
+          </p>
+          <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3" aria-labelledby="stack-extras">
+            {inGroup("extra").map((item) => (
+              <li key={item.id} data-reveal="block">
+                <CompactStackCard id={item.id} selected={ids.includes(item.id)} onToggle={(from) => toggle(item.id, from)} />
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <aside
           ref={asideRef}

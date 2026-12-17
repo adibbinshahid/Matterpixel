@@ -61,8 +61,36 @@ function ServiceCard({ service }: { service: ServiceListing }) {
   );
 }
 
+/** One secondary service in the compact "Also available" row. */
+function CompactServiceLink({ service }: { service: ServiceListing }) {
+  const Icon = ICON_BY_SLUG[service.key] ?? Code2;
+  return (
+    <li>
+      <Link
+        href={service.href}
+        className="grid-box group flex items-center gap-3 rounded-[var(--mp-radius-md)] px-4 py-3 transition-[border-color,scale] duration-300 active:scale-[0.985]"
+      >
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue/10 text-blue">
+          <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="text-sm font-bold leading-tight text-ink">{service.title}</span>
+          <span className="text-xs text-ink-soft">
+            {service.startingPrice === null ? "Custom quote" : `From $${service.startingPrice.toLocaleString()}`}
+          </span>
+        </span>
+        <ArrowUpRight
+          className="h-4 w-4 shrink-0 text-ink-soft transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink"
+          aria-hidden="true"
+        />
+      </Link>
+    </li>
+  );
+}
+
 /**
- * Service catalogue as a 3x2 card grid — every card links straight to its
+ * Service catalogue: three main cards, then the secondary services as a
+ * compact "Also available" row. Was a 3x2 card grid — every card links straight to its
  * own detail page (app/services/[slug]/page.tsx). Replaces the earlier
  * scroll-driven "spine" diagram: with exactly six services, a card grid
  * scans faster and makes "click for details" an obvious affordance
@@ -91,10 +119,25 @@ export function Services({
         <RevealGroup
           className={`grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-8 ${showHeading ? "mt-20 md:mt-28" : ""}`}
         >
-          {serviceLineup.map((service) => (
-            <ServiceCard key={service.key} service={service} />
-          ))}
+          {serviceLineup
+            .filter((service) => !service.extra)
+            .map((service) => (
+              <ServiceCard key={service.key} service={service} />
+            ))}
         </RevealGroup>
+
+        <Reveal className="mt-8 sm:mt-10">
+          <p id="capabilities-extras" className="text-xs font-bold uppercase tracking-[0.14em] text-ink-soft">
+            Also available
+          </p>
+          <ul aria-labelledby="capabilities-extras" className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4">
+            {serviceLineup
+              .filter((service) => service.extra)
+              .map((service) => (
+                <CompactServiceLink key={service.key} service={service} />
+              ))}
+          </ul>
+        </Reveal>
 
         {showCta && <ServicesCtaBanner className="mt-20" />}
       </div>

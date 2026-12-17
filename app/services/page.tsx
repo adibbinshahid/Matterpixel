@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Services",
   description:
-    "Web and app development, AI automation, business software, branding, AI product visuals and SEO. Founder-led, with fixed quotes before work starts.",
+    "AI automation, websites, web apps and business software for service businesses. Founder-led, fixed quotes, you own everything.",
   path: "/services",
   eyebrow: "Services",
 });
@@ -24,7 +24,7 @@ export const metadata: Metadata = pageMetadata({
  *   ServiceFinder   problem picker → stack builder → custom brief (also
  *                    the homepage's services section); carries the h1
  *   ProofBoard      oversized blue numerals on an irregular, cropped grid
- *   Services        the six-service card system (unchanged)
+ *   Services        three main capability cards + a compact "Also available" row
  *   FounderEditorial portrait plate bled off-edge, counter-parallax type
  *   ProcessSystem   blue full-bleed, sticky rail + scroll-driven connector
  *   ClosingCta      the site's one closing beat (as on every page); here

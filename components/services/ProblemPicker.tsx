@@ -130,7 +130,7 @@ function BeforeAfter({ pkg, play }: { pkg: ProblemPackage; play: boolean }) {
         <StatTile stat={ba.after} tone="after" play={play} />
       </div>
       <p data-m="fade" data-k="ba-cap" data-i="5" className="mt-2.5 text-sm text-ink-soft max-sm:hidden short:lg:hidden">
-        Typical before → after for this package.
+        Target before → after for this package.
       </p>
     </div>
   );
@@ -231,6 +231,7 @@ function PackagePanel({
           <p className="text-sm text-ink-soft sm:text-base">
             From <span className="font-avenir text-lg font-extrabold text-ink sm:text-xl">{usd(pkg.priceFrom)}</span>
             <span className="max-sm:hidden"> · fixed quote</span>
+            {pkg.addOn && <span className="block text-xs font-medium text-ink-soft sm:text-[0.8125rem]">{pkg.addOn}</span>}
           </p>
           {/* Wrapper carries the breakpoint: .btn-brand sets its own display. */}
           <span className="sm:hidden">
@@ -245,7 +246,21 @@ function PackagePanel({
           <CtaLink section="packages" cta="book" variant="text" className="text-ink" />
         </div>
 
-        {proof ? (
+        {pkg.proofLink ? (
+          <Link
+            href={pkg.proofLink.href}
+            data-m="swap"
+            data-i="4"
+            className="group mt-5 flex items-center gap-2 self-start text-sm font-semibold text-ink underline decoration-line underline-offset-4 transition-colors duration-300 hover:decoration-[var(--blue-ink)] max-lg:order-7 max-sm:hidden sm:text-base lg:mt-7 short:lg:mt-5"
+          >
+            <span className="h-1.5 w-1.5 shrink-0 bg-magenta" aria-hidden="true" />
+            {pkg.proofLink.text}
+            <ArrowUpRight
+              className="h-4 w-4 shrink-0 text-ink-soft transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink"
+              aria-hidden="true"
+            />
+          </Link>
+        ) : proof ? (
           <div data-m="swap" data-i="4" className="mt-5 max-lg:order-7 max-sm:hidden lg:mt-7 short:lg:hidden">
             <ProofCard proof={proof} />
           </div>
@@ -491,7 +506,7 @@ export function ProblemPicker({
                 aria-controls={`problem-panel-${pkg.slug}`}
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => select(i)}
-                className={`relative flex min-h-11 shrink-0 snap-center items-center justify-center whitespace-nowrap rounded-full border px-4 py-2 text-center text-[0.8125rem] font-semibold leading-tight transition-[color,border-color,scale] duration-300 active:scale-[0.97] sm:whitespace-normal sm:rounded-2xl sm:px-3 sm:py-1.5 sm:text-sm md:px-4 md:py-2.5 md:text-base lg:text-sm xl:rounded-full xl:text-base ${
+                className={`relative flex min-h-11 max-w-[17rem] shrink-0 snap-center items-center justify-center rounded-full border px-4 py-2 text-center text-[0.8125rem] font-semibold leading-tight transition-[color,border-color,scale] duration-300 active:scale-[0.97] sm:max-w-none sm:rounded-2xl sm:px-3 sm:py-1.5 sm:text-sm md:px-4 md:py-2.5 md:text-base lg:text-sm xl:rounded-full xl:text-base ${
                   isSelected
                     // Selected sits above its neighbours (z-10), so their black
                     // grid-box glow never paints over the blue pill.

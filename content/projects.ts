@@ -47,6 +47,12 @@
  * studio's other two output types and fill in as work is posted. */
 export type Medium = "website" | "ai-image" | "ai-video";
 
+/** The /projects grid's own filter axis: every project medium plus the
+ * automation lane, which links out to live samples rather than to a case
+ * study. Kept apart from `Medium` so the sitemap, the case-study routes and
+ * every `Project` stay exactly as they were. */
+export type WorkLane = Medium | "automation";
+
 export const mediums: { id: Medium; label: string; empty: string }[] = [
   {
     id: "website",
@@ -65,6 +71,16 @@ export const mediums: { id: Medium; label: string; empty: string }[] = [
     empty:
       "AI video work is being prepared for publication. In the meantime, see the AI Video service page for how the work is produced.",
   },
+];
+
+/** Tab order on /projects: All, then Automations, then the project lanes. */
+export const workLanes: { id: WorkLane; label: string; empty: string }[] = [
+  {
+    id: "automation",
+    label: "Automations",
+    empty: "Automation samples are being prepared for publication.",
+  },
+  ...mediums,
 ];
 
 /** The four Lighthouse categories, 0-100, median of three desktop runs. */
@@ -90,6 +106,9 @@ type BaseProject = {
   sector: string;
   accent: "blue" | "magenta";
   oneLiner: string;
+  /** Short feature chips on the grid card — a flow a buyer can try on the
+   * live build, never a vague adjective. Optional; most cards carry none. */
+  tags?: string[];
   /** Two-sentence card summary. */
   summary: string;
   /** The self-set brief this piece answers. Never phrased as client work. */
@@ -290,6 +309,7 @@ export const projects: Project[] = [
     sector: "Healthcare",
     accent: "magenta",
     oneLiner: "A psychiatry clinic site where the person in crisis is never more than one line away from help.",
+    tags: ["Booking + intake flow"],
     summary:
       "A full clinic platform — specialists, services, a four-step booking flow, intake paperwork, and a staff portal. Designed so the most urgent need is served before the marketing is.",
     brief:
@@ -1288,7 +1308,7 @@ export const projects: Project[] = [
     category: "Beauty · Brand Faces",
     sector: "Beauty",
     accent: "magenta",
-    oneLiner: "One face, nine locations, and it stays the same face.",
+    oneLiner: "One face, six outputs, and it stays the same face.",
     summary:
       "Consistent brand personas carried across rooftops, poolsides, gyms and restaurants, plus product-in-hand frames for the skincare sets. Character consistency is the whole exercise.",
     brief:
@@ -1866,11 +1886,16 @@ export const isMediaProject = (p: Project): p is MediaProject => p.medium !== "w
 export type WorkCard = {
   slug: string;
   name: string;
-  medium: Medium;
+  medium: WorkLane;
   sector: string;
   accent: Project["accent"];
   oneLiner: string;
+  /** Empty for the automation card, which draws its own well. */
   cover: string;
+  tags?: string[];
+  /** Overrides the card's target (default: the case study) and its label. */
+  href?: string;
+  hrefLabel?: string;
   /** Websites only — the card's gauge block. */
   lighthouse?: LighthouseScores;
   liveDemoUrl?: string;
@@ -1893,6 +1918,7 @@ export function toWorkCards(list: Project[]): WorkCard[] {
       accent: p.accent,
       oneLiner: p.oneLiner,
       cover: p.cover,
+      tags: p.tags,
     };
     if (p.medium === "website") {
       return { ...base, lighthouse: p.lighthouse, liveDemoUrl: p.liveDemoUrl };
@@ -1907,6 +1933,31 @@ export function toWorkCards(list: Project[]): WorkCard[] {
         : undefined,
     };
   });
+}
+
+/** Automation samples aren't projects (no case study, no media set), so
+ * they enter the grid as cards only. Placeholder target until the samples
+ * page ships. */
+export const automationCards: WorkCard[] = [
+  {
+    slug: "automation-samples",
+    name: "Automation samples — try them live",
+    medium: "automation",
+    sector: "AI Automation",
+    accent: "blue",
+    oneLiner: "Working workflows you can trigger yourself, the same way you can open our builds.",
+    cover: "",
+    href: "/automation-samples",
+    hrefLabel: "Try them live",
+  },
+];
+
+/** Card order in the All view: websites, automations, AI images, AI videos.
+ * A stable sort, so each lane keeps its authored order inside the group. */
+const CARD_ORDER: WorkLane[] = ["website", "automation", "ai-image", "ai-video"];
+
+export function orderWorkCards(cards: WorkCard[]): WorkCard[] {
+  return [...cards].sort((a, b) => CARD_ORDER.indexOf(a.medium) - CARD_ORDER.indexOf(b.medium));
 }
 
 export const websiteProjects = projects.filter(isWebsiteProject);

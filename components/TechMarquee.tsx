@@ -2,34 +2,33 @@ import {
   SiNextdotjs,
   SiReact,
   SiTypescript,
-  SiTailwindcss,
-  SiFramer,
-  SiNodedotjs,
-  SiFigma,
-  SiVercel,
   SiShopify,
   SiStripe,
-  SiPaypal,
   SiWordpress,
   SiSupabase,
+  SiN8N,
+  SiZapier,
+  SiMake,
 } from "react-icons/si";
 import type { IconType } from "react-icons";
 
 export type TechItem = { name: string; Icon: IconType };
 
-/** Web/product stack. Authentic logos only. */
+/** AI automation stack. Authentic logos only (simple-icons carries no
+ *  official OpenAI mark, so it is left out rather than faked). */
+export const AI_STACK: TechItem[] = [
+  { name: "n8n", Icon: SiN8N },
+  { name: "Zapier", Icon: SiZapier },
+  { name: "Make", Icon: SiMake },
+];
+
+/** Web/product stack: the names clients recognise or ask for. */
 export const WEB_STACK: TechItem[] = [
   { name: "Next.js", Icon: SiNextdotjs },
   { name: "React", Icon: SiReact },
   { name: "TypeScript", Icon: SiTypescript },
-  { name: "Tailwind", Icon: SiTailwindcss },
-  { name: "Framer Motion", Icon: SiFramer },
-  { name: "Node.js", Icon: SiNodedotjs },
-  { name: "Figma", Icon: SiFigma },
-  { name: "Vercel", Icon: SiVercel },
-  { name: "Shopify", Icon: SiShopify },
-  { name: "Stripe", Icon: SiStripe },
-  { name: "PayPal", Icon: SiPaypal },
-  { name: "WordPress", Icon: SiWordpress },
   { name: "Supabase", Icon: SiSupabase },
+  { name: "Shopify", Icon: SiShopify },
+  { name: "WordPress", Icon: SiWordpress },
+  { name: "Stripe", Icon: SiStripe },
 ];

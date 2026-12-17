@@ -7,19 +7,19 @@ import { PageHero } from "@/components/PageHero";
 import { InsightCard } from "@/components/InsightCard";
 import { ClosingCta } from "@/components/home/ClosingCta";
 import { Hl } from "@/components/home/Hl";
-import { formatPostMeta, getAllPosts } from "@/lib/posts";
+import { formatPostMeta, getListedPosts } from "@/lib/posts";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Insights",
   description:
-    "Notes on web performance, engineering, AI automation and AI-assisted brand production from the founder of Matterpixel.",
+    "Notes on AI automation, engineering, web performance and AI-assisted brand production from the founder of Matterpixel.",
   path: "/insights",
   eyebrow: "Insights",
 });
 
 export default function InsightsPage() {
-  const posts = getAllPosts();
+  const posts = getListedPosts();
 
   return (
     <DarkPage>
@@ -33,7 +33,7 @@ export default function InsightsPage() {
             that <Hl tone="magenta">hold up</Hl>.
           </>,
         ]}
-        lede="Performance, engineering, AI automation and AI visuals: what we've learned building them, written plainly."
+        lede="AI automation, engineering, performance and AI visuals: what we've learned building them, written plainly."
       />
 
       <section data-nav-light="" className="home-light relative isolate overflow-hidden py-[72px] lg:py-[120px]">

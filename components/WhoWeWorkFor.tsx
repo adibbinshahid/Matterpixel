@@ -51,7 +51,7 @@ type Industry = {
 const INDUSTRIES: Industry[] = [
   {
     label: "Ecommerce & D2C",
-    build: "Fast storefronts, product visuals and automations that recover carts.",
+    build: "Fast stores, order updates and cart-recovery automations.",
     items: [
       { label: "Online stores", icon: ShoppingCart },
       { label: "Direct-to-consumer brands", icon: Package },
@@ -63,7 +63,7 @@ const INDUSTRIES: Industry[] = [
   },
   {
     label: "Professional Services",
-    build: "Credible sites, lead capture and the busywork automated.",
+    build: "Lead capture, intake and follow-ups on autopilot.",
     items: [
       { label: "Consultancies", icon: Briefcase },
       { label: "Law firms", icon: Scale },
@@ -86,7 +86,7 @@ const INDUSTRIES: Industry[] = [
   },
   {
     label: "Food & Hospitality",
-    build: "Direct ordering that skips the delivery-app commission.",
+    build: "Direct ordering, order updates and review requests.",
     items: [
       { label: "Restaurants & delivery", icon: Utensils },
       { label: "Cafés & bakeries", icon: Coffee },
@@ -98,7 +98,7 @@ const INDUSTRIES: Industry[] = [
   },
   {
     label: "Beauty & Personal Care",
-    build: "Premium brand sites and campaign visuals without a photoshoot.",
+    build: "Booking, rebooking reminders and premium brand sites.",
     items: [
       { label: "Skincare & cosmetics", icon: Sparkles },
       { label: "Salons & spas", icon: Scissors },

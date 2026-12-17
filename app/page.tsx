@@ -7,6 +7,7 @@ import { ConceptBuilds } from "@/components/home/ConceptBuilds";
 import { FounderStrip } from "@/components/home/FounderStrip";
 import { PixelSection } from "@/components/home/PixelSection";
 import { HomeFaq } from "@/components/home/HomeFaq";
+import { Ownership } from "@/components/home/Ownership";
 import { ClosingCta } from "@/components/home/ClosingCta";
 import { DriftGrid } from "@/components/home/DriftGrid";
 import { StoryChapters, type Chapter } from "@/components/home/StoryChapters";
@@ -18,10 +19,10 @@ import { problemPackages } from "@/content/packages";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Matterpixel — Web Development & AI Automation Studio",
+  title: "Matterpixel — AI Automation, Websites & Apps Studio",
   absoluteTitle: true,
   description:
-    "Founder-led studio building fast websites, web apps and AI automation for growing brands. Fixed quotes, fast delivery, and you own everything we build.",
+    "Founder-led studio building AI automations, websites and apps for service businesses. Fixed prices. You own everything.",
   path: "/",
 });
 
@@ -51,6 +52,7 @@ export default function Home() {
       <PixelSection className="home-section" label="Start with the problem">
         <ProblemPicker packages={problemPackages} proofs={getPackageProofs()} />
       </PixelSection>
+      <Ownership />
 
       <ConceptBuilds />
       <FounderStrip />

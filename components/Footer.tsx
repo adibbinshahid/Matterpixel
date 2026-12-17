@@ -157,7 +157,7 @@ export function Footer() {
               </CardBody>
             </Spotlight>
             <WhatsAppSpotlight>
-              <CardBody title="Contact through WhatsApp" sub="We reply within 12 hours">
+              <CardBody title="Contact through WhatsApp" sub={brand.replyPromise}>
                 <SiWhatsapp className="h-4 w-4" />
               </CardBody>
             </WhatsAppSpotlight>
