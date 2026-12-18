@@ -25,9 +25,9 @@ function ServiceCard({ service }: { service: ServiceListing }) {
         {/* Phones: icon and name share a row, so six services read as a
             tight list rather than six screen-tall panels. */}
         <div className="flex items-center gap-4 sm:block">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blue/10 text-blue transition-colors duration-300 group-hover:bg-white/20 group-hover:text-white sm:h-12 sm:w-12">
+        <span className="ico-chip ico-chip--dark ico-chip--onfill h-11 w-11 sm:h-12 sm:w-12">
           <Icon
-            className="h-5 w-5 group-hover:[animation:service-icon-loop_1.4s_ease-in-out_infinite]"
+            className="h-5 w-5"
             strokeWidth={1.75}
             aria-hidden="true"
           />
@@ -70,7 +70,7 @@ function CompactServiceLink({ service }: { service: ServiceListing }) {
         href={service.href}
         className="grid-box group flex items-center gap-3 rounded-[var(--mp-radius-md)] px-4 py-3 transition-[border-color,scale] duration-300 active:scale-[0.985]"
       >
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue/10 text-blue">
+        <span className="ico-chip ico-chip--dark h-9 w-9">
           <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
         </span>
         <span className="flex min-w-0 flex-1 flex-col">

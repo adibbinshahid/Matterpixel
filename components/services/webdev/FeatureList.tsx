@@ -41,8 +41,8 @@ export function FeatureList({ service }: { service: Service }) {
               <h3 id={group.id} className="scroll-mt-28 text-sm font-bold uppercase tracking-[0.08em] text-ink-soft">{group.label}</h3>
               <ul className="mt-4 flex flex-col gap-2.5">
                 {group.items.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-soft">
-                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue" />
+                  <li key={item} className="ico-host flex items-start gap-2.5 text-sm leading-relaxed text-ink-soft">
+                    <span className="ico-chip mt-px h-5 w-5"><Check className="h-3 w-3" strokeWidth={2.75} aria-hidden="true" /></span>
                     <span>{item}</span>
                   </li>
                 ))}

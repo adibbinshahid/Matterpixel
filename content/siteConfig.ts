@@ -100,7 +100,7 @@ export const nav = {
 };
 
 export const hero = {
-  eyebrow: "Fast Delivery · Founder-Led · Upfront Pricing",
+  eyebrow: "Fast Delivery · Custom Builds for Data Security · Upfront Pricing",
   headline: "We build AI-powered automations, websites and apps.",
   sub: "For service businesses that want more clients and less busywork.",
 };
@@ -348,11 +348,25 @@ export const ownership = {
   /** The phrase in `heading` set in the magenta highlight. */
   highlight: "day one",
   points: [
-    "Built in your accounts",
-    "Full logins + docs",
-    "No lock-in, leave anytime",
-    "Tool costs paid directly to providers, not us",
+    {
+      title: "Built in your accounts",
+      detail: "Your site, automations and code live in your accounts. You own the code. If we ever part ways, nothing has to move, and only you can switch things off.",
+    },
+    {
+      title: "Full logins + handover doc",
+      detail: "Repo, domain, hosting, automations, API keys. All documented so any developer can take over within a day.",
+    },
+    {
+      title: "No lock-in, leave anytime",
+      detail: "You stay because the work is good, not because a contract says so. Stop the Care Plan anytime, no minimum term, and keep everything.",
+    },
+    {
+      title: "Tool costs paid directly to providers",
+      detail: "You pay the real price, see every bill yourself, and can switch or cancel any tool without asking us.",
+    },
   ],
+  note: "Includes a handover checklist with every project.",
+  noteLink: { label: "See what\u2019s in it \u2192", href: "/handover" },
 };
 
 export const footer = {

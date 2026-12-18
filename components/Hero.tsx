@@ -227,11 +227,11 @@ export function Hero() {
               <li
                 key={badge}
                 // Phones: only the two in PHONE_BADGES, side by side.
-                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-[0.8125rem] font-medium text-white/80 backdrop-blur-md md:px-3.5 ${
+                className={`ico-host inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-[0.8125rem] font-medium text-white/80 backdrop-blur-md md:px-3.5 ${
                   phone ? "" : "max-md:hidden"
                 }`}
               >
-                <Icon className="h-3.5 w-3.5 shrink-0 text-[var(--blue-ink)]" aria-hidden="true" />
+                <Icon className="ico-glyph h-3.5 w-3.5 shrink-0 text-[var(--blue-ink)]" aria-hidden="true" />
                 {phone && phone !== badge ? (
                   <>
                     <span className="md:hidden">{phone}</span>

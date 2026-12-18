@@ -13,7 +13,7 @@ const EASE = "[transition-timing-function:cubic-bezier(0.22,1,0.36,1)]";
 
 /** The plate's glyph doesn't move on hover — its wash deepens and the mark
  * itself starts to glow, as if the light landing on the card reached it. */
-const iconPlate = `relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--magenta)]/14 text-[var(--magenta)] shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] transition-[background-color,box-shadow,filter] duration-700 ${EASE} group-hover:bg-[var(--magenta)]/26 group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] group-hover:text-white`;
+const iconPlate = "ico-chip ico-chip--dark h-8 w-8";
 
 /** Contact rows carry one affordance: a corner arrow that arrives late and
  * quietly, rather than an icon that jumps. */

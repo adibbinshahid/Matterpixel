@@ -29,6 +29,15 @@
         ],
         "createdAt": "2026-11-13T21:51:20.490Z",
         "reason": "assistant triage: #000 is used as a mask-image alpha stop (.drift-grid vignette) and a colour-mix darkening stop, not a rendered colour"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "components/home/problem-bento.css"
+        ],
+        "createdAt": "2026-12-18T03:56:02.956Z",
+        "reason": "user spec: after-numbers 'huge, pink→blue gradient' with 8s shimmer, requested in the bento brief"
       }
     ]
   }

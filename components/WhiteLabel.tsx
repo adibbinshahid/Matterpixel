@@ -39,9 +39,9 @@ export function WhiteLabel() {
         <div data-reveal="block">
           <ul className="flex flex-col gap-2.5 sm:gap-3.5">
             {whiteLabel.bullets.map((b) => (
-              <li key={b} className="flex items-start gap-3 text-[0.9375rem] font-medium text-ink sm:text-lg sm:font-semibold">
+              <li key={b} className="ico-host flex items-start gap-3 text-[0.9375rem] font-medium text-ink sm:text-lg sm:font-semibold">
                 <span className="mt-px flex h-5 w-5 shrink-0 sm:mt-0.5 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-white text-magenta">
-                  <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
+                  <Check className="ico-glyph h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
                 </span>
                 {b}
               </li>

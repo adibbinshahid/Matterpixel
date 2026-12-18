@@ -154,9 +154,9 @@ function AutomationWell() {
         {AUTOMATION_STEPS.map(({ icon: Icon, label }) => (
           <li
             key={label}
-            className="relative flex flex-col items-center gap-2 rounded-[0.875rem] border border-line bg-paper px-3.5 py-3 shadow-[0_6px_18px_-10px_rgba(22,22,28,0.35)]"
+            className="ico-host relative flex flex-col items-center gap-2 rounded-[0.875rem] border border-line bg-paper px-3.5 py-3 shadow-[0_6px_18px_-10px_rgba(22,22,28,0.35)]"
           >
-            <Icon className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
+            <Icon className="ico-glyph h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
             <span className="font-mono text-[11px] tracking-tight text-ink-soft">{label}</span>
           </li>
         ))}
@@ -325,9 +325,9 @@ function ProjectCard({ project, index, reduced }: { project: WorkCard; index: nu
             className="inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-ink transition-colors duration-300 after:absolute after:inset-0 after:content-[''] group-hover:text-blue"
           >
             {project.href ? (
-              <MousePointerClick className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <MousePointerClick className="ico-glyph h-4 w-4 shrink-0" aria-hidden="true" />
             ) : (
-              <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <FileText className="ico-glyph h-4 w-4 shrink-0" aria-hidden="true" />
             )}
             {project.hrefLabel ?? "Case study"}
             <ArrowRight className="project-card-arrow h-4 w-4" />
@@ -367,9 +367,9 @@ function EmptyLane({ lane, reduced }: { lane?: Lane; reduced: boolean }) {
   return (
     <motion.div
       variants={reduced ? reducedCardVariants : cardVariants}
-      className="card mx-auto max-w-2xl text-center"
+      className="ico-host card mx-auto max-w-2xl text-center"
     >
-      <Sparkles className="mx-auto h-6 w-6 text-blue" aria-hidden="true" />
+      <span className="ico-chip mx-auto !grid h-12 w-12"><Sparkles className="h-6 w-6" aria-hidden="true" /></span>
       <p className="mt-4 text-h3 text-ink">{lane.label} — publishing soon</p>
       <p className="mx-auto mt-3 max-w-lg leading-relaxed text-ink-soft">{lane.empty}</p>
       <Link

@@ -221,8 +221,8 @@ export default async function ServiceDetailPage({
             <h2 className="text-2xl font-bold tracking-tight text-ink">What&rsquo;s included</h2>
             <ul className="mt-6 flex flex-col gap-4">
               {service.deliverables.map((d) => (
-                <li key={d} className="flex items-start gap-3 text-ink-soft">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-blue" />
+                <li key={d} className="ico-host flex items-start gap-3 text-ink-soft">
+                  <span className="ico-chip mt-0.5 h-6 w-6"><Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" /></span>
                   <span>{d}</span>
                 </li>
               ))}
@@ -233,8 +233,8 @@ export default async function ServiceDetailPage({
             <h2 className="text-2xl font-bold tracking-tight text-ink">Why Matterpixel</h2>
             <ul className="mt-6 flex flex-col gap-4">
               {WHY_MATTERPIXEL.map((w) => (
-                <li key={w} className="flex items-start gap-3 text-ink-soft">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-magenta" />
+                <li key={w} className="ico-host flex items-start gap-3 text-ink-soft">
+                  <span className="ico-chip ico-chip--magenta mt-0.5 h-6 w-6"><Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" /></span>
                   <span>{w}</span>
                 </li>
               ))}
@@ -261,8 +261,8 @@ export default async function ServiceDetailPage({
                 const Icon = EXAMPLE_ICONS[i] ?? Zap;
                 return (
                   <RevealItem key={example.title}>
-                    <div className="flex h-full flex-col gap-3 rounded-[20px] border border-line bg-paper-2 p-5">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue/10 text-blue">
+                    <div className="ico-host flex h-full flex-col gap-3 rounded-[20px] border border-line bg-paper-2 p-5">
+                      <span className="ico-chip h-10 w-10">
                         <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                       </span>
                       <h3 className="text-base font-bold tracking-tight text-ink">{example.title}</h3>
@@ -300,8 +300,8 @@ export default async function ServiceDetailPage({
                         From <span className="font-avenir text-3xl font-extrabold tracking-tight text-ink">{usd(pkg.priceFrom)}</span>
                       </p>
                       <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-soft">{pkg.headline}</p>
-                      <p className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
-                        <Clock className="h-3.5 w-3.5 text-blue" aria-hidden="true" />
+                      <p className="ico-host mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
+                        <Clock className="ico-glyph h-3.5 w-3.5 text-blue" aria-hidden="true" />
                         {pkg.timeline}
                       </p>
                       <CtaLink
@@ -375,8 +375,8 @@ export default async function ServiceDetailPage({
                   <h3 className="text-lg font-bold tracking-tight text-ink">{title}</h3>
                   <ul className="mt-4 flex flex-col gap-3">
                     {items.map((item) => (
-                      <li key={item} className="flex items-start gap-3 text-sm text-ink-soft">
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue" />
+                      <li key={item} className="ico-host flex items-start gap-3 text-sm text-ink-soft">
+                        <span className="ico-chip mt-px h-5 w-5"><Check className="h-3 w-3" strokeWidth={2.75} aria-hidden="true" /></span>
                         <span>{item}</span>
                       </li>
                     ))}

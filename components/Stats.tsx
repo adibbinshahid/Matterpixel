@@ -74,11 +74,12 @@ export function Stats() {
       aria-label="Track record"
     >
       {/* Brand-blue band behind the marquee: full strength through the chip
-          rows, fading out above and below into the grid ground, so it
-          lifts the strip without a hard edge. */}
+          rows, fading to the page's dark ground above and below. The band
+          sits on an opaque bg-paper so the fixed DriftGrid never shows
+          through the fades — a clean blue-to-black gradient, no grid. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(44,75,255,0)_0%,rgba(44,75,255,0.85)_32%,rgba(44,75,255,0.85)_68%,rgba(44,75,255,0)_100%)]"
+        className="absolute inset-0 bg-paper bg-[linear-gradient(180deg,rgba(44,75,255,0)_0%,rgba(44,75,255,0.85)_32%,rgba(44,75,255,0.85)_68%,rgba(44,75,255,0)_100%)]"
       />
       <div className="relative flex w-full flex-col gap-3 sm:gap-4">
         <MarqueeRow duration={38} />

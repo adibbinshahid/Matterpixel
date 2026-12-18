@@ -48,7 +48,7 @@ export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
                   rel="noopener noreferrer"
                   className="btn-line group"
                 >
-                  <KeyRound className="h-4 w-4" />
+                  <KeyRound className="ico-glyph h-4 w-4" />
                   Open the admin panel
                 </a>
               )}
@@ -131,8 +131,8 @@ export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
       <section className="border-y border-line bg-paper-2 py-[72px] lg:py-[120px]">
         <div className="section-shell">
           <Reveal>
-            <p className="label-eyebrow flex items-center gap-2">
-              <Gauge className="h-3.5 w-3.5" aria-hidden="true" />
+            <p className="ico-host label-eyebrow flex items-center gap-2">
+              <Gauge className="ico-glyph h-3.5 w-3.5" aria-hidden="true" />
               Measured, not claimed
             </p>
             <h2 className="mt-4 max-w-2xl text-h2 text-ink">
@@ -186,8 +186,8 @@ export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
           <RevealGroup className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
             {project.features.map((f) => (
               <RevealItem key={f.title}>
-                <div className="flex items-start gap-3">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-blue" aria-hidden="true" />
+                <div className="ico-host flex items-start gap-3">
+                  <span className="ico-chip mt-0.5 h-7 w-7"><Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" /></span>
                   <div>
                     <h3 className="text-h3 text-h3-strong text-ink">{f.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-ink-soft">{f.body}</p>
@@ -235,8 +235,8 @@ export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
       <section className="border-t border-line py-[72px] lg:py-[120px]">
         <div className="section-shell grid items-center gap-14 lg:grid-cols-2">
           <Reveal>
-            <p className="label-eyebrow flex items-center gap-2">
-              <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
+            <p className="ico-host label-eyebrow flex items-center gap-2">
+              <Smartphone className="ico-glyph h-3.5 w-3.5" aria-hidden="true" />
               On a phone
             </p>
             <h2 className="mt-4 text-h2 text-ink">
@@ -279,8 +279,8 @@ export function WebsiteCaseStudy({ project }: { project: WebsiteProject }) {
         <section className="border-y border-line bg-paper-2 py-[72px] lg:py-[120px]">
           <div className="section-shell">
             <Reveal>
-              <p className="label-eyebrow flex items-center gap-2">
-                <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
+              <p className="ico-host label-eyebrow flex items-center gap-2">
+                <KeyRound className="ico-glyph h-3.5 w-3.5" aria-hidden="true" />
                 The owner&rsquo;s side
               </p>
               <h2 className="mt-4 max-w-2xl text-h2 text-ink">

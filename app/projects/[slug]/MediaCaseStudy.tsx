@@ -123,8 +123,8 @@ export function MediaCaseStudy({ project }: { project: MediaProject }) {
       <section className="border-y border-line bg-paper-2 py-[72px] lg:py-[120px]">
         <div className="section-shell">
           <Reveal>
-            <p className="label-eyebrow flex items-center gap-2">
-              <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+            <p className="ico-host label-eyebrow flex items-center gap-2">
+              <Layers className="ico-glyph h-3.5 w-3.5" aria-hidden="true" />
               Delivered, not quoted
             </p>
             <h2 className="mt-4 max-w-2xl text-h2 text-ink">
@@ -187,8 +187,8 @@ export function MediaCaseStudy({ project }: { project: MediaProject }) {
           <RevealGroup className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
             {project.deliverables.map((d) => (
               <RevealItem key={d.title}>
-                <div className="flex items-start gap-3">
-                  <Sparkles className="mt-1 h-4 w-4 shrink-0 text-blue" aria-hidden="true" />
+                <div className="ico-host flex items-start gap-3">
+                  <span className="ico-chip mt-0.5 h-7 w-7"><Sparkles className="h-3.5 w-3.5" aria-hidden="true" /></span>
                   <div>
                     <h3 className="text-h3 text-h3-strong text-ink">{d.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-ink-soft">{d.body}</p>

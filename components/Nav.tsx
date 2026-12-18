@@ -403,16 +403,16 @@ function MobileMenu({
                   href={whatsappHref(siteGreeting(pathname))}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] text-sm font-semibold text-white transition-[scale,background-color] duration-150 active:scale-[0.97] active:bg-white/10"
+                  className="ico-host flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] text-sm font-semibold text-white transition-[scale,background-color] duration-150 active:scale-[0.97] active:bg-white/10"
                 >
-                  <SiWhatsapp className="h-4 w-4 text-[#25D366]" aria-hidden="true" />
+                  <SiWhatsapp className="ico-glyph h-4 w-4 text-[#25D366]" aria-hidden="true" />
                   WhatsApp
                 </a>
                 <a
                   href={`mailto:${brand.email}`}
-                  className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] text-sm font-semibold text-white transition-[scale,background-color] duration-150 active:scale-[0.97] active:bg-white/10"
+                  className="ico-host flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] text-sm font-semibold text-white transition-[scale,background-color] duration-150 active:scale-[0.97] active:bg-white/10"
                 >
-                  <Mail className="h-4 w-4 text-[var(--blue-ink)]" aria-hidden="true" />
+                  <Mail className="ico-glyph h-4 w-4 text-[var(--blue-ink)]" aria-hidden="true" />
                   Email
                 </a>
               </motion.div>

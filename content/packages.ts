@@ -26,7 +26,17 @@ export type ProblemPackage = {
   headline: string;
   /** Stat tiles, or the before/after image for the visuals package. */
   beforeAfter:
-    | { kind: "stats"; before: Stat; after: Stat }
+    | {
+        kind: "stats";
+        before: Stat;
+        after: Stat;
+        /** What the before→after ratio buys, after the "480×": "faster replies". */
+        gain: string;
+        /** One plain line each: what the visitor lives with today, and what
+         * changes. Shown under the numbers so the benefit reads without them. */
+        today: string;
+        outcome: string;
+      }
     | { kind: "image"; src: string; alt: string; before: string; after: string };
   items: string[];
   timeline: string;
@@ -57,6 +67,9 @@ export const problemPackages: ProblemPackage[] = [
       kind: "stats",
       before: { value: 4, unit: "h", label: "to reply" },
       after: { value: 30, unit: "s", label: "to reply" },
+      gain: "faster replies",
+      today: "Leads go cold and book with someone else.",
+      outcome: "Every lead gets a reply and a booking link, day or night.",
     },
     items: [
       "Works with your existing site",
@@ -81,6 +94,9 @@ export const problemPackages: ProblemPackage[] = [
       kind: "stats",
       before: { value: 10, unit: "h/week", label: "manual work" },
       after: { value: 1, unit: "h/week", label: "manual work" },
+      gain: "less manual work",
+      today: "Your team copy-pastes between tools all week.",
+      outcome: "Workflows do the busywork; your team does the real work.",
     },
     items: [
       "Process mapping",
@@ -102,6 +118,9 @@ export const problemPackages: ProblemPackage[] = [
       kind: "stats",
       before: { value: 12, unit: "h", label: "after-hours wait" },
       after: { value: 1, unit: "min", label: "to reply" },
+      gain: "faster replies",
+      today: "Night and weekend inquiries wait until morning.",
+      outcome: "Every missed call and form gets an instant reply.",
     },
     items: [
       "One automation, end to end",
@@ -124,6 +143,9 @@ export const problemPackages: ProblemPackage[] = [
       kind: "stats",
       before: { value: 6.2, decimals: 1, unit: "s", label: "load time" },
       after: { value: 0.8, decimals: 1, unit: "s", label: "load time" },
+      gain: "faster loads",
+      today: "Visitors leave before the page finishes loading.",
+      outcome: "Pages open in under a second, on any phone.",
     },
     items: [
       "Custom design",

@@ -279,11 +279,11 @@ export function ContactSplit({
               return (
               <li
                 key={label}
-                className="flex items-center gap-2.5 text-sm font-semibold text-paper/90"
+                className="ico-host flex items-center gap-2.5 text-sm font-semibold text-paper/90"
                 style={{ textShadow: "0 2px 10px rgba(0,0,0,0.65), 0 1px 3px rgba(0,0,0,0.8)" }}
               >
                 <Icon
-                  className="h-4 w-4 shrink-0 text-magenta"
+                  className="ico-glyph h-4 w-4 shrink-0 text-magenta"
                   strokeWidth={2.25}
                   aria-hidden="true"
                   style={{ filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.7))" }}
@@ -491,7 +491,7 @@ function TabNav({
                 isActive ? "bg-white text-blue" : "bg-white/15 text-paper",
               )}
             >
-              <Icon className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+              <Icon className="ico-glyph h-4 w-4" strokeWidth={2} aria-hidden="true" />
             </motion.span>
             <span className="relative z-10 flex min-w-0 flex-col">
               <motion.span
@@ -1991,7 +1991,7 @@ function QuickChatPanel() {
         <ChannelCard
           index={1}
           accent="#25D366"
-          icon={<SiWhatsapp className="h-6 w-6 text-white" aria-hidden="true" />}
+          icon={<SiWhatsapp className="ico-glyph h-6 w-6 text-white" aria-hidden="true" />}
           label="WhatsApp"
           blurb="Fastest way to get a reply"
           badge="Fast reply"
@@ -2006,7 +2006,7 @@ function QuickChatPanel() {
         <ChannelCard
           index={2}
           accent="#3B5BFF"
-          icon={<Mail className="h-6 w-6 text-white" aria-hidden="true" />}
+          icon={<Mail className="ico-glyph h-6 w-6 text-white" aria-hidden="true" />}
           label="Email"
           blurb="Best for detailed enquiries"
           badge="Best for details"
@@ -2023,9 +2023,9 @@ function QuickChatPanel() {
       {/* Response-time line — sets the expectation the channel cards imply. */}
       <motion.p
         {...rise(3)}
-        className="flex items-center gap-3 rounded-2xl border border-white/12 bg-white/[0.05] p-4 text-sm font-semibold text-ink shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)] backdrop-blur-md"
+        className="ico-host flex items-center gap-3 rounded-2xl border border-white/12 bg-white/[0.05] p-4 text-sm font-semibold text-ink shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)] backdrop-blur-md"
       >
-        <Clock className="h-5 w-5 shrink-0 text-blue" strokeWidth={1.75} aria-hidden="true" />
+        <span className="ico-chip ico-chip--dark h-9 w-9"><Clock className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" /></span>
         Usually replies within a few hours (GMT+6).
       </motion.p>
 

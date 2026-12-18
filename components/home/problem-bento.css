@@ -1,0 +1,1160 @@
+/* ProblemBento (components/home/ProblemBento.tsx).
+
+   Rule for every loop below: the element's BASE style is the loop's
+   finished frame, and the keyframes only describe how it gets there. So
+   `animation: none` (reduced motion), a paused loop, or no CSS animation
+   support all show the end result, never an empty card. Loops animate
+   transform and opacity only. */
+
+/* ---------- Ambient orbs ------------------------------------------------ */
+.pb-orbs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pb-orb {
+  position: absolute;
+  width: 620px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  /* A soft radial falloff, not filter: blur() — same look, no blur pass. */
+  will-change: transform;
+}
+.pb-orb-1 {
+  top: -120px;
+  left: -160px;
+  background: radial-gradient(circle, rgb(255 46 147 / 0.2) 0%, rgb(255 46 147 / 0.07) 38%, transparent 68%);
+  animation: pb-drift-1 34s ease-in-out infinite alternate;
+}
+.pb-orb-2 {
+  top: 18%;
+  right: -200px;
+  width: 720px;
+  background: radial-gradient(circle, rgb(44 75 255 / 0.2) 0%, rgb(44 75 255 / 0.07) 38%, transparent 68%);
+  animation: pb-drift-2 38s ease-in-out infinite alternate;
+}
+.pb-orb-3 {
+  bottom: -260px;
+  left: 30%;
+  width: 560px;
+  background: radial-gradient(circle, rgb(150 70 255 / 0.15) 0%, rgb(150 70 255 / 0.05) 40%, transparent 68%);
+  animation: pb-drift-3 30s ease-in-out infinite alternate;
+}
+@keyframes pb-drift-1 {
+  to { transform: translate3d(180px, 120px, 0) scale(1.1); }
+}
+@keyframes pb-drift-2 {
+  to { transform: translate3d(-220px, -90px, 0) scale(0.92); }
+}
+@keyframes pb-drift-3 {
+  to { transform: translate3d(-160px, -110px, 0) scale(1.08); }
+}
+@media (max-width: 767px) {
+  .pb-orb-2,
+  .pb-orb-3 {
+    display: none;
+  }
+}
+
+/* ---------- Grid --------------------------------------------------------- */
+.pb-grid {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pb-item-reply,
+.pb-item-speed {
+  grid-column: 1 / -1;
+}
+@media (min-width: 768px) {
+  .pb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 32px;
+    gap: 14px;
+  }
+  .pb-item-reply,
+  .pb-item-speed {
+    grid-column: span 2;
+  }
+}
+@media (min-width: 1024px) {
+  .pb-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .pb-item-reply {
+    grid-column: 1 / 3;
+    grid-row: 1 / 3;
+  }
+  .pb-item-speed {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1024px) and (max-height: 820px) {
+  .pb-grid {
+    margin-top: 20px;
+    gap: 12px;
+  }
+}
+
+/* Entrance: fade + 24px rise, 80ms stagger. Staged only by script. */
+.pb-item {
+  list-style: none;
+  min-width: 0;
+}
+.pb-grid[data-reveal-state="staged"] .pb-item {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+}
+.pb-grid[data-reveal-state="shown"] .pb-item {
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i) * 80ms);
+}
+
+/* ---------- Card --------------------------------------------------------- */
+.pb-card {
+  position: relative;
+  height: 100%;
+  border-radius: 24px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: linear-gradient(160deg, rgb(26 27 33 / 0.62), rgb(14 15 18 / 0.7));
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s ease;
+  will-change: transform;
+}
+.pb-card:hover {
+  transition:
+    transform 0.2s ease-out,
+    box-shadow 0.4s ease;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 0 48px -14px rgb(255 46 147 / 0.38),
+    0 0 72px -24px rgb(44 75 255 / 0.45);
+}
+
+/* Border-only layers: a padded box masked down to its 1px ring. */
+.pb-streak,
+.pb-glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* The travelling light: a rotating conic square seen only through the ring. */
+.pb-streak {
+  overflow: hidden;
+}
+.pb-streak > span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--pb-streak-size, 150%);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 74%,
+    rgb(255 255 255 / 0.04) 80%,
+    rgb(255 255 255 / 0.55) 90%,
+    rgb(255 110 180 / 0.7) 93%,
+    transparent 96%
+  );
+  animation: pb-spin 6s linear infinite;
+  animation-delay: calc(var(--i) * -1.05s);
+}
+.pb-item-speed {
+  --pb-streak-size: 115%;
+}
+@keyframes pb-spin {
+  to { transform: rotate(1turn); }
+}
+
+.pb-glow {
+  background: linear-gradient(135deg, var(--magenta), #8a4dff 50%, var(--blue));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.pb-card:hover .pb-glow {
+  opacity: 1;
+}
+
+/* Cursor spotlight: a radial blob translated under the pointer. */
+.pb-spot-clip {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pb-spot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 380px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.075), rgb(255 46 147 / 0.04) 35%, transparent 65%);
+  opacity: 0;
+  transform: translate(50%, 50%) translate(-50%, -50%);
+  transition: opacity 0.35s ease;
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .pb-card:hover .pb-spot {
+    opacity: 1;
+  }
+}
+
+/* ---------- Card layout -------------------------------------------------- */
+.pb-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 20px;
+}
+.pb-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.pb-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+}
+.pb-body-big .pb-icon {
+  width: 40px;
+  height: 40px;
+}
+.pb-title {
+  padding-top: 3px;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.pb-title-big {
+  padding-top: 6px;
+  font-size: clamp(1.625rem, 1.1rem + 1.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.pb-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 84px;
+}
+.pb-foot {
+  margin-top: auto;
+}
+.pb-caption {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 768px) {
+  .pb-body {
+    padding: 18px;
+    gap: 10px;
+  }
+  .pb-visual {
+    min-height: 72px;
+  }
+  .pb-scene {
+    height: 72px;
+  }
+  .pb-caption {
+    margin-top: 4px;
+    font-size: 0.8125rem;
+  }
+  .pb-body-wide {
+    padding-block: 14px;
+  }
+}
+
+/* Short laptop screens (≤820px tall): the whole bento must still fit one
+   view, so cards tighten and the small scenes draw at 85%. */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .pb-body {
+    padding: 14px 16px;
+    gap: 6px;
+  }
+  .pb-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .pb-title {
+    padding-top: 2px;
+    font-size: 1.0625rem;
+  }
+  .pb-visual {
+    min-height: 62px;
+  }
+  .pb-scene {
+    height: 62px;
+  }
+  .pb-scene:not(.pb-speed) {
+    transform: scale(0.86);
+  }
+  .pb-after {
+    font-size: 1.625rem;
+  }
+  .pb-caption {
+    margin-top: 2px;
+  }
+  .pb-phone-body {
+    min-height: 150px;
+    padding: 10px;
+  }
+  .pb-body-wide {
+    padding-block: 10px;
+  }
+  .pb-gauge {
+    width: 96px;
+    height: 56px;
+  }
+}
+
+/* Big card: text left, phone right on tablet; stacked in the 2×2 slot on desktop. */
+.pb-body-big {
+  padding: 24px;
+  gap: 18px;
+}
+.pb-body-big .pb-visual {
+  flex: 1;
+}
+.pb-body-big .pb-caption {
+  font-size: 1rem;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .pb-body-big {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "head visual" "foot visual";
+    column-gap: 28px;
+  }
+  .pb-body-big .pb-head { grid-area: head; }
+  .pb-body-big .pb-visual { grid-area: visual; }
+  .pb-body-big .pb-foot { grid-area: foot; }
+}
+@media (min-width: 1024px) {
+  .pb-body-big {
+    padding: 28px;
+  }
+}
+
+/* Wide speed card: words left, gauge right. */
+@media (min-width: 768px) {
+  .pb-body-wide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "head visual" "foot visual";
+    column-gap: 32px;
+    row-gap: 8px;
+  }
+  .pb-body-wide .pb-head { grid-area: head; }
+  .pb-body-wide .pb-visual { grid-area: visual; min-height: 0; }
+  .pb-body-wide .pb-foot { grid-area: foot; }
+  .pb-body-wide .pb-nums,
+  .pb-body-wide .pb-caption {
+    display: inline-flex;
+  }
+  .pb-body-wide .pb-caption {
+    margin-left: 16px;
+    margin-top: 0;
+  }
+}
+
+/* ---------- Numbers ------------------------------------------------------ */
+.pb-nums {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  row-gap: 2px;
+}
+.pb-before {
+  position: relative;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.pb-before::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 55%;
+  height: 1.5px;
+  background: currentColor;
+  transform-origin: left center;
+}
+.pb-card[data-stage="armed"] .pb-before::after {
+  transform: scaleX(0);
+}
+.pb-card[data-stage="run"] .pb-before::after {
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.pb-after {
+  font-family: var(--font-avenir), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.875rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  background-image: linear-gradient(100deg, var(--magenta) 0%, #a24dff 25%, #5b74ff 50%, #a24dff 75%, var(--magenta) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pb-shimmer 8s linear infinite;
+}
+.pb-after-big {
+  font-size: clamp(3rem, 1.8rem + 4.4vw, 5.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+@media (min-width: 1024px) and (max-height: 820px) {
+  .pb-after-big {
+    font-size: clamp(2.75rem, 1.5rem + 3.6vw, 4.25rem);
+  }
+}
+.pb-unit {
+  font-size: 0.5em;
+  letter-spacing: 0;
+}
+.pb-after-big .pb-unit {
+  font-size: 0.38em;
+}
+@keyframes pb-shimmer {
+  to { background-position: -200% 0; }
+}
+
+/* ---------- Scene 1: chat phone ----------------------------------------- */
+.pb-phone {
+  width: 100%;
+  max-width: 340px;
+  border-radius: 20px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: rgb(255 255 255 / 0.03);
+  overflow: hidden;
+}
+.pb-phone-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.06);
+}
+.pb-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--magenta), var(--blue));
+}
+.pb-phone-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  min-height: 168px;
+}
+.pb-bubble {
+  max-width: 82%;
+  padding: 8px 12px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.pb-bubble-in {
+  align-self: flex-start;
+  border-radius: 14px 14px 14px 4px;
+  color: var(--ink);
+  background: rgb(255 255 255 / 0.08);
+}
+.pb-out-wrap {
+  position: relative;
+  align-self: flex-end;
+  display: flex;
+  justify-content: flex-end;
+  max-width: 82%;
+}
+.pb-bubble-out {
+  max-width: none;
+  border-radius: 14px 14px 4px 14px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--blue), #6a45ff);
+}
+.pb-typing {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  gap: 4px;
+  padding: 11px 13px;
+  border-radius: 14px 14px 4px 14px;
+  background: rgb(255 255 255 / 0.08);
+  opacity: 0;
+}
+.pb-typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-soft);
+  animation: pb-dot 0.9s ease-in-out infinite;
+}
+.pb-typing i:nth-child(2) { animation-delay: 0.15s; }
+.pb-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes pb-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-3px); opacity: 1; }
+}
+.pb-badge {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #5fe59c;
+  background: rgb(47 212 123 / 0.12);
+  border: 1px solid rgb(47 212 123 / 0.25);
+  transform-origin: right center;
+}
+
+.pb-a-in { animation: pb-k-in 6.5s ease-out infinite; }
+.pb-a-typing { animation: pb-k-typing 6.5s ease infinite; }
+.pb-a-out { animation: pb-k-out 6.5s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.pb-a-badge { animation: pb-k-badge 6.5s ease-out infinite; }
+@keyframes pb-k-in {
+  0% { opacity: 0; transform: translateY(10px); }
+  6%, 88% { opacity: 1; transform: none; }
+  95%, 100% { opacity: 0; transform: none; }
+}
+@keyframes pb-k-typing {
+  0%, 12% { opacity: 0; }
+  16%, 36% { opacity: 1; }
+  40%, 100% { opacity: 0; }
+}
+@keyframes pb-k-out {
+  0%, 38% { opacity: 0; transform: translateY(10px) scale(0.96); }
+  45%, 88% { opacity: 1; transform: none; }
+  95%, 100% { opacity: 0; transform: none; }
+}
+@keyframes pb-k-badge {
+  0%, 50% { opacity: 0; transform: scale(0.6); }
+  55% { opacity: 1; transform: scale(1.1); }
+  59%, 88% { opacity: 1; transform: scale(1); }
+  95%, 100% { opacity: 0; transform: scale(1); }
+}
+
+/* ---------- Small-card scene frame -------------------------------------- */
+.pb-scene {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  height: 84px;
+}
+
+/* ---------- Scene 2: missed call ---------------------------------------- */
+.pb-missed {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 18px;
+}
+.pb-missed > :nth-child(1) { grid-area: 1 / 1; justify-self: center; align-self: end; }
+.pb-missed > :nth-child(2) { grid-area: 2 / 1; justify-self: center; align-self: start; margin-top: 6px; }
+.pb-missed > :nth-child(3) { grid-area: 1 / 2; align-self: end; }
+.pb-missed > :nth-child(4) { grid-area: 2 / 2; align-self: start; margin-top: 6px; }
+.pb-ring {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #ff8a95;
+  background: rgb(255 77 94 / 0.12);
+  border: 1px solid rgb(255 77 94 / 0.3);
+}
+.pb-tag-missed {
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ff8a95;
+  background: rgb(255 77 94 / 0.14);
+}
+.pb-sms {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 12px 12px 12px 4px;
+  background: linear-gradient(135deg, rgb(44 75 255 / 0.85), rgb(106 69 255 / 0.85));
+  transform-origin: left center;
+}
+.pb-sms-line {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.75);
+}
+.pb-sms-line:first-child { width: 90%; }
+.pb-sent {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #8f9dff;
+}
+.pb-sent-short { display: none; }
+.pb-a-ring { animation: pb-k-ring 5.5s ease-in-out infinite; }
+.pb-a-missed { animation: pb-k-missed 5.5s ease-out infinite; }
+.pb-a-sms { animation: pb-k-sms 5.5s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.pb-a-sent { animation: pb-k-sent 5.5s ease-out infinite; }
+@keyframes pb-k-ring {
+  0%, 2% { transform: rotate(0); }
+  4% { transform: rotate(-16deg); }
+  6% { transform: rotate(14deg); }
+  8% { transform: rotate(-14deg); }
+  10% { transform: rotate(12deg); }
+  12% { transform: rotate(-10deg); }
+  14% { transform: rotate(8deg); }
+  16% { transform: rotate(-4deg); }
+  18%, 100% { transform: rotate(0); }
+}
+@keyframes pb-k-missed {
+  0%, 18% { opacity: 0; transform: scale(0.7); }
+  23%, 88% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; transform: none; }
+}
+@keyframes pb-k-sms {
+  0%, 30% { opacity: 0; transform: translateX(-44px) scale(0.6); }
+  42%, 88% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; transform: none; }
+}
+@keyframes pb-k-sent {
+  0%, 48% { opacity: 0; transform: translateY(6px); }
+  55%, 88% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; transform: none; }
+}
+
+/* ---------- Scene 3: reminder calendar ---------------------------------- */
+.pb-cal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.pb-bell {
+  color: #ffc24a;
+  transform-origin: 50% 0;
+}
+.pb-slots {
+  display: flex;
+  gap: 7px;
+}
+.pb-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.pb-slot-day {
+  font-size: 0.5625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+.pb-slot-on {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: #0b0c0e;
+  background: #2fd47b;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+/* The empty dashed slot sits behind the green one, so fading the green reveals it. */
+.pb-slot {
+  position: relative;
+  isolation: isolate;
+}
+.pb-slot::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  margin-left: -15px;
+  border-radius: 8px;
+  border: 1px dashed rgb(255 255 255 / 0.14);
+  z-index: -1;
+}
+.pb-a-bell { animation: pb-k-bell 6s ease-in-out infinite; }
+.pb-a-slot0 { animation: pb-k-slot0 6s ease-out infinite; }
+.pb-a-slot1 { animation: pb-k-slot1 6s ease-out infinite; }
+.pb-a-slot2 { animation: pb-k-slot2 6s ease-out infinite; }
+.pb-a-slot3 { animation: pb-k-slot3 6s ease-out infinite; }
+.pb-a-slot4 { animation: pb-k-slot4 6s ease-out infinite; }
+@keyframes pb-k-slot0 { 0%, 8% { opacity: 0; transform: scale(0.6); } 12%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
+@keyframes pb-k-slot1 { 0%, 20% { opacity: 0; transform: scale(0.6); } 24%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
+@keyframes pb-k-slot2 { 0%, 32% { opacity: 0; transform: scale(0.6); } 36%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
+@keyframes pb-k-slot3 { 0%, 44% { opacity: 0; transform: scale(0.6); } 48%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
+@keyframes pb-k-slot4 { 0%, 56% { opacity: 0; transform: scale(0.6); } 60%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
+@keyframes pb-k-bell {
+  0%, 9%, 21%, 33%, 45%, 57% { transform: rotate(0); }
+  10.5%, 22.5%, 34.5%, 46.5%, 58.5% { transform: rotate(18deg); }
+  12%, 24%, 36%, 48%, 60% { transform: rotate(-14deg); }
+  13.5%, 25.5%, 37.5%, 49.5%, 61.5% { transform: rotate(6deg); }
+  15%, 27%, 39%, 51%, 63%, 100% { transform: rotate(0); }
+}
+
+/* ---------- Scene 4: invoice → sheet ------------------------------------ */
+.pb-data {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.pb-invoice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+  width: 54px;
+  height: 70px;
+  padding: 9px 8px;
+  border-radius: 6px;
+  background: #e9e9ee;
+  box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.6);
+  overflow: hidden;
+  transform: rotate(-4deg);
+}
+.pb-inv-line {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: #b4b5be;
+}
+.pb-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--magenta);
+  box-shadow: 0 0 10px 2px rgb(255 46 147 / 0.7);
+  opacity: 0;
+}
+.pb-table {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  overflow: hidden;
+}
+.pb-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  height: 26px;
+}
+.pb-row-head {
+  background: rgb(255 255 255 / 0.05);
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+.pb-row-head span {
+  align-self: center;
+  margin-inline: 8px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.15);
+}
+.pb-cell {
+  display: flex;
+  align-items: center;
+  padding-inline: 8px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.pb-cell + .pb-cell {
+  border-left: 1px solid rgb(255 255 255 / 0.06);
+}
+.pb-cell:last-child {
+  color: #5fe59c;
+}
+.pb-a-invoice { animation: pb-k-invoice 6.5s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.pb-a-scan { animation: pb-k-scan 6.5s ease-in-out infinite; }
+.pb-a-cell0 { animation: pb-k-cell0 6.5s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.pb-a-cell1 { animation: pb-k-cell1 6.5s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.pb-a-cell2 { animation: pb-k-cell2 6.5s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+@keyframes pb-k-invoice {
+  0% { opacity: 0; transform: translateY(-16px) rotate(-12deg); }
+  14%, 88% { opacity: 1; transform: rotate(-4deg); }
+  96%, 100% { opacity: 0; transform: rotate(-4deg); }
+}
+@keyframes pb-k-scan {
+  0%, 16% { opacity: 0; transform: translateY(0); }
+  18% { opacity: 1; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(68px); }
+  43%, 100% { opacity: 0; transform: translateY(68px); }
+}
+@keyframes pb-k-cell0 { 0%, 44% { opacity: 0; transform: translate(-60px, -14px) scale(0.6); } 54%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
+@keyframes pb-k-cell1 { 0%, 51% { opacity: 0; transform: translate(-110px, -6px) scale(0.6); } 61%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
+@keyframes pb-k-cell2 { 0%, 58% { opacity: 0; transform: translate(-160px, 6px) scale(0.6); } 68%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
+
+/* ---------- Scene 5: quote drafts itself -------------------------------- */
+.pb-quote {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.pb-doc {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.03);
+}
+.pb-doc-line {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.22);
+  transform-origin: left center;
+}
+.pb-doc-line:first-child {
+  background: rgb(255 255 255 / 0.4);
+}
+.pb-approve {
+  position: relative;
+  isolation: isolate;
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  background: rgb(255 255 255 / 0.04);
+}
+.pb-approve-glow {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--magenta), var(--blue));
+  box-shadow: 0 0 22px rgb(255 46 147 / 0.55);
+}
+.pb-a-line0 { animation: pb-k-line0 5.5s steps(10, end) infinite; }
+.pb-a-line1 { animation: pb-k-line1 5.5s steps(14, end) infinite; }
+.pb-a-line2 { animation: pb-k-line2 5.5s steps(12, end) infinite; }
+.pb-a-line3 { animation: pb-k-line3 5.5s steps(6, end) infinite; }
+.pb-a-approve { animation: pb-k-approve 5.5s ease-in-out infinite; }
+@keyframes pb-k-line0 { 0%, 4% { transform: scaleX(0); opacity: 1; } 14%, 88% { transform: scaleX(1); opacity: 1; } 95%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes pb-k-line1 { 0%, 15% { transform: scaleX(0); opacity: 1; } 27%, 88% { transform: scaleX(1); opacity: 1; } 95%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes pb-k-line2 { 0%, 28% { transform: scaleX(0); opacity: 1; } 39%, 88% { transform: scaleX(1); opacity: 1; } 95%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes pb-k-line3 { 0%, 40% { transform: scaleX(0); opacity: 1; } 46%, 88% { transform: scaleX(1); opacity: 1; } 95%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes pb-k-approve {
+  0%, 50% { opacity: 0; }
+  57% { opacity: 1; }
+  66% { opacity: 0.55; }
+  75%, 88% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+/* ---------- Scene 6: speedometer ---------------------------------------- */
+.pb-speed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  max-width: none;
+  width: auto;
+}
+.pb-gauge {
+  width: 120px;
+  height: 70px;
+  overflow: visible;
+}
+.pb-needle {
+  transform-box: view-box;
+  transform-origin: 60px 62px;
+  transform: rotate(-68deg);
+}
+.pb-gauge-read {
+  display: grid;
+  min-width: 3.2em;
+  font-family: var(--font-avenir), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.375rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.pb-gauge-read > span {
+  grid-area: 1 / 1;
+}
+.pb-read-slow {
+  color: #ff6b78;
+  opacity: 0;
+}
+.pb-read-fast {
+  color: #4ee08f;
+}
+.pb-a-needle { animation: pb-k-needle 6s infinite; }
+.pb-a-slow { animation: pb-k-slow 6s ease infinite; }
+.pb-a-fast { animation: pb-k-fast 6s ease infinite; }
+@keyframes pb-k-needle {
+  0%, 10% { transform: rotate(68deg); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  48%, 70% { transform: rotate(-68deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  100% { transform: rotate(68deg); }
+}
+@keyframes pb-k-slow {
+  0%, 26% { opacity: 1; }
+  36%, 78% { opacity: 0; }
+  92%, 100% { opacity: 1; }
+}
+@keyframes pb-k-fast {
+  0%, 26% { opacity: 0; }
+  36%, 78% { opacity: 1; }
+  92%, 100% { opacity: 0; }
+}
+
+/* ---------- Header + footer ---------------------------------------------- */
+/* Desktop: the CTA sits beside the heading so the fold fits one screen;
+   below lg it closes the section instead. */
+.pb-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+.pb-cta-top {
+  display: none !important;
+}
+@media (min-width: 1024px) {
+  .pb-cta-top {
+    display: inline-flex !important;
+    flex-shrink: 0;
+    margin-bottom: 4px;
+  }
+  .pb-cta-bottom {
+    display: none !important;
+  }
+}
+.pb-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 20px;
+}
+@media (min-width: 768px) {
+  .pb-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 24px;
+  }
+}
+@media (min-width: 1024px) {
+  .pb-footer {
+    margin-top: 14px;
+  }
+}
+
+/* ---------- Pausing, phones, reduced motion ----------------------------- */
+.pb-card[data-paused] *,
+.pb-card[data-paused] *::before,
+.pb-card[data-paused] *::after {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 767px) {
+  .pb-card {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .pb-spot-clip {
+    display: none;
+  }
+}
+
+/* Phones: lead card full width, four small cards two-up, speed card full
+   width. Not squeezed into one view: a short, calm scroll where every card
+   reads at a glance. Each small card is the same stack (icon, title, a
+   framed scene at real size, struck before, big after, caption), so the
+   2×2 reads as one tidy set. */
+@media (max-width: 767px) {
+  .pb-grid { margin-top: 22px; gap: 10px; }
+  .pb-card { border-radius: 20px; }
+  .pb-body { padding: 14px; gap: 12px; }
+  .pb-head { flex-direction: column; gap: 10px; }
+  .pb-icon { width: 30px; height: 30px; border-radius: 9px; }
+  .pb-title { padding-top: 0; font-size: 0.875rem; line-height: 1.3; }
+  .pb-visual { display: block; min-height: 0; }
+
+  /* One framed "screen" per scene, same height in every small card. */
+  .pb-scene {
+    width: 100%;
+    max-width: none;
+    height: 78px;
+    padding: 8px;
+    border-radius: 12px;
+    background: rgb(255 255 255 / 0.025);
+    border: 1px solid rgb(255 255 255 / 0.06);
+  }
+
+  /* Numbers follow the scene directly, so two cards side by side line up
+     even when one caption runs a line longer. */
+  .pb-foot { margin-top: 0; }
+  .pb-nums { flex-direction: column; align-items: flex-start; row-gap: 2px; }
+  .pb-after { font-size: 1.75rem; }
+  .pb-before { font-size: 0.75rem; }
+  .pb-caption { margin-top: 6px; font-size: 0.8125rem; line-height: 1.4; }
+
+  /* Missed call: ring + tag left, text-back + receipt right. */
+  .pb-ring { width: 32px; height: 32px; }
+  .pb-sms { padding: 7px 9px; gap: 4px; }
+  .pb-missed { grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; }
+  .pb-tag-missed { padding: 1px 5px; font-size: 0.5rem; letter-spacing: 0.04em; }
+  .pb-sent { gap: 3px; font-size: 0.625rem; white-space: nowrap; }
+  .pb-sent svg { flex-shrink: 0; }
+  .pb-sent-long { display: none; }
+  .pb-sent-short { display: inline; }
+
+  /* Reminders: five slots that share the width. */
+  .pb-cal { gap: 5px; }
+  .pb-slots { width: 100%; gap: 4px; }
+  .pb-slot { flex: 1; min-width: 0; }
+  .pb-slot-day { font-size: 0.5rem; }
+  .pb-slot-on,
+  .pb-slot::after { width: 100%; max-width: 26px; height: auto; aspect-ratio: 1; }
+  .pb-slot::after { left: 50%; margin-left: 0; translate: -50% 0; }
+  .pb-slot-on svg { width: 11px; height: 11px; }
+
+  /* Data entry: invoice left, the three figures land as a column. */
+  .pb-data { gap: 10px; }
+  .pb-invoice { width: 40px; height: 56px; padding: 7px 6px; gap: 5px; }
+  .pb-row-head { display: none; }
+  .pb-row { grid-template-columns: 1fr; height: auto; }
+  .pb-cell { height: 19px; padding-inline: 7px; font-size: 0.6875rem; }
+  .pb-cell + .pb-cell { border-left: 0; border-top: 1px solid rgb(255 255 255 / 0.06); }
+
+  /* Quote: the doc fills the frame, Approve sits in its corner. */
+  .pb-quote { display: block; }
+  .pb-doc { height: 100%; justify-content: center; gap: 7px; padding: 4px 2px; border: 0; background: none; }
+  .pb-doc-line { height: 5px; }
+  .pb-doc-line:nth-child(3),
+  .pb-doc-line:nth-child(4) { max-width: 55%; }
+  .pb-approve { position: absolute; right: 8px; bottom: 8px; padding: 4px 10px; font-size: 0.6875rem; }
+
+  /* Lead card: title, the chat, then the number. */
+  .pb-body-big { padding: 16px; gap: 14px; }
+  .pb-body-big .pb-head { flex-direction: row; align-items: center; }
+  .pb-title-big { padding-top: 0; font-size: 1.125rem; }
+  .pb-body-big .pb-nums { flex-direction: row; align-items: baseline; column-gap: 10px; }
+  .pb-after-big { font-size: 3rem; }
+  .pb-phone { max-width: none; border-radius: 14px; }
+  .pb-phone-bar { padding: 8px 12px; }
+  .pb-avatar { width: 24px; height: 24px; font-size: 0.6875rem; }
+  .pb-phone-body { min-height: 124px; padding: 10px; gap: 6px; }
+  .pb-bubble { padding: 7px 11px; font-size: 0.8125rem; }
+  .pb-body-big .pb-caption { font-size: 0.875rem; }
+
+  /* Speed card: words left, gauge right. */
+  .pb-body-wide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "head visual" "foot visual";
+    column-gap: 12px;
+    row-gap: 10px;
+    align-items: center;
+  }
+  .pb-body-wide .pb-head { grid-area: head; flex-direction: row; align-items: center; }
+  .pb-body-wide .pb-visual { grid-area: visual; }
+  .pb-body-wide .pb-foot { grid-area: foot; margin-top: 0; }
+  .pb-body-wide .pb-nums { flex-direction: row; align-items: baseline; column-gap: 8px; }
+  .pb-speed { flex-direction: column; gap: 2px; width: auto; height: auto; padding: 0; border: 0; background: none; }
+  .pb-gauge { width: 96px; height: 56px; }
+  .pb-gauge-read { font-size: 1rem; justify-items: center; }
+  /* Disclaimer left, CTA right, one row. */
+  .pb-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    gap: 12px;
+  }
+  .pb-footer > p { min-width: 0; font-size: 0.75rem; line-height: 1.35; }
+  .pb-footer .pb-cta-bottom { flex-shrink: 0; padding: 0.75rem 1.125rem; font-size: 0.8125rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-orbs *,
+  .pb-grid *,
+  .pb-grid *::before,
+  .pb-grid *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .pb-streak,
+  .pb-spot-clip {
+    display: none;
+  }
+  .pb-card {
+    transform: none !important;
+  }
+}

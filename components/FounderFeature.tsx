@@ -171,9 +171,9 @@ export function FounderFeature() {
                 return (
                   <RevealItem
                     key={c.label}
-                    className="flex items-center gap-3 rounded-2xl border border-line bg-ink/[0.035] px-5 py-4 lg:py-3"
+                    className="ico-host flex items-center gap-3 rounded-2xl border border-line bg-ink/[0.035] px-5 py-4 lg:py-3"
                   >
-                    <Icon className="h-4 w-4 shrink-0 text-blue" strokeWidth={2} />
+                    <span className="ico-chip h-8 w-8"><Icon className="h-4 w-4" strokeWidth={2} /></span>
                     <span className="text-sm font-semibold text-ink">{c.label}</span>
                   </RevealItem>
                 );

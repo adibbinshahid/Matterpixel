@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
 import { Stats } from "@/components/Stats";
-import { ProblemPicker } from "@/components/services/ProblemPicker";
-import { getPackageProofs } from "@/components/services/ServiceFinder";
-import { ConceptBuilds } from "@/components/home/ConceptBuilds";
+import { ProblemBento } from "@/components/home/ProblemBento";
 import { FounderStrip } from "@/components/home/FounderStrip";
 import { PixelSection } from "@/components/home/PixelSection";
 import { HomeFaq } from "@/components/home/HomeFaq";
@@ -15,7 +13,6 @@ import { Process } from "@/components/Process";
 import { EngagementModels } from "@/components/EngagementModels";
 import { WhoWeWorkFor } from "@/components/WhoWeWorkFor";
 import { WhiteLabel } from "@/components/WhiteLabel";
-import { problemPackages } from "@/content/packages";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -26,13 +23,13 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
 });
 
-/** The homepage's story on a phone, in reading order: the problem, proof
- * it gets solved, the person who solves it, what it costs, how it runs,
+/** The homepage's story on a phone, in reading order: the problem, what you own,
+ * the person who solves it, what it costs, how it runs,
  * whether it fits your business, the agency route, and the questions
  * left. Each anchor is an element inside that chapter's section. */
 const CHAPTERS: Chapter[] = [
   { label: "The problem", anchor: '[aria-label="Start with the problem"]' },
-  { label: "The proof", anchor: "#concept-builds-title" },
+  { label: "What you own", anchor: "#ownership-title" },
   { label: "The person", anchor: "#founder-strip-title" },
   { label: "The price", anchor: "#engagement-title" },
   { label: "The process", anchor: "#process-title" },
@@ -49,12 +46,11 @@ export default function Home() {
       <Hero />
       <Stats />
 
-      <PixelSection className="home-section" label="Start with the problem">
-        <ProblemPicker packages={problemPackages} proofs={getPackageProofs()} />
+      <PixelSection className="home-section overflow-hidden" label="Start with the problem">
+        <ProblemBento />
       </PixelSection>
-      <Ownership />
+      <Ownership tone="light" />
 
-      <ConceptBuilds />
       <FounderStrip />
 
       <EngagementModels />

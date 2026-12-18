@@ -33,17 +33,17 @@ export function ComparisonCard() {
         </thead>
         <tbody className="divide-y divide-line">
           {ROWS.map((row) => (
-            <tr key={row.label}>
+            <tr key={row.label} className="ico-host">
               <td className="py-2 pl-4 pr-2 align-middle text-xs font-semibold text-ink">{row.label}</td>
               <td className="py-2 pr-2 align-middle">
                 <div className="flex items-center gap-1 text-xs text-ink">
-                  <Check className="h-3.5 w-3.5 shrink-0 text-blue" />
+                  <span className="ico-chip h-5 w-5"><Check className="h-3 w-3" strokeWidth={2.75} aria-hidden="true" /></span>
                   <span>{row.us}</span>
                 </div>
               </td>
               <td className="py-2 pr-4 align-middle">
                 <div className="flex items-center gap-1 text-xs text-ink-soft/70">
-                  <X className="h-3.5 w-3.5 shrink-0 text-magenta/60" />
+                  <X className="ico-glyph h-3.5 w-3.5 shrink-0 text-magenta/60" />
                   <span>{row.them}</span>
                 </div>
               </td>
