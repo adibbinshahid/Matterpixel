@@ -3104,3 +3104,35 @@ canvas[hidden] {
   --ico-a: var(--magenta);
   --ico-b: var(--blue);
 }
+
+/* Hero eyebrow pill on phones: one line at every width. Spacing is in em,
+   so the whole pill scales with its font size; the font size is solved
+   from the screen width (minus the 24px gutters) and the pill's measured
+   width in em, capped at 11px. Where three items would fall under ~9.7px,
+   the optional item drops and the two left are sized the same way. */
+@media (max-width: 639px) {
+  .hero-pill {
+    --pill-em: 35.4;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    column-gap: 0.72em;
+    padding: 0.55em 1.05em;
+    letter-spacing: 0.05em;
+    font-size: min(11px, calc((100vw - 3rem - 4px) / var(--pill-em)));
+  }
+  .hero-pill-item {
+    gap: 0.55em;
+  }
+  .hero-pill-dot {
+    width: 0.55em;
+    height: 0.55em;
+  }
+}
+@media (max-width: 389px) {
+  .hero-pill {
+    --pill-em: 27.8;
+  }
+  .hero-pill-optional {
+    display: none;
+  }
+}

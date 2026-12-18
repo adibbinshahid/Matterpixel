@@ -144,17 +144,18 @@ export function Hero() {
           with Safari's bars, under 620px tall) set it a step tighter. */}
       <div className="home-shell flex flex-col items-center justify-center pb-5 pt-[calc(4.25rem+env(safe-area-inset-top))] text-center max-md:min-h-[calc(100svh-var(--phone-stats-h))] md:min-h-[100svh] md:justify-start md:pb-6 md:pt-[10.5rem] md:[@media(max-height:760px)]:pt-[5.5rem] max-md:[@media(max-height:620px)]:pb-3 max-md:[@media(max-height:620px)]:pt-[calc(3.75rem+env(safe-area-inset-top))]">
         <p
-          className="hero-rise inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1.5 max-sm:flex-nowrap max-sm:whitespace-nowrap max-[359px]:text-[10px] rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] max-sm:gap-x-2 max-sm:px-3 max-sm:py-1.5 max-sm:text-[11px] max-sm:tracking-[0.05em] text-[#D1D5DB] backdrop-blur-xl sm:px-5 sm:py-2.5 sm:text-sm"
+          className="hero-rise hero-pill inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-[#D1D5DB] backdrop-blur-xl sm:px-5 sm:py-2.5 sm:text-sm"
         >
           {/* A marker leads every item, so a wrapped line never opens on an
-              orphaned separator. Under 400px "Fast Delivery" drops so the
-              pill stays on one line. */}
+              orphaned separator. Phones size the pill from the screen
+              width (.hero-pill, globals.css) so it always sits on one line;
+              on the narrowest phones "Fast Delivery" drops. */}
           {hero.eyebrow.split(" · ").map((phrase) => (
             <span
               key={phrase}
-              className={`inline-flex items-center gap-1.5 ${phrase === "Fast Delivery" ? "max-[399px]:hidden" : ""}`}
+              className={`hero-pill-item inline-flex items-center gap-1.5 ${phrase === "Fast Delivery" ? "hero-pill-optional" : ""}`}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-magenta" aria-hidden="true" />
+              <span className="hero-pill-dot h-1.5 w-1.5 rounded-full bg-magenta" aria-hidden="true" />
               {phrase}
             </span>
           ))}
