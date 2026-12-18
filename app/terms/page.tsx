@@ -29,7 +29,7 @@ export default function TermsPage() {
       <h2>Prices and quotes</h2>
       <p>
         Prices on this site are starting points (&ldquo;from&rdquo;) and estimates, shown so you can plan. They are not
-        an offer. Every project gets a fixed quote in writing before any work starts, and only that written quote and
+        an offer. Every project gets an upfront quote in writing before any work starts, and only that written quote and
         the agreement that goes with it are binding. Estimates from the stack builder are a guide, not a quote.
       </p>
 

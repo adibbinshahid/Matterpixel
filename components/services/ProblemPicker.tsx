@@ -291,7 +291,7 @@ function PackagePanel({
       <div data-m="fade" className="pp-cta [grid-area:cta]">
         <p className="text-ink-soft">
           From <span className="font-avenir text-2xl font-extrabold tracking-tight text-ink">{usd(pkg.priceFrom)}</span>
-          <span> · fixed quote</span>
+          <span> · upfront quote</span>
           {pkg.addOn && <span className="mt-0.5 block text-sm">{pkg.addOn}</span>}
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 max-sm:[&>a:first-child]:w-full max-sm:[&>a:first-child]:justify-center">

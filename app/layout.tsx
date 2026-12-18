@@ -34,7 +34,7 @@ const avenir = localFont({
 
 const DEFAULT_TITLE = "Matterpixel — AI Automation, Websites & Apps Studio";
 const DEFAULT_DESCRIPTION =
-  "Founder-led studio building AI automations, websites and apps for service businesses. Fixed prices. You own everything.";
+  "We build AI-powered automations, websites and apps for service businesses. Upfront pricing. You own everything.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -117,7 +117,7 @@ const organizationJsonLd = {
       email: brand.email,
       telephone: WHATSAPP_NUMBER,
       description:
-        "Matterpixel is a founder-led digital studio building websites, web apps and AI automation, built with vetted specialists.",
+        "We build AI-powered automations, websites and apps for service businesses. Founder-led studio with vetted specialists.",
       slogan: brand.tagline,
       priceRange: "$$",
       address: {

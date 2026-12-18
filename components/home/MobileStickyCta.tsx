@@ -73,7 +73,7 @@ export function MobileStickyCta() {
         href={whatsappHref(siteGreeting(pathname))}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="WhatsApp Adib"
+        aria-label="Knock on WhatsApp"
         // WhatsApp's own mark: white glyph on its green disc, so it reads
         // as WhatsApp at a glance.
         className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#25D366] shadow-[0_8px_20px_-8px_rgba(37,211,102,0.7)] transition-[scale,background-color] duration-150 active:scale-95 active:bg-[#1ebe5b]"

@@ -2,10 +2,8 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { PixelPager } from "@/components/ui/PixelPager";
 import {
-  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   Briefcase,
@@ -38,15 +36,12 @@ type Industry = {
   build: string;
   items: { label: string; icon: LucideIcon }[];
   image: string;
-  /** A live concept build in this industry, where one exists. */
-  proof?: { name: string; href: string };
   /** Bento placement from lg up. */
   span: string;
 };
 
 /**
- * Six industries, each on its segment photograph. Where a concept build
- * exists in the sector, the tile links to it.
+ * Six industries, each on its segment photograph.
  */
 const INDUSTRIES: Industry[] = [
   {
@@ -58,7 +53,6 @@ const INDUSTRIES: Industry[] = [
       { label: "Marketplace sellers", icon: Store },
     ],
     image: "/WhoWeWorkFor/property-physical-goods.webp",
-    proof: { name: "ShopSphere", href: "/projects/shopsphere" },
     span: "xl:col-span-2",
   },
   {
@@ -81,7 +75,6 @@ const INDUSTRIES: Industry[] = [
       { label: "Fitness studios", icon: Dumbbell },
     ],
     image: "/WhoWeWorkFor/health-wellness.webp",
-    proof: { name: "MindWell", href: "/projects/mindwell" },
     span: "",
   },
   {
@@ -93,7 +86,6 @@ const INDUSTRIES: Industry[] = [
       { label: "Food & beverage brands", icon: Package },
     ],
     image: "/WhoWeWorkFor/Services businesses.webp",
-    proof: { name: "L'Cinco Pizza", href: "/projects/lcinco-pizza" },
     span: "",
   },
   {
@@ -105,7 +97,6 @@ const INDUSTRIES: Industry[] = [
       { label: "Fragrance & grooming", icon: Heart },
     ],
     image: "/WhoWeWorkFor/beauty-personal-care.webp",
-    proof: { name: "Scentora", href: "/projects/scentora" },
     span: "xl:col-span-2",
   },
   {
@@ -178,7 +169,7 @@ export function WhoWeWorkFor() {
               Where <Hl tone="blue">we</Hl> do our <Hl tone="magenta">best work</Hl>.
             </>
           }
-          lede="Six sectors we know well — four with a live concept build you can open."
+          lede="Six sectors we know well."
         />
 
         <ul
@@ -221,22 +212,9 @@ export function WhoWeWorkFor() {
                 )}
               </h3>
               <p className="mt-2 max-w-[34ch] text-sm leading-snug text-white/80 xl:text-base">{ind.build}</p>
-              {ind.proof && (
-                <Link
-                  href={ind.proof.href}
-                  className="tap-area group/proof mt-2.5 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-white underline decoration-white/30 underline-offset-4 transition-colors hover:text-magenta hover:decoration-magenta"
-                >
-                  <span className="h-1.5 w-1.5 shrink-0 bg-magenta" aria-hidden="true" />
-                  Concept build: {ind.proof.name}
-                  <ArrowUpRight
-                    className="h-3.5 w-3.5 transition-transform duration-300 group-hover/proof:-translate-y-0.5 group-hover/proof:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
-              )}
 
               {/* Business types: from xl on screens taller than 960px (shorter
-                  laptops keep the tile to name, line and link), rising in on hover / focus
+                  laptops keep the tile to name and line), rising in on hover / focus
                   (shown from the start on touch and under reduced motion). */}
               <div className="max-xl:hidden [@media(max-height:960px)]:hidden">
               <div className="bento-more">

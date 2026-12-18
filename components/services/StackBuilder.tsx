@@ -98,6 +98,16 @@ function useStackParam() {
   return [ids, update] as const;
 }
 
+/** "From $250" → muted lowercase "from" beside the price; other text as is. */
+function PriceText({ text }: { text: string }) {
+  if (!text.startsWith("From ")) return <>{text}</>;
+  return (
+    <>
+      <span className="font-sans text-[0.8em] font-semibold text-ink-soft">from</span> {text.slice(5)}
+    </>
+  );
+}
+
 /** The smaller "Also available" card: icon, name and price on one row. */
 function CompactStackCard({
   id,
@@ -130,7 +140,7 @@ function CompactStackCard({
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="text-sm font-bold leading-tight text-ink">{item.name}</span>
-        <span className="font-avenir text-xs font-extrabold text-blue">{formatItemPrice(item)}</span>
+        <span className="font-avenir text-xs font-extrabold text-blue"><PriceText text={formatItemPrice(item)} /></span>
       </span>
     </button>
   );
@@ -176,7 +186,7 @@ function StackCard({
       <span className="mt-3 text-[0.9375rem] font-bold leading-tight tracking-tight text-ink sm:mt-4 sm:text-base">{item.name}</span>
       <span className="mt-1 flex-1 text-[0.8125rem] leading-snug text-ink-soft sm:text-sm">{item.benefit}</span>
       <span className="mt-3 font-avenir text-sm font-extrabold text-blue sm:mt-4">
-        {formatItemPrice(item)}
+        <PriceText text={formatItemPrice(item)} />
         {item.monthly && <span className="block font-sans text-xs font-semibold text-ink-soft sm:ml-1 sm:inline">· {item.monthly.note}</span>}
       </span>
     </button>
@@ -187,15 +197,15 @@ const TWEEN_MS = 450;
 
 /** Eases the displayed total from its last value to the new one, so the
  * range visibly climbs as pieces are added. Rounded to $10 while moving. */
-function useTweenedRange(min: number, max: number) {
-  const [shown, setShown] = useState({ min, max });
-  const from = useRef({ min, max });
+function useTweenedPrice(value: number) {
+  const [shown, setShown] = useState(value);
+  const from = useRef(value);
 
   useEffect(() => {
-    const start = { ...from.current };
-    if (prefersReducedMotion() || (start.min === min && start.max === max)) {
-      from.current = { min, max };
-      setShown({ min, max });
+    const start = from.current;
+    if (prefersReducedMotion() || start === value) {
+      from.current = value;
+      setShown(value);
       return;
     }
     let raf = 0;
@@ -203,17 +213,14 @@ function useTweenedRange(min: number, max: number) {
     const tick = (now: number) => {
       const p = Math.min(1, Math.max(0, (now - t0) / TWEEN_MS));
       const e = 1 - Math.pow(1 - p, 3);
-      const cur = {
-        min: p < 1 ? Math.round((start.min + (min - start.min) * e) / 10) * 10 : min,
-        max: p < 1 ? Math.round((start.max + (max - start.max) * e) / 10) * 10 : max,
-      };
+      const cur = p < 1 ? Math.round((start + (value - start) * e) / 10) * 10 : value;
       from.current = cur;
       setShown(cur);
       if (p < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [min, max]);
+  }, [value]);
 
   return shown;
 }
@@ -270,14 +277,14 @@ function flyPixels(from: HTMLElement, to: HTMLElement | null) {
  * `position: sticky`, so it settles into place at the end of the block
  * rather than following the visitor down the page).
  */
-export function StackBuilder() {
+export function StackBuilder({ firstSection = false }: { firstSection?: boolean } = {}) {
   const [ids, setIds] = useStackParam();
   const [sheetOpen, setSheetOpen] = useState(false);
   const asideRef = useRef<HTMLElement>(null);
   const totalRef = useRef<HTMLParagraphElement>(null);
   const estimate = estimateStack(ids);
   const count = ids.length;
-  const shown = useTweenedRange(estimate.min, estimate.max);
+  const shown = useTweenedPrice(estimate.from);
 
   const toggle = (id: string, from: HTMLElement) => {
     const adding = !ids.includes(id);
@@ -285,13 +292,13 @@ export function StackBuilder() {
     if (adding) flyPixels(from, totalRef.current ?? asideRef.current);
   };
 
-  const lineFor = (min: number, max: number) =>
-    formatEstimate({ ...estimate, min, max }) ||
+  const lineFor = (from: number) =>
+    formatEstimate({ ...estimate, from }) ||
     estimate.monthly.map((m) => `${usd(m.monthly!.price)}/mo`).join(" + ") ||
     "—";
-  const totalLine = lineFor(estimate.min, estimate.max);
-  // "$1,400–3,000 + custom quote" → the range set large, the rider small.
-  const [totalPrimary, totalSuffix] = lineFor(shown.min, shown.max).split(" + ");
+  const totalLine = lineFor(estimate.from);
+  // "$1,400–3,000 + custom quote" → the price set large, the rider small.
+  const [totalPrimary, totalSuffix] = lineFor(shown).split(" + ");
 
   const details = (
     <>
@@ -319,7 +326,7 @@ export function StackBuilder() {
 
   return (
     <div>
-      <SectionHeading eyebrow="Need more than one?" title="Click to build your own stack." />
+      <SectionHeading as={firstSection ? "h1" : "h2"} eyebrow="Need more than one?" title="Click to build your own stack." />
 
       <div className="mt-6 grid gap-6 sm:mt-10 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
         {/* Two-up from the smallest phone: full-width cards ran screens
@@ -376,7 +383,7 @@ export function StackBuilder() {
                 aria-hidden="true"
                 className="mt-1 font-avenir text-xl font-extrabold leading-tight text-ink tabular-nums lg:text-2xl"
               >
-                {totalPrimary}
+                <PriceText text={totalPrimary} />
                 {totalSuffix && <span className="ml-1 text-sm font-bold text-ink-soft">+ {totalSuffix}</span>}
               </p>
               <p aria-live="polite" className="sr-only">

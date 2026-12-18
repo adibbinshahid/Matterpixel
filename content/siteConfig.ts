@@ -23,7 +23,6 @@ export const brand = {
   email: "hello@matterpixel.com",
   location: "Dhaka — working globally",
   year: 2026,
-  replyPromise: "Instant AI reply · human within 12h",
   founder: "Adib Bin Shahid",
 };
 
@@ -46,7 +45,7 @@ const PARTNER_TEMPLATE =
 
 /**
  * Every conversion CTA on the site. Two labels only — a visitor either
- * books the free audit call or asks for a fixed quote. Booking opens the
+ * books the free audit call or asks for an upfront quote. Booking opens the
  * Cal.com popup (components/CalLink, link in lib/cal); the quote lands on
  * the /contact form. Components read the label from here; never hard-code
  * it.
@@ -62,16 +61,21 @@ export const ctas = {
     href: "/contact?tab=booking",
   },
   quote: {
-    label: "Get a fixed quote",
+    label: "Get an upfront quote",
     href: "/contact?tab=inquiry",
+  },
+  /** Hero's secondary link: a walkthrough page, not a conversion CTA. */
+  how: {
+    label: "See how it works",
+    href: "/how-it-works",
   },
   partner: {
     whatsapp: {
-      label: "WhatsApp Adib",
+      label: "Knock on WhatsApp",
       href: whatsappHref(`Hi Adib, I run an agency and want to discuss white-label work.\n\n${PARTNER_TEMPLATE}`),
     },
     email: {
-      label: "Email Adib",
+      label: "Email Us the details",
       href: `mailto:${brand.email}?subject=${encodeURIComponent("Agency partnership: [agency name]")}&body=${encodeURIComponent(PARTNER_TEMPLATE)}`,
     },
   },
@@ -91,8 +95,9 @@ export function ctaHref(kind: CtaKind, params?: Record<string, string | undefine
 
 export const nav = {
   links: [
-    { label: "Projects", href: "/projects" },
+    { label: "How it works", href: "/how-it-works" },
     { label: "Services", href: "/services" },
+    { label: "Projects", href: "/projects" },
     { label: "About", href: "/about" },
     { label: "Insights", href: "/insights" },
     { label: "Contact", href: "/contact" },
@@ -100,7 +105,7 @@ export const nav = {
 };
 
 export const hero = {
-  eyebrow: "Fast Delivery · Custom Builds for Data Security · Upfront Pricing",
+  eyebrow: "Fast Delivery · Secure Custom Builds · Upfront Pricing",
   headline: "We build AI-powered automations, websites and apps.",
   sub: "For service businesses that want more clients and less busywork.",
 };
@@ -124,7 +129,7 @@ export const trust = {
 
 /**
  * Reformats claims already made truthfully elsewhere (trust.badges,
- * founder.heading, brand.replyPromise) as a stat-tile row — no new facts
+ * founder.heading) as a stat-tile row — no new facts
  * invented, same standard as every other credibility claim on this site.
  */
 export const stats = [
@@ -135,9 +140,8 @@ export const stats = [
   {
     value: "Fixed",
     label: "Quote Upfront",
-    desc: "Fixed pricing with no unexpected price increases after the project begins.",
+    desc: "Upfront pricing with no unexpected price increases after the project begins.",
   },
-  { value: "Instant", label: "AI reply · human within 12h", desc: "An instant AI reply, then a human within 12 hours, 7 days a week." },
   { value: "Built", label: "In your accounts", desc: "Sites, workflows and data live in accounts you control." },
   { value: "7+", label: "Years Experience", desc: "Senior craft, not junior guesswork." },
 ];
@@ -153,7 +157,7 @@ export const servicesCta = {
   heading: "Built with intent. Backed by results.",
   headingHighlight: "results.",
   body: "Every project starts with strategy, not templates, specifically based on your business problem — so what we ship actually moves the growth wheel for your business.",
-  badges: ["NDA Friendly", "On-time Delivery", "Fixed Pricing"],
+  badges: ["NDA Friendly", "On-time Delivery", "Upfront Pricing"],
 };
 
 export const workIntro = {
@@ -295,7 +299,7 @@ export const foundingOffer = {
 export const whiteLabel = {
   eyebrow: "For agencies",
   heading: "Your trusted white-label development partner.",
-  body: "We build websites, web apps and AI automations white-label: your brand, NDA, no client contact. Fixed prices, with a 10–20% retainer discount based on work volume.",
+  body: "We build AI-powered automations, websites and apps for agencies, white-label: your brand, NDA, no client contact. Upfront pricing, with a 10–20% retainer discount based on work volume.",
   bullets: ["Your brand, NDA, no client contact", "10–20% retainer discount by work volume", "We build while you sleep"],
 };
 
@@ -311,7 +315,7 @@ export const faq = [
   },
   {
     q: "How does payment work?",
-    a: "50% upfront to start, 50% on delivery. The price is a fixed quote agreed before any work begins, so it never moves mid-project. You can pay by bank transfer, Payoneer or PayPal.",
+    a: "50% upfront to start, 50% on delivery. The price is an upfront quote agreed before any work begins, so it never moves mid-project. You can pay by bank transfer, Payoneer or PayPal.",
   },
   {
     q: "Who owns what you build?",
@@ -319,12 +323,12 @@ export const faq = [
   },
   {
     q: "How fast do you reply?",
-    a: "Instant AI reply · human within 12h, 7 days a week. The human is Adib directly, never an account manager.",
+    a: "You talk to Adib directly, never an account manager.",
   },
   {
     q: "What happens when I need changes after launch?",
     // [EDIT] Hourly rate still to be confirmed.
-    a: "Every build includes the Optional Care Plan free for 6 months. After that you can keep it at $149/mo, or pay per fix at $40/hr. Bigger features get their own fixed quote.",
+    a: "Every build includes the Optional Care Plan free for 6 months. After that you can keep it at $149/mo, or pay per fix at $40/hr. Bigger features get their own upfront quote.",
   },
   {
     q: "Do I have to pay monthly?",
@@ -336,7 +340,7 @@ export const faq = [
   },
   {
     q: "Do you work with agencies?",
-    a: "Yes, white-label. We build websites, web apps and AI automations under your brand, under NDA, with no client contact. Ongoing partners get a 10–20% retainer discount based on monthly work volume.",
+    a: "Yes, white-label. We build AI-powered automations, websites and apps for agencies, under your brand, under NDA, with no client contact. Ongoing partners get a 10–20% retainer discount based on monthly work volume.",
   },
 ];
 
@@ -372,7 +376,7 @@ export const ownership = {
 export const footer = {
   links: nav.links,
   description:
-    "Matterpixel is a founder-led studio building AI automations, websites and apps for service businesses.",
+    "We build AI-powered automations, websites and apps for service businesses. Founder-led, upfront pricing.",
   foundingLine: "Let’s build your next win together.",
   copyright: `© ${brand.year} Matterpixel. All rights reserved.`,
   contact: {

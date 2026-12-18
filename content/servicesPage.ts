@@ -41,7 +41,7 @@ export const standard = {
     },
     {
       id: "02",
-      value: "Fixed quote",
+      value: "Upfront quote",
       terms: "Scoped and priced before code. No surprise budget increase mid-build.",
     },
     {
@@ -53,11 +53,6 @@ export const standard = {
       id: "04",
       value: "NDA friendly",
       terms: "Comfortable working under NDA from the first conversation onward.",
-    },
-    {
-      id: "05",
-      value: "Instant AI reply",
-      terms: "Instant AI reply · human within 12h, 7 days a week. No exceptions, no queue.",
     },
   ],
 };
@@ -112,14 +107,6 @@ export const proofBoard = {
       scale: 3,
       bleed: false,
     },
-    {
-      value: "12h",
-      unit: "human reply",
-      label: "Reply time",
-      note: "Instant AI reply · human within 12h.",
-      scale: 3,
-      bleed: false,
-    },
   ],
 };
 
@@ -166,8 +153,8 @@ export const processMethod = {
       title: "Define",
       desc: "Turn the problem into a clear product, creative and technical direction.",
       detail:
-        "Scope, architecture and creative direction land together in one fixed quote, so there's nothing left to renegotiate mid-build.",
-      output: "Fixed scope & quote",
+        "Scope, architecture and creative direction land together in one upfront quote, so there's nothing left to renegotiate mid-build.",
+      output: "Defined scope & upfront quote",
     },
     {
       id: "03",

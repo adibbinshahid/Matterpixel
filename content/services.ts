@@ -3,6 +3,8 @@
  * deliverables, FAQ, or which demo builds a service links to.
  */
 
+import { SERVICE_FROM } from "@/lib/pricing";
+
 export type Service = {
   slug: string;
   id: string;
@@ -58,7 +60,7 @@ export const services: Service[] = [
     title: "AI Automation",
     shortDesc:
       "Custom AI agents and workflow automation that cut manual work and connect your tools together.",
-    startingPrice: 300,
+    startingPrice: SERVICE_FROM["ai-automation"],
     heroClaim: "AI automation that removes the busywork, not the judgment.",
     intro:
       "We build AI agents and automated workflows that take repetitive, manual work off your team's plate. From lead handling to internal ops, every automation is scoped around a real bottleneck and wired into the tools you already use, not a generic bot bolted on top.",
@@ -117,7 +119,7 @@ export const services: Service[] = [
     title: "Web & App Development",
     shortDesc:
       "Modern websites and web applications engineered for speed, scalability, and long-term maintainability.",
-    startingPrice: 700,
+    startingPrice: SERVICE_FROM["web-app-development"],
     heroClaim: "Web and app development that ships fast and stays fast.",
     intro:
       "We build modern websites and web applications that are fast, scalable, and easy to maintain. Using Next.js and React, every project is engineered for performance, accessibility, and long-term growth, not just launch day.",
@@ -165,7 +167,7 @@ export const services: Service[] = [
     deployment: ["Vercel deployment", "Cloudflare configuration", "Custom domain setup", "SSL configuration"],
     ongoingSupport: ["Maintenance", "Feature development", "Performance monitoring", "Bug fixes"],
     processNote:
-      "We scope in a fixed quote before writing code, so there's no scope creep mid-build.",
+      "We scope in an upfront quote before writing code, so there's no scope creep mid-build.",
     faq: [
       {
         q: "What's the typical timeline?",
@@ -177,7 +179,7 @@ export const services: Service[] = [
       },
       {
         q: "What's the pricing model?",
-        a: "Fixed quote per project after scoping, not open-ended hourly billing. You know the number before we start.",
+        a: "Upfront quote per project after scoping, not open-ended hourly billing. You know the number before we start.",
       },
       {
         q: "Who actually writes the code?",
@@ -218,7 +220,7 @@ export const services: Service[] = [
     ],
     showOwnership: true,
     processNote:
-      "We start with a scope call to map who uses it and what they need to do, then send a fixed quote before any code is written.",
+      "We start with a scope call to map who uses it and what they need to do, then send an upfront quote before any code is written.",
     faq: [
       {
         q: "How is it priced?",
@@ -240,7 +242,7 @@ export const services: Service[] = [
     id: "04",
     title: "Branding & Identity",
     shortDesc: "Brand systems that create memorable experiences across every platform and customer interaction.",
-    startingPrice: 600,
+    startingPrice: SERVICE_FROM["branding-identity"],
     heroClaim: "Brand identity systems designed to stay consistent everywhere they appear.",
     intro:
       "A brand is more than a logo. We create complete identity systems that define how your business looks, sounds, and behaves across every customer touchpoint, ensuring consistency from digital products to physical experiences.",
@@ -308,7 +310,7 @@ export const services: Service[] = [
     id: "05",
     title: "AI Product Visuals",
     shortDesc: "AI-powered product imagery with studio-quality results, delivered in a fraction of the time.",
-    startingPrice: 300,
+    startingPrice: SERVICE_FROM["ai-product-photography"],
     heroClaim: "Studio-quality product photography, without the studio.",
     intro:
       "Create premium product visuals without expensive photoshoots or long production timelines. Our AI-assisted workflow combines advanced generation with meticulous manual refinement, delivering images that are polished, consistent, and ready for commercial use.",
@@ -368,7 +370,7 @@ export const services: Service[] = [
     id: "05",
     title: "AI Product Video",
     shortDesc: "Cinematic AI videos that help brands communicate faster, better, and at scale.",
-    startingPrice: 300,
+    startingPrice: SERVICE_FROM["ai-video"],
     heroClaim: "AI-powered video production, without the production crew.",
     intro:
       "Create high-quality marketing videos in days instead of weeks. Our AI-assisted production workflow combines scripting, motion design, and manual direction to produce polished videos that are ready for campaigns, social media, and product launches.",
@@ -424,7 +426,7 @@ export const services: Service[] = [
     title: "SEO & Digital Marketing",
     shortDesc:
       "Search-first strategies that improve discoverability, attract qualified traffic, and support sustainable growth.",
-    startingPrice: 600,
+    startingPrice: SERVICE_FROM["seo-growth"],
     heroClaim: "Digital growth driven by strategy, search, and performance marketing.",
     intro:
       "Growing online takes more than great design. We start with a one-off SEO and tracking setup that gets the fundamentals right, then, if you want it, run the ongoing marketing month by month: content, social, paid ads and reporting.",
@@ -472,7 +474,7 @@ export const services: Service[] = [
     faq: [
       {
         q: "Is this one-off or monthly?",
-        a: "The SEO setup is a one-off fixed quote. Ongoing ads, content and reporting are optional and run monthly, scoped on the call.",
+        a: "The SEO setup is a one-off upfront quote. Ongoing ads, content and reporting are optional and run monthly, scoped on the call.",
       },
       {
         q: "Do you guarantee rankings?",

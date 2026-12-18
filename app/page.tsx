@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Matterpixel — AI Automation, Websites & Apps Studio",
   absoluteTitle: true,
   description:
-    "Founder-led studio building AI automations, websites and apps for service businesses. Fixed prices. You own everything.",
+    "We build AI-powered automations, websites and apps for service businesses. Upfront pricing. You own everything.",
   path: "/",
 });
 
@@ -46,7 +46,7 @@ export default function Home() {
       <Hero />
       <Stats />
 
-      <PixelSection className="home-section overflow-hidden" label="Start with the problem">
+      <PixelSection className="home-section pb-section overflow-hidden" label="Start with the problem">
         <ProblemBento />
       </PixelSection>
       <Ownership tone="light" />

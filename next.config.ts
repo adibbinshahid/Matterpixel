@@ -64,6 +64,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // The placeholder samples page became the interactive explainer.
+        source: "/automation-samples",
+        destination: "/how-it-works",
+        statusCode: 301,
+      },
+      {
         // Agency enquiries moved off the project form onto the white-label
         // strip's direct WhatsApp / email links.
         source: "/contact",

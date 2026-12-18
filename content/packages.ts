@@ -14,6 +14,7 @@
  * as 6 mid-count; `unit` sits beside it, `label` under it. */
 export type Stat = { value: number; decimals?: number; unit: string; label: string };
 
+import { CARE_PLAN, STACK_PRICES, fromUsd, usd } from "@/lib/pricing";
 import { BUDGET_OPTIONS, isServiceSlug, serviceLabel, type PROJECT_TYPE_OPTIONS, type ServiceSlug } from "@/lib/schema";
 
 type ProjectType = (typeof PROJECT_TYPE_OPTIONS)[number];
@@ -198,8 +199,8 @@ export type StackItem = {
   name: string;
   benefit: string;
   group?: StackGroup;
-  /** One-off price range in USD. Omitted for custom-quoted items. */
-  price?: { min: number; max: number };
+  /** One-off starting price in USD ("from"). Omitted for custom-quoted items. */
+  price?: number;
   /** Custom-quoted: adds "+ custom quote" to the total instead of a range. */
   custom?: boolean;
   /** Recurring item — shown beside the one-off total, never summed into it. */
@@ -222,7 +223,7 @@ export const stackItems: StackItem[] = [
     icon: "workflow",
     name: "Custom workflow (n8n/Make)",
     benefit: "Connects your tools so the busywork runs itself.",
-    price: { min: 300, max: 800 },
+    price: STACK_PRICES["workflow"],
     days: { min: 5, max: 10 },
   },
   {
@@ -232,7 +233,7 @@ export const stackItems: StackItem[] = [
     icon: "chatbot",
     name: "AI chatbot",
     benefit: "Answers customers 24/7, trained on your business.",
-    price: { min: 300, max: 600 },
+    price: STACK_PRICES["ai-chatbot"],
     days: { min: 5, max: 10 },
   },
   {
@@ -242,7 +243,7 @@ export const stackItems: StackItem[] = [
     icon: "whatsapp",
     name: "WhatsApp automation",
     benefit: "Auto-replies, order updates and reminders.",
-    price: { min: 300, max: 700 },
+    price: STACK_PRICES["whatsapp"],
     days: { min: 5, max: 10 },
   },
   {
@@ -252,7 +253,7 @@ export const stackItems: StackItem[] = [
     icon: "booking",
     name: "Booking system",
     benefit: "Online booking with automatic reminders.",
-    price: { min: 300, max: 600 },
+    price: STACK_PRICES["booking"],
     days: { min: 5, max: 10 },
   },
   {
@@ -262,7 +263,7 @@ export const stackItems: StackItem[] = [
     icon: "crm",
     name: "CRM & pipeline",
     benefit: "Every lead tracked from first message to sale.",
-    price: { min: 400, max: 900 },
+    price: STACK_PRICES["crm"],
     days: { min: 7, max: 14 },
   },
   {
@@ -272,7 +273,7 @@ export const stackItems: StackItem[] = [
     icon: "extraction",
     name: "Document → data extraction",
     benefit: "Invoices and forms read into your spreadsheet.",
-    price: { min: 300, max: 700 },
+    price: STACK_PRICES["doc-extraction"],
     days: { min: 5, max: 10 },
   },
   {
@@ -282,7 +283,7 @@ export const stackItems: StackItem[] = [
     icon: "inbox",
     name: "AI inbox / email triage",
     benefit: "Sorts incoming mail and drafts the replies.",
-    price: { min: 300, max: 600 },
+    price: STACK_PRICES["ai-inbox"],
     days: { min: 5, max: 10 },
   },
   {
@@ -292,7 +293,7 @@ export const stackItems: StackItem[] = [
     icon: "reports",
     name: "Automated reports",
     benefit: "Your numbers, summarised and sent on schedule.",
-    price: { min: 300, max: 600 },
+    price: STACK_PRICES["auto-reports"],
     days: { min: 5, max: 10 },
   },
   {
@@ -302,7 +303,7 @@ export const stackItems: StackItem[] = [
     icon: "website",
     name: "Website",
     benefit: "Fast, mobile-first site built to convert.",
-    price: { min: 700, max: 1500 },
+    price: STACK_PRICES["website"],
     days: { min: 7, max: 14 },
   },
   {
@@ -312,7 +313,7 @@ export const stackItems: StackItem[] = [
     icon: "webapp",
     name: "Web app",
     benefit: "Logins, dashboards and workflows, built custom.",
-    price: { min: 700, max: 3000 },
+    price: STACK_PRICES["web-app"],
     days: { min: 21, max: 42 },
   },
   {
@@ -330,7 +331,7 @@ export const stackItems: StackItem[] = [
     icon: "care",
     name: "Optional Care Plan",
     benefit: "Updates, monitoring and fixes every month.",
-    monthly: { price: 149, note: "first 6 months free · not required" },
+    monthly: CARE_PLAN,
   },
   {
     id: "branding",
@@ -339,7 +340,7 @@ export const stackItems: StackItem[] = [
     icon: "branding",
     name: "Branding",
     benefit: "Logo, colour and type that set you apart.",
-    price: { min: 600, max: 1200 },
+    price: STACK_PRICES["branding"],
     days: { min: 7, max: 14 },
   },
   {
@@ -349,7 +350,7 @@ export const stackItems: StackItem[] = [
     icon: "visuals",
     name: "AI visuals & video",
     benefit: "Campaign-grade product imagery and video ads.",
-    price: { min: 300, max: 800 },
+    price: STACK_PRICES["ai-visuals"],
     days: { min: 5, max: 10 },
   },
   {
@@ -359,7 +360,7 @@ export const stackItems: StackItem[] = [
     icon: "seo",
     name: "SEO setup",
     benefit: "Technical SEO so customers can find you.",
-    price: { min: 600, max: 1200 },
+    price: STACK_PRICES["seo"],
     days: { min: 7, max: 14 },
   },
 ];
@@ -377,8 +378,8 @@ const BUNDLE_TIMELINE_BUFFER = 1.2;
 
 export type StackEstimate = {
   items: StackItem[];
-  min: number;
-  max: number;
+  /** Sum of the selected items' starting prices ("from"). */
+  from: number;
   custom: boolean;
   monthly: StackItem[];
   /** null when nothing selected carries a delivery window. */
@@ -409,8 +410,7 @@ export function estimateStack(ids: string[]): StackEstimate {
   }
   return {
     items,
-    min: roundTo10(oneOff.reduce((sum, i) => sum + (i.price?.min ?? 0), 0) * (bundle ? 1 - BUNDLE_DISCOUNT : 1)),
-    max: roundTo10(oneOff.reduce((sum, i) => sum + (i.price?.max ?? 0), 0) * (bundle ? 1 - BUNDLE_DISCOUNT : 1)),
+    from: roundTo10(oneOff.reduce((sum, i) => sum + (i.price ?? 0), 0) * (bundle ? 1 - BUNDLE_DISCOUNT : 1)),
     custom: oneOff.some((i) => i.custom),
     monthly: items.filter((i) => i.monthly),
     days,
@@ -418,21 +418,20 @@ export function estimateStack(ids: string[]): StackEstimate {
   };
 }
 
-export const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+export { usd };
 
-/** "$700–1,500", "Custom", or "$149/mo". */
+/** "From $250", "Custom", or "$149/mo". */
 export function formatItemPrice(item: StackItem) {
   if (item.monthly) return `${usd(item.monthly.price)}/mo`;
   if (item.custom || !item.price) return "Custom";
-  return `${usd(item.price.min)}–${item.price.max.toLocaleString("en-US")}`;
+  return fromUsd(item.price);
 }
 
-/** "$1,300–2,700 + custom quote", or "Custom quote" for software alone. */
+/** "From $1,300 + custom quote", or "Custom quote" for software alone. */
 export function formatEstimate(e: StackEstimate) {
-  const hasRange = e.max > 0;
-  const range = hasRange ? `${usd(e.min)}–${e.max.toLocaleString("en-US")}` : "";
-  if (e.custom) return hasRange ? `${range} + custom quote` : "Custom quote";
-  return range;
+  const hasPrice = e.from > 0;
+  if (e.custom) return hasPrice ? `${fromUsd(e.from)} + custom quote` : "Custom quote";
+  return hasPrice ? fromUsd(e.from) : "";
 }
 
 /** The budget band a package's starting price falls in — so a visitor who
@@ -485,7 +484,7 @@ export function buildInquiryPrefill(params: {
 
   const pkg = getProblemPackage(params.packageSlug);
   if (pkg) {
-    selection.push(`${pkg.name} package`, `From ${usd(pkg.priceFrom)} · fixed quote · ${pkg.timeline}`);
+    selection.push(`${pkg.name} package`, `${fromUsd(pkg.priceFrom)} · upfront quote · ${pkg.timeline}`);
     types.push(...pkg.projectTypes);
     prefill.budget = budgetForPrice(pkg.priceFrom);
   }

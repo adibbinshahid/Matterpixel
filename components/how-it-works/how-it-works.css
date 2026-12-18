@@ -1,0 +1,230 @@
+/* /how-it-works: the illustrated workflow canvas. Our own node design on
+   the site's dark tokens; only transforms and opacity animate. */
+
+.hiw-canvas {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background-color: #0d0e11;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  overflow: hidden;
+}
+
+/* ---------- Nodes ---------- */
+
+.hiw-node {
+  --hiw-accent: var(--magenta);
+  --hiw-tile-bg: #1f2025;
+  --hiw-tile-fg: #ededef;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  border: 1px solid #2a2b31;
+  border-radius: 0.875rem;
+  background: #15161a;
+  padding: 0.625rem 0.75rem 0.625rem 0.625rem;
+  color: var(--ink);
+  transition:
+    border-color 0.35s var(--ease-site),
+    opacity 0.5s var(--ease-site);
+}
+.hiw-node[data-type="trigger"] {
+  border-radius: 1.75rem 0.875rem 0.875rem 1.75rem;
+  --hiw-tile-bg: color-mix(in srgb, var(--magenta) 18%, transparent);
+  --hiw-tile-fg: #ff7ab8;
+}
+.hiw-node[data-type="ai"] {
+  --hiw-tile-bg: color-mix(in srgb, var(--blue) 24%, transparent);
+  --hiw-tile-fg: var(--blue-ink, #8f9dff);
+}
+.hiw-node[data-type="if"],
+.hiw-node[data-type="switch"] {
+  --hiw-tile-bg: #24252b;
+}
+.hiw-node[data-type="wait"] {
+  --hiw-tile-fg: #b9bac2;
+  border-style: dashed;
+}
+.hiw-node[data-type="error"] {
+  --hiw-accent: #ff6b6b;
+  --hiw-tile-bg: rgba(255, 107, 107, 0.14);
+  --hiw-tile-fg: #ff8f8f;
+  border-color: rgba(255, 107, 107, 0.35);
+  border-style: dashed;
+  background: #1a1314;
+}
+.hiw-node[data-type="human"] {
+  --hiw-accent: #f5b544;
+  --hiw-tile-bg: rgba(245, 181, 68, 0.14);
+  --hiw-tile-fg: #f7c66c;
+  border-color: rgba(245, 181, 68, 0.35);
+  border-style: dashed;
+  background: #19170f;
+}
+
+.hiw-tile {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  background: var(--hiw-tile-bg);
+  color: var(--hiw-tile-fg);
+}
+
+.hiw-node[data-state="running"] {
+  border-color: var(--hiw-accent);
+  border-style: solid;
+}
+.hiw-node[data-state="done"] {
+  border-color: color-mix(in srgb, var(--hiw-accent) 50%, transparent);
+}
+.hiw-node[data-state="skipped"] {
+  opacity: 0.38;
+}
+
+/* Data arriving: a ring breathes out from the border. */
+.hiw-node[data-state="running"]::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 2px solid var(--hiw-accent);
+  pointer-events: none;
+  animation: hiw-pulse 1s var(--ease-site) infinite;
+}
+@keyframes hiw-pulse {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.1, 1.18);
+  }
+}
+
+.hiw-tick {
+  position: absolute;
+  top: -0.45rem;
+  right: -0.45rem;
+  display: grid;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 999px;
+  background: #3ddc97;
+  color: #0b0c0e;
+  box-shadow: 0 0 0 3px #0d0e11;
+  animation: hiw-pop 0.4s var(--ease-site) both;
+}
+.hiw-node[data-type="error"] .hiw-tick {
+  background: #ff6b6b;
+}
+.hiw-node[data-type="human"] .hiw-tick {
+  background: #f5b544;
+}
+@keyframes hiw-pop {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.hiw-badge {
+  animation: hiw-rise 0.4s var(--ease-site) both;
+}
+@keyframes hiw-rise {
+  from {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.hiw-port {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 999px;
+  background: #0d0e11;
+  border: 1.5px solid #3a3b42;
+}
+
+/* ---------- Wires ---------- */
+
+.hiw-wire {
+  fill: none;
+  stroke: #2b2c33;
+  stroke-width: 2;
+  transition: stroke-opacity 0.4s var(--ease-site);
+}
+.hiw-wire-loop {
+  stroke-dasharray: 5 5;
+}
+.hiw-wire[data-lit] {
+  stroke-dasharray: none;
+}
+.hiw-glow {
+  fill: none;
+  stroke-width: 8;
+  stroke-opacity: 0.22;
+  stroke-linecap: round;
+}
+.hiw-flow {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hiw-node[data-state="running"]::after {
+    animation: none;
+    opacity: 0.8;
+  }
+  .hiw-tick,
+  .hiw-badge {
+    animation: none;
+  }
+}
+
+/* Phones: cards run full width, so the ring breathes less sideways. */
+.hiw-stepper .hiw-node[data-state="running"]::after {
+  animation-name: hiw-pulse-wide;
+}
+@keyframes hiw-pulse-wide {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.025, 1.16);
+  }
+}
+
+/* Canvas nodes: n8n-like squares with the label underneath. */
+.hiw-sq {
+  justify-content: center;
+  padding: 0;
+  border-radius: 0.875rem;
+}
+.hiw-sq[data-type="trigger"] {
+  border-radius: 1.75rem 0.875rem 0.875rem 1.75rem;
+}
+.hiw-sq .hiw-tile {
+  width: 2.25rem;
+  height: 2.25rem;
+}

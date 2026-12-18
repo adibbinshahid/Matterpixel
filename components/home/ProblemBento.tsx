@@ -189,10 +189,55 @@ function QuoteScene() {
   );
 }
 
-/** Card 6: a speedometer needle sweeps from slow red (right) to fast green (left). */
+/** Core Web Vitals before → after. Positions are % along a Good|Needs work|Poor scale. */
+const VITALS = [
+  { id: "LCP", name: "Main content shows", from: "6.2s", to: "0.8s", fromPos: "88%", toPos: "10%" },
+  { id: "INP", name: "Taps respond", from: "480ms", to: "90ms", fromPos: "80%", toPos: "14%" },
+  { id: "CLS", name: "Layout stays put", from: "0.31", to: "0.02", fromPos: "84%", toPos: "6%" },
+];
+
+/** Card 6: a Web Vitals report re-scores once, on arrival (tablet+); phones keep the gauge, which also settles once. */
 function SpeedScene() {
   return (
     <div className="pb-scene pb-speed" aria-hidden="true">
+      <div className="pb-vitals">
+        <div className="pb-score">
+          <svg viewBox="0 0 64 64" className="pb-score-ring">
+            <circle cx="32" cy="32" r="26" className="pb-score-track" />
+            <circle cx="32" cy="32" r="26" className="pb-score-arc" />
+          </svg>
+          <span className="pb-score-num" />
+          <span className="pb-score-label">Performance</span>
+        </div>
+        <ul className="pb-vital-list">
+          {VITALS.map((v, i) => (
+            <li key={v.id} className="pb-vital" style={{ ["--d" as string]: i }}>
+              <span className="pb-vital-name">
+                <b>{v.id}</b>
+                <i>{v.name}</i>
+              </span>
+              <span className="pb-vital-scale">
+                <span className="pb-vital-zones" />
+                <span className="pb-vital-pin" style={{ ["--from" as string]: v.fromPos, ["--to" as string]: v.toPos }}>
+                  <span />
+                </span>
+              </span>
+              <span className="pb-roll pb-vital-val">
+                <span className="pb-roll-track">
+                  <span className="pb-bad-txt">{v.from}</span>
+                  <span className="pb-good-txt">{v.to}</span>
+                </span>
+              </span>
+              <span className="pb-roll pb-vital-tag">
+                <span className="pb-roll-track">
+                  <span className="pb-tag-bad">Poor</span>
+                  <span className="pb-tag-good">Good</span>
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
       <svg viewBox="0 0 120 70" className="pb-gauge">
         <defs>
           <linearGradient id="pb-gauge-grad" x1="0" x2="1">
@@ -203,14 +248,14 @@ function SpeedScene() {
         </defs>
         <path d="M12 62 A48 48 0 0 1 108 62" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="9" strokeLinecap="round" />
         <path d="M12 62 A48 48 0 0 1 108 62" fill="none" stroke="url(#pb-gauge-grad)" strokeWidth="9" strokeLinecap="round" opacity="0.85" />
-        <g className="pb-needle pb-a-needle">
-          <line x1="60" y1="62" x2="60" y2="24" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+        <g className="pb-needle">
+          <line x1="60" y1="62" x2="60" y2="24" stroke="#16161c" strokeWidth="3" strokeLinecap="round" />
         </g>
-        <circle cx="60" cy="62" r="5" fill="#fff" />
+        <circle cx="60" cy="62" r="5" fill="#16161c" />
       </svg>
       <span className="pb-gauge-read">
-        <span className="pb-read-slow pb-a-slow">6.2s</span>
-        <span className="pb-read-fast pb-a-fast">0.8s</span>
+        <span className="pb-read-slow">6.2s</span>
+        <span className="pb-read-fast">0.8s</span>
       </span>
     </div>
   );
@@ -391,7 +436,7 @@ function BentoCard({ item, index }: { item: Bottleneck; index: number }) {
 
         <div className={`pb-body ${big ? "pb-body-big" : wide ? "pb-body-wide" : ""}`}>
           <div className="pb-head">
-            <span className="pb-icon ico-chip ico-chip--dark">
+            <span className="pb-icon ico-chip">
               <Icon className={big ? "h-5 w-5" : "h-4 w-4"} aria-hidden="true" />
             </span>
             <h3 className={big ? "pb-title-big" : "pb-title"}>{item.title}</h3>
@@ -429,6 +474,58 @@ function BentoCard({ item, index }: { item: Bottleneck; index: number }) {
 export function ProblemBento() {
   const gridRef = useRef<HTMLUListElement>(null);
   const [reveal, setReveal] = useState<"none" | "staged" | "shown">("none");
+  const shellRef = useRef<HTMLDivElement>(null);
+  const orbsRef = useRef<HTMLDivElement>(null);
+
+  // Perf: orbs pause off screen; weak devices get a lite mode (still orbs).
+  useEffect(() => {
+    const orbs = orbsRef.current;
+    if (!orbs) return;
+    const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+    const lite =
+      (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4 || nav.connection?.saveData === true;
+    const root = orbs.parentElement;
+    if (lite) root?.setAttribute("data-pb-lite", "");
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) orbs.removeAttribute("data-paused");
+      else orbs.setAttribute("data-paused", "");
+    });
+    io.observe(orbs);
+    return () => {
+      io.disconnect();
+      root?.removeAttribute("data-pb-lite");
+    };
+  }, []);
+
+  // Desktop: the whole section must fit one viewport. Measure the content at
+  // natural size, then zoom it down to the height left after section padding.
+  // Phones and tablets keep natural size (they read as a story).
+  useEffect(() => {
+    const shell = shellRef.current;
+    if (!shell) return;
+    const PAD = 120; // section padding-block (92 clears the fixed nav + 28), see .pb-section
+    const fit = () => {
+      shell.style.zoom = "";
+      if (window.innerWidth < 1024) return;
+      const target = window.innerHeight - PAD;
+      let scale = 1;
+      // Zoom reflows text, so converge over a few passes.
+      for (let i = 0; i < 4; i++) {
+        const h = shell.getBoundingClientRect().height;
+        if (h <= target && i > 0) break;
+        if (h <= target) return;
+        scale = Math.max(0.6, scale * (target / h) * 0.995);
+        shell.style.zoom = String(scale);
+      }
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    const fonts = document.fonts?.ready.then(fit);
+    return () => {
+      window.removeEventListener("resize", fit);
+      void fonts;
+    };
+  }, []);
 
   // Cards rise in only if the grid is still below the fold on load; a deep
   // link or a failed script shows them as they are.
@@ -451,13 +548,13 @@ export function ProblemBento() {
 
   return (
     <>
-      <div aria-hidden="true" className="pb-orbs">
+      <div ref={orbsRef} aria-hidden="true" className="pb-orbs">
         <span className="pb-orb pb-orb-1" />
         <span className="pb-orb pb-orb-2" />
         <span className="pb-orb pb-orb-3" />
       </div>
 
-      <div className="home-shell relative">
+      <div ref={shellRef} className="home-shell relative">
         <div className="pb-top">
           <SectionHeading
             eyebrow="Start with the problem"

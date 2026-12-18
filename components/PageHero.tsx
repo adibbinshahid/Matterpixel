@@ -28,6 +28,8 @@ export function PageHero({
   aside,
   tone = "dark",
   seam = false,
+  split = "lg:grid-cols-[1.1fr_0.9fr]",
+  titleClassName,
   className,
 }: {
   eyebrow: string;
@@ -37,11 +39,13 @@ export function PageHero({
   aside?: ReactNode;
   tone?: "dark" | "light" | "blue";
   seam?: boolean;
+  split?: string;
+  titleClassName?: string;
   className?: string;
 }) {
   const light = tone === "light";
   const copy = (
-    <div className="flex flex-col items-start">
+    <div className="flex min-w-0 flex-col items-start">
       <p
         className={cn(
           "hero-rise inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] backdrop-blur-xl",
@@ -57,6 +61,7 @@ export function PageHero({
         className={cn(
           "mt-6 max-w-[18ch] text-balance text-[clamp(2.25rem,1.3rem+3.4vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.03em]",
           light ? "text-ink" : "text-white",
+          titleClassName,
         )}
       >
         {lines.map((line, i) => (
@@ -99,7 +104,7 @@ export function PageHero({
       {seam && <PageSeam edge="bottom" />}
       <div className="home-shell pb-14 pt-36 lg:pb-20 lg:pt-44">
         {aside ? (
-          <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12">
+          <div className={cn("grid gap-10 lg:items-center lg:gap-12", split)}>
             {copy}
             <div className="hero-rise" style={{ animationDelay: "0.4s" }}>
               {aside}

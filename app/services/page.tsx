@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Services",
   description:
-    "AI automation, websites, web apps and business software for service businesses. Founder-led, fixed quotes, you own everything.",
+    "We build AI-powered automations, websites and apps for service businesses. Founder-led, upfront pricing, you own everything.",
   path: "/services",
   eyebrow: "Services",
 });
@@ -50,13 +50,13 @@ export default function ServicesPage() {
       <ProcessSystem />
 
       <ClosingCta
-        eyebrow="Fixed quote"
+        eyebrow="Upfront quote"
         title={
           <>
             Know the <Hl tone="blue">price</Hl> before we <Hl tone="magenta">build</Hl>.
           </>
         }
-        lede="Send the brief and get a fixed quote, timeline included. Prefer to talk it through first? Book a free audit call."
+        lede="Send the brief and get an upfront quote, timeline included. Prefer to talk it through first? Book a free audit call."
         lead="quote"
       />
     </DarkPage>

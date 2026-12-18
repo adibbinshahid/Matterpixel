@@ -36,6 +36,10 @@ export function DriftGrid() {
   useEffect(() => {
     const layer = layerRef.current;
     if (!layer || prefersReducedMotion()) return;
+    // Weak devices (few cores, little memory, Save-Data) get the still grid:
+    // a full-screen masked layer moved every frame costs them real frames.
+    const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+    if ((nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4 || nav.connection?.saveData) return;
     let raf = 0;
     let last = 0;
     let x = 0;

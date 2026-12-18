@@ -142,6 +142,7 @@ export function Ownership({
 
         <p className="mt-6 text-center text-sm text-ink-soft md:mt-8">
           {ownership.note}{" "}
+          <br className="sm:hidden" />
           <Link
             href={ownership.noteLink.href}
             className="font-semibold underline underline-offset-4 transition-colors hover:text-ink"

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { problemPackages } from "@/content/packages";
 import { getProjectBySlug, isWebsiteProject } from "@/content/projects";
-import { ProblemPicker, type ResolvedProof } from "@/components/services/ProblemPicker";
+import type { ResolvedProof } from "@/components/services/ProblemPicker";
 import { StackBuilder } from "@/components/services/StackBuilder";
 import { CustomQuote } from "@/components/services/CustomQuote";
 import { Aurora } from "@/components/home/Aurora";
@@ -32,27 +32,19 @@ export function getPackageProofs(): Record<string, ResolvedProof> {
 }
 
 /**
- * The service finder as one block — problem picker → build-your-own stack
- * → custom brief — at the top of /services. The homepage composes the same
+ * The service finder as one block — build-your-own stack → custom brief — at the top of /services. The homepage composes the same
  * parts individually, with its own sections between them.
  */
 export function ServiceFinder({ firstSection = false }: { firstSection?: boolean }) {
   return (
     <section id="service-finder" aria-label="Find the right service" className="home">
-      <div
-        data-nav-scrim="light"
-        className={`relative ${firstSection ? "pt-32 sm:pt-36" : "pt-[72px] lg:pt-[120px]"} pb-[72px] lg:pb-[120px]`}
-      >
-        <ProblemPicker packages={problemPackages} proofs={getPackageProofs()} firstSection={firstSection} />
-      </div>
-
       {/* overflow-clip, not -hidden: it trims the Aurora the same way but
           isn't a scroll container, so the stack summary's position: sticky
           still pins to the viewport. */}
-      <div data-nav-light="" className="home-light home-section relative isolate overflow-clip">
+      <div data-nav-light="" className={`home-light home-section relative isolate overflow-clip ${firstSection ? "!pt-32 sm:!pt-36" : ""}`}>
         <Aurora />
         <div className="home-shell">
-          <StackBuilder />
+          <StackBuilder firstSection={firstSection} />
           <CustomQuote />
 
           <div className="mt-12 flex justify-center">

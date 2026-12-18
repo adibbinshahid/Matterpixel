@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronDown, Gauge, KeyRound, Star, ShieldCheck, Wallet, type LucideIcon } from "lucide-react";
-import { hero, trust } from "@/content/siteConfig";
-import { CtaLink } from "@/components/CtaLink";
+import Link from "next/link";
+import { ctas, hero, trust } from "@/content/siteConfig";
+import { CtaLink, TEXT_LINK } from "@/components/CtaLink";
 import { AI_STACK, WEB_STACK } from "@/components/TechMarquee";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { loadGsap, refreshScrollTrigger } from "@/lib/loadGsap";
@@ -28,11 +29,6 @@ const TRUST_BADGE_ICONS: Record<string, LucideIcon> = {
   "Fiverr Top Rated Seller": Star,
   "NDA Friendly": ShieldCheck,
   "No Surprise Budget Increase": Wallet,
-};
-/** Phones show only these two badges, on one row, under a short label. */
-const PHONE_BADGES: Record<string, string> = {
-  "You Own Everything": "You Own Everything",
-  "NDA Friendly": "NDA Friendly",
 };
 
 /**
@@ -148,7 +144,7 @@ export function Hero() {
           with Safari's bars, under 620px tall) set it a step tighter. */}
       <div className="home-shell flex flex-col items-center justify-center pb-5 pt-[calc(4.25rem+env(safe-area-inset-top))] text-center max-md:min-h-[calc(100svh-var(--phone-stats-h))] md:min-h-[100svh] md:justify-start md:pb-6 md:pt-[10.5rem] md:[@media(max-height:760px)]:pt-[5.5rem] max-md:[@media(max-height:620px)]:pb-3 max-md:[@media(max-height:620px)]:pt-[calc(3.75rem+env(safe-area-inset-top))]">
         <p
-          className="hero-rise inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] max-sm:gap-x-2 max-sm:px-3 max-sm:py-1.5 max-sm:text-[11px] max-sm:tracking-[0.05em] text-[#D1D5DB] backdrop-blur-xl sm:px-5 sm:py-2.5 sm:text-sm"
+          className="hero-rise inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1.5 max-sm:flex-nowrap max-sm:whitespace-nowrap max-[359px]:text-[10px] rounded-full border border-white/10 bg-white/[0.06] px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] max-sm:gap-x-2 max-sm:px-3 max-sm:py-1.5 max-sm:text-[11px] max-sm:tracking-[0.05em] text-[#D1D5DB] backdrop-blur-xl sm:px-5 sm:py-2.5 sm:text-sm"
         >
           {/* A marker leads every item, so a wrapped line never opens on an
               orphaned separator. Under 400px "Fast Delivery" drops so the
@@ -199,7 +195,9 @@ export function Hero() {
           style={{ animationDelay: "0.4s" }}
         >
           <CtaLink section="hero" cta="book" />
-          <CtaLink section="hero" cta="quote" variant="text" className="text-white" />
+          <Link href={ctas.how.href} className={`${TEXT_LINK} text-white`}>
+            {ctas.how.label}
+          </Link>
         </div>
 
         {/* The stack, monochrome and small, over a hairline. */}
@@ -220,27 +218,20 @@ export function Hero() {
           style={{ animationDelay: "0.6s" }}
           aria-label="Standards"
         >
-          {trust.badges.map((badge) => {
+          {trust.badges.map((badge, i) => {
             const Icon = TRUST_BADGE_ICONS[badge] ?? ShieldCheck;
-            const phone = PHONE_BADGES[badge];
             return (
-              <li
-                key={badge}
-                // Phones: only the two in PHONE_BADGES, side by side.
-                className={`ico-host inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-[0.8125rem] font-medium text-white/80 backdrop-blur-md md:px-3.5 ${
-                  phone ? "" : "max-md:hidden"
-                }`}
-              >
-                <Icon className="ico-glyph h-3.5 w-3.5 shrink-0 text-[var(--blue-ink)]" aria-hidden="true" />
-                {phone && phone !== badge ? (
-                  <>
-                    <span className="md:hidden">{phone}</span>
-                    <span className="max-md:hidden">{badge}</span>
-                  </>
-                ) : (
-                  badge
-                )}
-              </li>
+              <Fragment key={badge}>
+                {/* Phones: all four, two per row — a zero-height full-width
+                    item forces the break after the second. */}
+                {i === 2 && <li aria-hidden="true" className="hidden -mt-2 h-0 basis-full max-md:block" />}
+                <li
+                  className="ico-host inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-[0.8125rem] font-medium text-white/80 backdrop-blur-md max-md:gap-1 max-md:px-2.5 max-md:text-xs max-[359px]:text-[11px] md:px-3.5"
+                >
+                  <Icon className="ico-glyph h-3.5 w-3.5 shrink-0 text-[var(--blue-ink)]" aria-hidden="true" />
+                  {badge}
+                </li>
+              </Fragment>
             );
           })}
         </ul>

@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
-    "Get a fixed quote or book a free 30-minute audit call. NDA-friendly and founder-led. Instant AI reply · human within 12h.",
+    "Get an upfront quote or book a free 30-minute audit call. NDA-friendly and founder-led.",
   path: "/contact",
   eyebrow: "Start a project",
 });

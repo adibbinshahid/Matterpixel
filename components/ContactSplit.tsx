@@ -14,7 +14,6 @@ import {
   Calendar,
   Check,
   ChevronLeft,
-  Clock,
   Copy,
   FileCheck,
   Mail,
@@ -63,7 +62,7 @@ const BURST = Array.from({ length: 14 }, (_, i) => {
 const TABS = [
   {
     id: "inquiry",
-    label: "Get a fixed quote",
+    label: "Get an upfront quote",
     blurb: "Best for new projects",
     icon: Send,
   },
@@ -76,13 +75,12 @@ const TABS = [
   {
     id: "chat",
     label: "Quick Question",
-    blurb: "WhatsApp or email · instant AI reply",
+    blurb: "WhatsApp or email",
     icon: MessageCircle,
   },
 ] as const;
 
 const TRUST_POINTS = [
-  { label: brand.replyPromise, icon: Clock },
   { label: "NDA-friendly", icon: FileCheck },
   { label: "Your details stay private", icon: ShieldCheck, href: "/privacy" },
 ] as const satisfies readonly { label: string; icon: unknown; href?: string }[];
@@ -1558,7 +1556,7 @@ function InquiryPanel({ prefill, src }: { prefill?: InquiryPrefill; src?: string
             <Check className="h-6 w-6" strokeWidth={2.5} />
           </span>
           <h2 className="max-w-sm text-2xl font-extrabold tracking-tight text-ink">
-            Got it. You&rsquo;ll have a fixed quote in your inbox within 24 hours.
+            Got it. Your upfront quote is on its way to your inbox.
           </h2>
           <AuditNudge />
         </div>
@@ -2019,15 +2017,6 @@ function QuickChatPanel() {
           copyAria="Copy email address"
         />
       </div>
-
-      {/* Response-time line — sets the expectation the channel cards imply. */}
-      <motion.p
-        {...rise(3)}
-        className="ico-host flex items-center gap-3 rounded-2xl border border-white/12 bg-white/[0.05] p-4 text-sm font-semibold text-ink shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)] backdrop-blur-md"
-      >
-        <span className="ico-chip ico-chip--dark h-9 w-9"><Clock className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" /></span>
-        Usually replies within a few hours (GMT+6).
-      </motion.p>
 
       {/* Fallback rail — routes the undecided visitor to the audit call. */}
       <motion.div

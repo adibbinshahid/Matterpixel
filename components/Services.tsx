@@ -45,7 +45,7 @@ function ServiceCard({ service }: { service: ServiceListing }) {
               <span className="text-sm font-bold tracking-tight text-white">Custom quote</span>
             ) : (
               <>
-                <span className="text-xs font-medium uppercase tracking-[0.08em] text-white/80">Starting at</span>
+                <span className="text-xs font-medium text-white/80">from</span>
                 <span className="text-sm font-bold tracking-tight text-white">${service.startingPrice.toLocaleString()}</span>
               </>
             )}

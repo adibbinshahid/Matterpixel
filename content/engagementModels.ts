@@ -1,3 +1,5 @@
+import { AUTOMATION_FROM, STACK_PRICES, fromUsd, usd } from "@/lib/pricing";
+
 export const engagementModelsIntro = {
   eyebrow: "Flexible engagement models",
   heading: "Choose the way we build together.",
@@ -18,9 +20,9 @@ export const engagementModels = [
     tag: "Best starting point",
     title: "Fixed-Scope Project",
     desc: "Best for well-defined projects with a clear scope, timeline, and agreed deliverables — web, AI, brand, or content.",
-    features: ["Defined milestones and sign-off points", "Fixed quote upfront with no surprises", "Strategy, build, QA, and delivery included"],
-    anchor: "From $300",
-    anchorNote: "Founding-client pricing for our first 10 projects. Websites from $700.",
+    features: ["Defined milestones and sign-off points", "Upfront pricing with no surprises", "Strategy, build, QA, and delivery included"],
+    anchor: fromUsd(AUTOMATION_FROM),
+    anchorNote: `Founding-client pricing for our first 10 projects. Websites from ${usd(STACK_PRICES.website)}.`,
     featured: true,
   },
   {

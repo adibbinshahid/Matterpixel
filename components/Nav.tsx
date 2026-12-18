@@ -416,9 +416,6 @@ function MobileMenu({
                   Email
                 </a>
               </motion.div>
-              <motion.p {...fade(nav.links.length + 2)} className="mt-4 text-center text-[0.8125rem] text-white/50">
-                {brand.replyPromise}
-              </motion.p>
             </div>
           </div>
         </motion.div>

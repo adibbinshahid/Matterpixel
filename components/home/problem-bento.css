@@ -124,10 +124,12 @@
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
-  transform-style: preserve-3d;
   transition:
     transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.4s ease;
+}
+/* Promote to its own layer only while it tilts, not all the time. */
+.pb-card:hover {
   will-change: transform;
 }
 .pb-card:hover {
@@ -178,6 +180,18 @@
   );
   animation: pb-spin 6s linear infinite;
   animation-delay: calc(var(--i) * -1.05s);
+}
+/* Perf: a rotating conic square under a mask repaints every frame, and six
+   of them at once stutter on modest GPUs. On paper cards the white part of
+   the sweep doesn't show anyway, so the streak only runs on the card being
+   hovered (fine pointers only). */
+.pb-streak {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .pb-card:hover .pb-streak {
+    display: block;
+  }
 }
 .pb-item-speed {
   --pb-streak-size: 115%;
@@ -464,8 +478,8 @@
   width: 100%;
   max-width: 340px;
   border-radius: 20px;
-  border: 1px solid rgb(255 255 255 / 0.08);
-  background: rgb(255 255 255 / 0.03);
+  border: 1px solid rgb(20 22 40 / 0.08);
+  background: rgb(20 22 40 / 0.03);
   overflow: hidden;
 }
 .pb-phone-bar {
@@ -473,7 +487,7 @@
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  border-bottom: 1px solid rgb(255 255 255 / 0.06);
+  border-bottom: 1px solid rgb(20 22 40 / 0.06);
 }
 .pb-avatar {
   display: grid;
@@ -504,7 +518,7 @@
   align-self: flex-start;
   border-radius: 14px 14px 14px 4px;
   color: var(--ink);
-  background: rgb(255 255 255 / 0.08);
+  background: rgb(20 22 40 / 0.08);
 }
 .pb-out-wrap {
   position: relative;
@@ -527,7 +541,7 @@
   gap: 4px;
   padding: 11px 13px;
   border-radius: 14px 14px 4px 14px;
-  background: rgb(255 255 255 / 0.08);
+  background: rgb(20 22 40 / 0.08);
   opacity: 0;
 }
 .pb-typing i {
@@ -637,7 +651,7 @@
   display: block;
   height: 5px;
   border-radius: 3px;
-  background: rgb(255 255 255 / 0.75);
+  background: rgb(20 22 40 / 0.75);
 }
 .pb-sms-line:first-child { width: 90%; }
 .pb-sent {
@@ -718,7 +732,7 @@
   border-radius: 8px;
   color: #0b0c0e;
   background: #2fd47b;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
+  box-shadow: 0 0 0 1px rgb(20 22 40 / 0.08);
 }
 /* The empty dashed slot sits behind the green one, so fading the green reveals it. */
 .pb-slot {
@@ -734,7 +748,7 @@
   height: 30px;
   margin-left: -15px;
   border-radius: 8px;
-  border: 1px dashed rgb(255 255 255 / 0.14);
+  border: 1px dashed rgb(20 22 40 / 0.14);
   z-index: -1;
 }
 .pb-a-bell { animation: pb-k-bell 6s ease-in-out infinite; }
@@ -798,7 +812,7 @@
   display: flex;
   flex-direction: column;
   border-radius: 8px;
-  border: 1px solid rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(20 22 40 / 0.1);
   overflow: hidden;
 }
 .pb-row {
@@ -807,15 +821,15 @@
   height: 26px;
 }
 .pb-row-head {
-  background: rgb(255 255 255 / 0.05);
-  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  background: rgb(20 22 40 / 0.05);
+  border-bottom: 1px solid rgb(20 22 40 / 0.08);
 }
 .pb-row-head span {
   align-self: center;
   margin-inline: 8px;
   height: 4px;
   border-radius: 2px;
-  background: rgb(255 255 255 / 0.15);
+  background: rgb(20 22 40 / 0.15);
 }
 .pb-cell {
   display: flex;
@@ -828,7 +842,7 @@
   white-space: nowrap;
 }
 .pb-cell + .pb-cell {
-  border-left: 1px solid rgb(255 255 255 / 0.06);
+  border-left: 1px solid rgb(20 22 40 / 0.06);
 }
 .pb-cell:last-child {
   color: #5fe59c;
@@ -866,18 +880,18 @@
   gap: 8px;
   padding: 12px;
   border-radius: 10px;
-  border: 1px solid rgb(255 255 255 / 0.1);
-  background: rgb(255 255 255 / 0.03);
+  border: 1px solid rgb(20 22 40 / 0.1);
+  background: rgb(20 22 40 / 0.03);
 }
 .pb-doc-line {
   display: block;
   height: 6px;
   border-radius: 3px;
-  background: rgb(255 255 255 / 0.22);
+  background: rgb(20 22 40 / 0.22);
   transform-origin: left center;
 }
 .pb-doc-line:first-child {
-  background: rgb(255 255 255 / 0.4);
+  background: rgb(20 22 40 / 0.4);
 }
 .pb-approve {
   position: relative;
@@ -889,7 +903,7 @@
   font-weight: 700;
   color: #fff;
   border: 1px solid rgb(255 255 255 / 0.14);
-  background: rgb(255 255 255 / 0.04);
+  background: rgb(20 22 40 / 0.04);
 }
 .pb-approve-glow {
   position: absolute;
@@ -953,24 +967,183 @@
 .pb-read-fast {
   color: #4ee08f;
 }
-.pb-a-needle { animation: pb-k-needle 6s infinite; }
-.pb-a-slow { animation: pb-k-slow 6s ease infinite; }
-.pb-a-fast { animation: pb-k-fast 6s ease infinite; }
-@keyframes pb-k-needle {
-  0%, 10% { transform: rotate(68deg); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  48%, 70% { transform: rotate(-68deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
-  100% { transform: rotate(68deg); }
+
+/* Vitals report: plays once on data-stage="run", then rests on the result.
+   idle (SSR / reduced motion) shows the final, good state. */
+@property --pb-score {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 98;
 }
-@keyframes pb-k-slow {
-  0%, 26% { opacity: 1; }
-  36%, 78% { opacity: 0; }
-  92%, 100% { opacity: 1; }
+.pb-vitals { display: none; }
+@media (min-width: 768px) {
+  .pb-body-wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .pb-body-wide .pb-visual { width: 100%; }
+  .pb-speed { width: 100%; justify-content: flex-end; }
+  .pb-speed .pb-gauge,
+  .pb-speed .pb-gauge-read { display: none; }
+  .pb-vitals {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    width: 100%;
+    max-width: 600px;
+    padding: 8px 16px 8px 10px;
+    border-radius: 18px;
+    background: rgb(255 255 255 / 0.7);
+    border: 1px solid rgb(22 22 28 / 0.07);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 10px 30px -18px rgb(40 30 90 / 0.35);
+  }
 }
-@keyframes pb-k-fast {
-  0%, 26% { opacity: 0; }
-  36%, 78% { opacity: 1; }
-  92%, 100% { opacity: 0; }
+
+/* Score ring: arc sweeps and the number counts up through a typed custom property. */
+.pb-score {
+  --pb-score: 98;
+  --pb-c: #0f8a4f;
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 76px;
 }
+.pb-score-ring {
+  width: 58px;
+  height: 58px;
+  transform: rotate(-90deg);
+}
+.pb-score-track { fill: none; stroke: rgb(22 22 28 / 0.07); stroke-width: 6; }
+.pb-score-arc {
+  fill: none;
+  stroke: var(--pb-c);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 163.4;
+  stroke-dashoffset: calc(163.4 - 163.4 * var(--pb-score) / 100);
+}
+.pb-score-num {
+  position: absolute;
+  top: 29px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  counter-reset: pb-s var(--pb-score);
+  font-family: var(--font-avenir), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--pb-c);
+  font-variant-numeric: tabular-nums;
+}
+.pb-score-num::after { content: counter(pb-s); }
+.pb-score-label {
+  margin-top: 2px;
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b6b76;
+}
+.pb-card[data-stage="armed"] .pb-score { --pb-score: 38; --pb-c: #d62f45; }
+.pb-card[data-stage="run"] .pb-score {
+  transition: --pb-score 1.7s cubic-bezier(0.22, 1, 0.36, 1) 0.55s, --pb-c 0.6s ease 1.1s;
+}
+@property --pb-c {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0f8a4f;
+}
+/* One soft ring of light when the score lands. */
+.pb-score::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 58px;
+  height: 58px;
+  margin-left: -29px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgb(47 212 123 / 0.45);
+  opacity: 0;
+}
+.pb-card[data-stage="run"] .pb-score::before {
+  animation: pb-k-score-land 1s ease-out 2.25s 1 both;
+}
+@keyframes pb-k-score-land {
+  0% { opacity: 1; box-shadow: 0 0 0 0 rgb(47 212 123 / 0.45); }
+  100% { opacity: 0; box-shadow: 0 0 0 14px rgb(47 212 123 / 0); }
+}
+
+/* Metric rows */
+.pb-vital-list { display: grid; flex: 1; gap: 6px; min-width: 0; }
+.pb-vital {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(48px, 1fr) 3.4em 3.6em;
+  align-items: center;
+  gap: 12px;
+}
+.pb-vital-name { display: flex; align-items: baseline; gap: 6px; line-height: 1.2; min-width: 0; }
+.pb-vital-name b { font-size: 0.75rem; font-weight: 800; color: #16161c; letter-spacing: 0.02em; }
+.pb-vital-name i { font-style: normal; font-size: 0.6875rem; color: #6b6b76; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Good | Needs work | Poor scale with a pin that travels left. */
+.pb-vital-scale { position: relative; height: 6px; }
+.pb-vital-zones {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2fd47b 0 33%, #ffc24a 33% 66%, #ff6b78 66%);
+  opacity: 0.35;
+}
+.pb-vital-pin {
+  --pos: var(--to);
+  position: absolute;
+  inset: 0;
+  translate: var(--pos) 0;
+}
+.pb-vital-pin > span {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--pin-c, #0f8a4f);
+  box-shadow: 0 2px 6px rgb(22 22 28 / 0.2);
+}
+.pb-card[data-stage="armed"] .pb-vital-pin { --pos: var(--from); --pin-c: #d62f45; }
+.pb-card[data-stage="run"] .pb-vital-pin {
+  transition: translate 1.1s cubic-bezier(0.34, 1.3, 0.5, 1) calc(0.7s + var(--d) * 0.18s);
+}
+.pb-card[data-stage="run"] .pb-vital-pin > span {
+  transition: border-color 0.4s ease calc(1.05s + var(--d) * 0.18s);
+}
+.pb-card[data-stage="armed"] .pb-vital-pin > span { border-color: #d62f45; }
+
+/* Odometer roll: bad value on top, good value below; the track slides up. */
+.pb-roll { display: block; height: 1.2em; overflow: hidden; line-height: 1.2; }
+.pb-roll-track { display: grid; transform: translateY(-50%); }
+.pb-card[data-stage="armed"] .pb-roll-track { transform: translateY(0); }
+.pb-card[data-stage="run"] .pb-roll-track {
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1) calc(1.15s + var(--d) * 0.18s);
+}
+.pb-vital-val {
+  font-family: var(--font-avenir), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 800;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.pb-bad-txt { color: #d62f45; }
+.pb-good-txt { color: #0f8a4f; }
+.pb-vital-tag { font-size: 0.625rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; text-align: center; height: 1.9em; line-height: 1.9; }
+.pb-vital-tag span span { border-radius: 999px; }
+.pb-tag-bad { color: #c22a3e; background: rgb(255 77 94 / 0.12); }
+.pb-tag-good { color: #0f7a46; background: rgb(47 212 123 / 0.16); }
+
+/* Phone gauge: needle rests on fast; on arrival it starts at slow and settles once. */
+.pb-card[data-stage="armed"] .pb-needle { transform: rotate(68deg); }
+.pb-card[data-stage="run"] .pb-needle { transition: transform 1.4s cubic-bezier(0.34, 1.25, 0.5, 1) 0.55s; }
+.pb-read-slow { display: none; }
 
 /* ---------- Header + footer ---------------------------------------------- */
 /* Desktop: the CTA sits beside the heading so the fold fits one screen;
@@ -1053,8 +1226,8 @@
     height: 78px;
     padding: 8px;
     border-radius: 12px;
-    background: rgb(255 255 255 / 0.025);
-    border: 1px solid rgb(255 255 255 / 0.06);
+    background: rgb(20 22 40 / 0.025);
+    border: 1px solid rgb(20 22 40 / 0.06);
   }
 
   /* Numbers follow the scene directly, so two cards side by side line up
@@ -1091,7 +1264,7 @@
   .pb-row-head { display: none; }
   .pb-row { grid-template-columns: 1fr; height: auto; }
   .pb-cell { height: 19px; padding-inline: 7px; font-size: 0.6875rem; }
-  .pb-cell + .pb-cell { border-left: 0; border-top: 1px solid rgb(255 255 255 / 0.06); }
+  .pb-cell + .pb-cell { border-left: 0; border-top: 1px solid rgb(20 22 40 / 0.06); }
 
   /* Quote: the doc fills the frame, Approve sits in its corner. */
   .pb-quote { display: block; }
@@ -1157,4 +1330,208 @@
   .pb-card {
     transform: none !important;
   }
+}
+
+/* Desktop: fixed 48px section padding so the JS fit (zoom) knows exactly how
+   much height is left for content. */
+@media (min-width: 1024px) {
+  .home-section.pb-section {
+    padding-block: 92px 28px;
+  }
+}
+
+/* ---------- Light cards on the dark section ------------------------------ */
+/* Cards are paper-coloured so the scenes read at a glance; the section
+   behind stays dark. Tokens are re-scoped to the light palette. */
+.pb-card {
+  --ink: #16161c;
+  --ink-soft: #4a4a54;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  background: linear-gradient(160deg, #fffefb, #f2efe8);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 18px 40px -22px rgb(0 0 0 / 0.55);
+}
+.pb-card:hover {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 26px 50px -24px rgb(255 46 147 / 0.4);
+}
+.pb-glow,
+.pb-spot-clip {
+  opacity: 0.5;
+}
+.pb-phone {
+  background: #fff;
+  border-color: rgb(20 22 40 / 0.1);
+}
+.pb-bubble-in,
+.pb-typing {
+  background: #ececf1;
+}
+.pb-before {
+  color: #6b6b75;
+}
+.pb-sms-line {
+  background: rgb(255 255 255 / 0.85);
+}
+.pb-slot-on {
+  box-shadow: 0 0 0 1px rgb(20 22 40 / 0.1);
+}
+.pb-invoice {
+  background: #fff;
+  box-shadow: 0 8px 20px -8px rgb(20 22 40 / 0.35);
+}
+.pb-read-fast {
+  color: #12995a;
+}
+.pb-ring,
+.pb-tag-missed {
+  color: #d62f45;
+}
+.pb-sent {
+  color: #2c4bff;
+}
+
+/* Light-card polish: each small card's scene sits on a soft inset "stage",
+   panels are solid white with a hairline + lift, and accent colours are
+   deepened so they hold contrast on paper. */
+@media (min-width: 768px) {
+  .pb-item:not(.pb-item-reply):not(.pb-item-speed) .pb-visual {
+    padding: 4px 10px;
+    border-radius: 14px;
+    background:
+      radial-gradient(120% 140% at 50% 0%, rgb(255 255 255 / 0.9), transparent 70%),
+      linear-gradient(180deg, rgb(20 22 40 / 0.035), rgb(20 22 40 / 0.06));
+    box-shadow:
+      inset 0 0 0 1px rgb(20 22 40 / 0.06),
+      inset 0 1px 2px rgb(20 22 40 / 0.05);
+  }
+}
+
+/* Lead chat */
+.pb-phone {
+  background: #fff;
+  border: 1px solid rgb(20 22 40 / 0.08);
+  box-shadow:
+    0 1px 2px rgb(20 22 40 / 0.06),
+    0 24px 48px -24px rgb(44 75 255 / 0.35);
+}
+.pb-phone-bar {
+  background: linear-gradient(180deg, #fbfbfd, #f5f5f9);
+}
+.pb-bubble-out {
+  box-shadow: 0 8px 18px -10px rgb(44 75 255 / 0.7);
+}
+.pb-badge {
+  color: #0f8a4f;
+  background: rgb(47 212 123 / 0.14);
+  border-color: rgb(15 138 79 / 0.25);
+}
+
+/* Missed call */
+.pb-ring {
+  background: #fff;
+  border-color: rgb(214 47 69 / 0.25);
+  box-shadow: 0 6px 16px -8px rgb(214 47 69 / 0.5);
+}
+.pb-tag-missed {
+  background: rgb(214 47 69 / 0.1);
+}
+.pb-sms {
+  background: linear-gradient(135deg, var(--blue), #6a45ff);
+  box-shadow: 0 10px 20px -12px rgb(44 75 255 / 0.8);
+}
+
+/* Reminder slots */
+.pb-slot-on {
+  color: #fff;
+  background: linear-gradient(160deg, #34d987, #16b061);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 6px 14px -8px rgb(22 176 97 / 0.8);
+}
+.pb-slot-day {
+  color: #6b6b75;
+}
+
+/* Invoice → sheet */
+.pb-invoice {
+  background: #fff;
+  border: 1px solid rgb(20 22 40 / 0.08);
+  box-shadow: 0 10px 22px -10px rgb(20 22 40 / 0.35);
+}
+.pb-inv-line {
+  background: #c9cad3;
+}
+.pb-inv-line:first-child {
+  background: #8d8fa0;
+}
+.pb-table {
+  background: #fff;
+  border-color: rgb(20 22 40 / 0.08);
+  box-shadow: 0 8px 20px -12px rgb(20 22 40 / 0.3);
+}
+.pb-row-head {
+  background: #f4f4f8;
+}
+.pb-cell:last-child {
+  color: #0f8a4f;
+}
+
+/* Quote doc + approve */
+.pb-doc {
+  background: #fff;
+  border-color: rgb(20 22 40 / 0.08);
+  box-shadow: 0 8px 20px -12px rgb(20 22 40 / 0.3);
+}
+.pb-doc-line {
+  background: rgb(20 22 40 / 0.14);
+}
+.pb-doc-line:first-child {
+  background: linear-gradient(90deg, var(--blue), #6a45ff);
+  opacity: 0.85;
+}
+.pb-approve {
+  color: #fff;
+  border-color: rgb(20 22 40 / 0.1);
+  background: #fff;
+  box-shadow: 0 6px 16px -10px rgb(20 22 40 / 0.4);
+  /* Stepped: two colour flips a loop, not a repaint every frame. */
+  animation: pb-k-approve-txt 5.5s step-end infinite;
+}
+.pb-approve-glow {
+  box-shadow: 0 8px 22px -6px rgb(255 46 147 / 0.6);
+}
+/* Text follows the glow: ink while idle, white once the gradient lands. */
+@keyframes pb-k-approve-txt {
+  0%, 50% { color: #4a4a54; }
+  57%, 88% { color: #fff; }
+  96%, 100% { color: #4a4a54; }
+}
+
+/* Speed gauge */
+.pb-read-slow {
+  color: #d62f45;
+}
+.pb-read-fast {
+  color: #0f8a4f;
+}
+
+/* ---------- Perf: pause and lite mode ------------------------------------ */
+/* Orbs freeze while the section is off screen. */
+.pb-orbs[data-paused] .pb-orb {
+  animation-play-state: paused;
+}
+/* Orbs hold still: with paper cards on top only their edges show, and
+   three 600px+ drifting layers were a real frame cost on modest GPUs. */
+.pb-orb {
+  animation: none;
+  will-change: auto;
+}
+/* Lite mode (set by script on low-core / low-memory / Save-Data devices). */
+[data-pb-lite] .pb-card:hover {
+  will-change: auto;
 }

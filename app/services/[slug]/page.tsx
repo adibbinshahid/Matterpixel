@@ -66,7 +66,7 @@ function midSentence(title: string) {
 function priceLine(service: Service) {
   return service.startingPrice === null
     ? `${service.customPrice ?? "Custom quote"}.`
-    : `Fixed quote from $${service.startingPrice.toLocaleString("en-US")}.`;
+    : `Upfront quote from $${service.startingPrice.toLocaleString("en-US")}.`;
 }
 
 export function generateStaticParams() {
@@ -181,7 +181,7 @@ export default async function ServiceDetailPage({
               Ready to talk <Hl tone="blue">{midSentence(service.title)}</Hl>?
             </>
           }
-          lede="Book a free audit call and we'll show you what's worth building first, with a fixed quote to follow."
+          lede="Book a free audit call and we'll show you what's worth building first, with an upfront quote to follow."
         />
       }
     >

@@ -7,7 +7,7 @@ import { checkTurnstile, tokenFrom, verifyTurnstile } from "@/lib/turnstile";
 export const runtime = "nodejs";
 
 /**
- * POST /api/quote — the "Get a fixed quote" form.
+ * POST /api/quote — the "Get an upfront quote" form.
  *
  * No lead may be lost, so after the guard the work runs as three
  * independent steps, each in its own try/catch:
